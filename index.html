@@ -905,20 +905,22 @@ html.modal-open,html.modal-open body{overflow:hidden}
 }
 
 /* ===================== 图标按钮：无边框融入背景，悬停浮起 ===================== */
-.tabs-bar .btn.icon-btn,.mast-actions .btn.icon-btn{
+.tabs-bar .btn.icon-btn{
   appearance:none;border:0;background:transparent;box-shadow:none;
-  width:38px;height:38px;padding:0;margin:0;
+  width:38px;height:38px;padding:0;margin:0 0 -2px;
   display:inline-grid;place-items:center;
   font-size:20px;line-height:1;letter-spacing:0;
   color:var(--ink2);opacity:1;
   transition:background .15s ease,color .15s ease,transform .15s ease;
 }
-.tabs-bar .btn.icon-btn:hover:not(:disabled),.mast-actions .btn.icon-btn:hover{
+.tabs-bar .btn.icon-btn:hover:not(:disabled){
   background:rgba(255,255,255,.10);color:#f7e2ae;transform:translateY(-1px);
 }
 .tabs-bar .btn.icon-btn:active{background:rgba(255,255,255,.16);transform:translateY(0)}
 .tabs-bar .btn.icon-btn:disabled{opacity:.35}
-.mast-actions .btn.icon-btn{width:34px;height:34px;font-size:18px}
+/* 图标按钮间隔统一 1.5px；整排骑在标签分界线上 */
+.tabs-bar{gap:1.5px !important}
+.tabs-bar .top-tabs{gap:1.5px}
 @media (max-width:640px){
   .tabs-bar .btn.icon-btn{width:36px;height:36px;font-size:18px}
   .tabs-bar .btn.icon-btn:hover{transform:none}
@@ -936,9 +938,6 @@ html.modal-open,html.modal-open body{overflow:hidden}
       <p class="sub"><a href="https://github.com/yeci-crypto/nrftw-simulator" target="_blank" rel="noopener" data-t="ghRepoLink">GitHub 仓库</a><span class="sep">·</span><span data-t="ghWelcome">欢迎使用「投稿」功能把你的配装分享到 GitHub 仓库，方便其他玩家直接导入使用</span></p>
     </div>
   </div>
-  <div class="mast-actions">
-    <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置">⚙</button>
-  </div>
 </header>
 
 <section class="preset-banner" id="presetBanner" aria-live="polite" hidden></section>
@@ -954,6 +953,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
   <button type="button" class="btn ghost icon-btn" data-act="importBuild" data-tip="importBtn" title="导入">⤓</button>
   <button type="button" class="btn ghost icon-btn" data-act="exportBuild" data-tip="exportBtn" title="导出">⤒</button>
+  <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置">⚙</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </div>
 <div id="viewDoll">
@@ -1167,7 +1167,7 @@ const ZH={
  traitEmpty:'尚未选择特质。不同职业的特质可自由混用（Wiki）。', traitMaxNote:'栏位上限 3 为模拟设定',
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
  tabDoll:'装备', tabTraits:'特质',
- saveFav:'★ 收藏', presetList:'配装列表', presetTitle:'配装列表',
+ saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「★ 收藏」先弹出面板填写名称、说明与注意事项，再保存宝石镶嵌与符文技能搭配（存在浏览器本地）。',
  presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'高频流血刺剑流 · 剑斗士：主动挨打叠野蛮 · 狂怒 · 甲壳；耐力保持半管以下吃常驻增伤，双流血积累放血磨血；心魔满层爆发并获 20% 减伤窗口，越战越勇。',
  presetBuiltinNotes:'输出手法：开局主动挨几下叠层 → 闪现打击起手触发参差伤口的嗜血窗口 → 高频普攻泄嗜血并上流血（双流血积累让 DOT 叠得更快）；耐力刻意保持半管以下吃增伤，回耐靠 攻击（玉石指环）/ 受击（副手+手部）/ 击杀（头盔）/ 失衡（腿部）四路被动，不用刻意省；心魔满层窗口硬拼不闪避；残血用愤怒啸叫（25% 治疗）或副手「治疗」回血。副手符文：治疗（回复 25% 最大生命）+ 投掷（掷矛补远程）。戒指：凶猛（输出）· 玉石（攻击回体）· 慰藉（可恢复生命）。护甲的恢复 / 移速词条为随机附魔，游戏内挑带词条的散件即可，不占宝石位；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
@@ -1323,7 +1323,7 @@ const EN={
  traitEmpty:'No traits selected yet. Traits from any class can be mixed freely (wiki).', traitMaxNote:'Slot cap 3 is a simulator assumption',
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
  tabDoll:'Gear', tabTraits:'Traits',
- saveFav:'★ Save', presetList:'Loadouts', presetTitle:'Loadouts',
+ saveFav:'Favorite', presetList:'Loadouts', presetTitle:'Loadouts',
  presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); ★ Save opens a panel for name, description and notes, then stores both gem socketing and the rune / trait loadout in browser storage.',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Fast-hitting bleed rapier · Fencer: take hits on purpose to stack Savagery / Fervor / Carapace; keep stamina under half for the standing damage bonus, double bleed buildup grinds enemies down; Heart Demon full-stack burst with a 20% mitigation window.',
  presetBuiltinNotes:'Rotation: take a few hits to stack → open with Blink Strike to trigger the Jagged Wound bloodlust window → fast normal attacks to dump Bloodlust and apply bleed (double buildup stacks the DOT faster); deliberately keep stamina below half for the damage bonus — regen comes from attacking (Jade Ring), being hit (offhand+hands), kills (helm) and staggers (legs), so no need to hoard; trade blows during Heart Demon without dodging; heal with Wrathful Scream (25%) or the offhand Heal when low. Offhand runes: Heal + Throw. Rings: Fierce / Jade / Solace. Armour recovery/movespeed affixes are random enchantments — pick pieces in game, no gem slots needed; gems stored at Lv.21, flip per socket to Lv.1.',
