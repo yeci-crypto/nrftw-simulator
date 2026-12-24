@@ -1,0 +1,14 @@
+{
+  "name": "恶意不息模拟器",
+  "short_name": "NRFTW模拟器",
+  "description": "《恶意不息》宝石融合与配装离线模拟器：宝石镶嵌/融合、符文技能、特质、配装收藏与分享",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141210",
+  "theme_color": "#07090c",
+  "icons": [
+    { "src": "icon-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}
