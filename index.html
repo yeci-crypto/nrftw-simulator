@@ -1108,13 +1108,13 @@ const ZH={
  presetSaved:'已收藏：{name}', presetLoaded:'已载入：{name}', presetRemoved:'已删除：{name}',
  presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已清空宝石与符文技能搭配',
  curPreset:'当前配装', pbDesc:'说明', pbNotes:'输出手法 / 注意事项',
- aiCfg:'配置', aiCfgTitle:'AI 配置（OpenAI 兼容接口）',
- aiCfgIntro:'填入兼容 OpenAI /v1/chat/completions 的接口（OpenAI、DeepSeek、Moonshot、OpenRouter、本地 Ollama 等）；API Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
- aiUrl:'API 地址（Base URL）', aiModel:'模型名称', aiKey:'API Key / Token', aiKeyShow:'显示 Key',
+ aiCfg:'配置', aiCfgTitle:'AI 配置（DeepSeek）',
+ aiCfgIntro:'接入 DeepSeek 官方接口（deepseek-chat），只需填写 API Key（platform.deepseek.com 获取）。Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
+ aiKey:'DeepSeek API Key', aiKeyShow:'显示 Key',
+ aiCfgNeed:'请先填写 DeepSeek API Key。',
+ aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（deepseek-chat）。',
  aiTest:'测试连接', aiTesting:'正在测试连接…', aiOk:'连接成功', aiFail:'连接失败', aiSave:'保存配置', aiClear:'清除配置',
- aiCfgNeed:'请先填写 API 地址、模型名称与 API Key。', aiCfgUrlBad:'API 地址需要以 http:// 或 https:// 开头。',
  aiCfgSaved:'AI 配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 AI 配置。',
- aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（{m}）。',
  aiReview:'AI 优化', aiReviewTip:'让 AI 分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好 AI 并测试连接',
  aiDlgTitle:'AI 优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
  saveDlgTitle:'收藏配装', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
@@ -1258,13 +1258,13 @@ const EN={
  presetSaved:'Saved: {name}', presetLoaded:'Loaded: {name}', presetRemoved:'Deleted: {name}',
  presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'Gems and rune loadout cleared',
  curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes',
- aiCfg:'Config', aiCfgTitle:'AI Config (OpenAI-compatible)',
- aiCfgIntro:'Enter any OpenAI /v1/chat/completions compatible endpoint (OpenAI, DeepSeek, Moonshot, OpenRouter, local Ollama…); the API key is stored only in this browser\'s localStorage and never sent anywhere else. After filling in, click Test Connection to enable the AI button in the tab bar.',
- aiUrl:'API base URL', aiModel:'Model name', aiKey:'API Key / Token', aiKeyShow:'Show key',
+ aiCfg:'Config', aiCfgTitle:'AI Config (DeepSeek)',
+ aiCfgIntro:'Uses the official DeepSeek API (deepseek-chat); only the API key is needed (get it at platform.deepseek.com). The key is stored only in this browser\'s localStorage. Click Test Connection to enable the AI button in the tab bar.',
+ aiKey:'DeepSeek API Key', aiKeyShow:'Show key',
+ aiCfgNeed:'Please fill in the DeepSeek API Key first.',
  aiTest:'Test connection', aiTesting:'Testing connection…', aiOk:'Connection OK', aiFail:'Connection failed', aiSave:'Save config', aiClear:'Clear config',
- aiCfgNeed:'Please fill in the base URL, model name and API key first.', aiCfgUrlBad:'The base URL must start with http:// or https://.',
  aiCfgSaved:'AI config saved; click Test Connection to verify.', aiCfgCleared:'AI config cleared.',
- aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected ({m}).',
+ aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected (deepseek-chat).',
  aiReview:'AI Review', aiReviewTip:'Let the AI review the current loadout and suggest optimizations', aiReviewDisabled:'Configure the AI (top-right Config) and test the connection first',
  aiDlgTitle:'AI Suggestions', aiBusy:'Asking the model to review the current loadout…', aiClose:'Close', aiRegen:'Regenerate',
  saveDlgTitle:'Save Loadout', fieldName:'Loadout name', fieldDesc:'Description', fieldNotes:'Notes',
@@ -3980,15 +3980,18 @@ function toast(msg){
 }
 
 /* ==== 08k_ai.js ==== */
-/* AI advisor: OpenAI-compatible chat endpoint, config in localStorage */
+/* AI advisor: DeepSeek official API (deepseek-chat), only the API key is configurable */
 const AI_KEY='wckd_ai_cfg_v1';
+const DS_URL='https://api.deepseek.com/chat/completions';
+const DS_MODEL='deepseek-chat';
 let AI_CFG=null;
 function loadAICfg(){
   try{
     const raw=window.localStorage.getItem(AI_KEY);
     AI_CFG=raw?JSON.parse(raw):null;
-    if(AI_CFG&&(!AI_CFG.baseUrl||!AI_CFG.model||!AI_CFG.apiKey||!AI_CFG.ok))AI_CFG.ok=false;
+    if(AI_CFG&&typeof AI_CFG.apiKey!=='string')AI_CFG=null;
   }catch(e){AI_CFG=null;}
+  if(AI_CFG){delete AI_CFG.baseUrl;delete AI_CFG.model;}
 }
 function persistAICfg(){
   try{
@@ -3996,18 +3999,17 @@ function persistAICfg(){
     else window.localStorage.removeItem(AI_KEY);
   }catch(e){}
 }
-function aiReady(){return !!(AI_CFG&&AI_CFG.baseUrl&&AI_CFG.model&&AI_CFG.apiKey&&AI_CFG.ok);}
+function aiReady(){return !!(AI_CFG&&AI_CFG.apiKey&&AI_CFG.ok);}
 const AI_SYS='你是《恶意不息》（No Rest for the Wicked）的构筑顾问。只使用用户提供的配装信息给建议，不要编造图鉴之外的数值或机制；用简体中文，简洁、可执行，按用户要求的结构输出。';
 function aiChat(userText,opts){
   opts=opts||{};
   const cfg=AI_CFG||{};
-  const base=String(cfg.baseUrl||'').replace(/\/+$/,'');
   const ctl=new AbortController();
   const timer=setTimeout(function(){ctl.abort();},opts.timeout||90000);
-  return fetch(base+'/chat/completions',{
+  return fetch(DS_URL,{
     method:'POST',
     headers:{'Content-Type':'application/json','Authorization':'Bearer '+(cfg.apiKey||'')},
-    body:JSON.stringify({model:cfg.model,messages:[{role:'system',content:AI_SYS},{role:'user',content:userText}],temperature:0.4,stream:false}),
+    body:JSON.stringify({model:DS_MODEL,messages:[{role:'system',content:AI_SYS},{role:'user',content:userText}],temperature:0.4,stream:false}),
     signal:ctl.signal
   }).then(function(r){
     clearTimeout(timer);
@@ -4117,29 +4119,24 @@ function openAICfg(){
   S.picker=null;S.presetOpen=false;S.saveDlg=null;S.aiDlg=null;
   S.aiCfgOpen=true;
   S.aiCfg={
-    baseUrl:(AI_CFG&&AI_CFG.baseUrl)||'',
-    model:(AI_CFG&&AI_CFG.model)||'',
     apiKey:(AI_CFG&&AI_CFG.apiKey)||'',
     ghToken:ghToken(),
     test:null
   };
   render();
-  const inp=document.getElementById('aiUrl');
+  const inp=document.getElementById('aiKey');
   if(inp&&inp.focus)inp.focus();
 }
 function closeAICfg(){S.aiCfgOpen=false;S.aiCfg=null;render();}
 function aiCfgFromDom(){
   const d=S.aiCfg;
-  const u=document.getElementById('aiUrl'), m=document.getElementById('aiModel'), k=document.getElementById('aiKey'), g=document.getElementById('ghToken');
-  if(u)d.baseUrl=u.value.trim();
-  if(m)d.model=m.value.trim();
+  const k=document.getElementById('aiKey'), g=document.getElementById('ghToken');
   if(k)d.apiKey=k.value.trim();
   if(g)d.ghToken=g.value;
   return d;
 }
 function aiCfgValid(d){
-  if(!d.baseUrl||!d.model||!d.apiKey)return t('aiCfgNeed');
-  if(!/^https?:\/\//i.test(d.baseUrl))return t('aiCfgUrlBad');
+  if(!d.apiKey)return t('aiCfgNeed');
   return '';
 }
 function aiSave(){
@@ -4147,7 +4144,7 @@ function aiSave(){
   try{window.localStorage.setItem(GH_TOKEN_KEY,String(d.ghToken||'').trim());}catch(e){}
   const err=aiCfgValid(d);
   if(err){d.test={state:'fail',msg:err};render();return;}
-  AI_CFG={baseUrl:d.baseUrl,model:d.model,apiKey:d.apiKey,ok:false};
+  AI_CFG={apiKey:d.apiKey,ok:false};
   persistAICfg();
   toast(t('aiCfgSaved'));
   render();
@@ -4158,33 +4155,31 @@ function aiTest(){
   if(err){d.test={state:'fail',msg:err};renderAICfg();return;}
   d.test={state:'busy'};
   renderAICfg();
-  AI_CFG={baseUrl:d.baseUrl,model:d.model,apiKey:d.apiKey,ok:false};
+  AI_CFG={apiKey:d.apiKey,ok:false};
   aiChat('连接测试：请只回复四个字：连接成功',{timeout:30000}).then(function(reply){
     AI_CFG.ok=true;persistAICfg();
-    d.test={state:'ok',msg:t('aiOk')+' · '+d.model+(reply?'（'+reply.slice(0,24)+'）':'')};
+    d.test={state:'ok',msg:t('aiOk')+' · '+DS_MODEL+(reply?'（'+reply.slice(0,24)+'）':'')};
     render();
   }).catch(function(e){
-    d.test={state:'fail',msg:t('aiFail')+'：'+String(e.message||e)+(String(e.message||e).indexOf('Failed to fetch')>=0?'（可能是网络不可达或该接口不允许浏览器直连/CORS）':'')};
+    d.test={state:'fail',msg:t('aiFail')+'：'+String(e.message||e)+(String(e.message||e).indexOf('Failed to fetch')>=0?'（可能是网络不可达或接口不允许浏览器直连/CORS）':'')};
     renderAICfg();
   });
 }
 function aiClear(){
   AI_CFG=null;persistAICfg();
-  if(S.aiCfg)S.aiCfg={baseUrl:'',model:'',apiKey:'',ghToken:ghToken(),test:null};
+  if(S.aiCfg)S.aiCfg={apiKey:'',ghToken:ghToken(),test:null};
   render();
   toast(t('aiCfgCleared'));
 }
 function renderAICfg(){
   const ov=document.getElementById('aiCfg'); if(!ov)return;
   if(!S.aiCfgOpen){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
-  const d=S.aiCfg||{baseUrl:'',model:'',apiKey:'',test:null};
+  const d=S.aiCfg||{apiKey:'',ghToken:'',test:null};
   const out=[];
   out.push('<div class="picker-card save-card" role="document">');
   out.push('<div class="picker-head"><h3>'+t('aiCfgTitle')+'</h3><button type="button" class="btn sm" data-act="closeAICfg" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
   out.push('<div class="save-body">');
   out.push('<p class="save-tip">'+t('aiCfgIntro')+'</p>');
-  out.push('<label class="field"><span class="field-lab">'+t('aiUrl')+'</span><input class="search" id="aiUrl" type="text" placeholder="https://api.openai.com/v1" value="'+escAttr(d.baseUrl||'')+'"></label>');
-  out.push('<label class="field"><span class="field-lab">'+t('aiModel')+'</span><input class="search" id="aiModel" type="text" placeholder="gpt-4o-mini / deepseek-chat / …" value="'+escAttr(d.model||'')+'"></label>');
   out.push('<label class="field"><span class="field-lab">'+t('aiKey')+'</span><input class="search" id="aiKey" type="password" autocomplete="off" placeholder="sk-…" value="'+escAttr(d.apiKey||'')+'"></label>');
   out.push('<label class="inline ai-show"><input type="checkbox" id="aiKeyShow"> '+t('aiKeyShow')+'</label>');
   out.push('<p class="save-tip" style="margin-top:8px">'+t('prCfgIntro')+'</p>');
@@ -4195,7 +4190,7 @@ function renderAICfg(){
     else if(d.test.state==='ok')st='<p class="ai-status ok">✓ '+escHtml(d.test.msg)+'</p>';
     else st='<p class="ai-status bad">✕ '+escHtml(d.test.msg)+'</p>';
   }else{
-    st='<p class="ai-status">'+(aiReady()?t('aiStateOk',{m:AI_CFG.model}):t('aiStateNone'))+'</p>';
+    st='<p class="ai-status">'+(aiReady()?t('aiStateOk'):t('aiStateNone'))+'</p>';
   }
   out.push(st);
   out.push('<div class="save-act"><button type="button" class="btn ghost" data-act="aiClear">'+t('aiClear')+'</button><button type="button" class="btn ghost" data-act="aiSave">'+t('aiSave')+'</button><button type="button" class="btn primary" data-act="aiTest">'+t('aiTest')+'</button></div>');
@@ -4516,9 +4511,7 @@ document.addEventListener('input',function(ev){
     else if(ev.target.id==='svNotes')S.saveDlg.notes=ev.target.value;
   }
   if(S.aiCfgOpen&&S.aiCfg&&ev.target){
-    if(ev.target.id==='aiUrl')S.aiCfg.baseUrl=ev.target.value;
-    else if(ev.target.id==='aiModel')S.aiCfg.model=ev.target.value;
-    else if(ev.target.id==='aiKey')S.aiCfg.apiKey=ev.target.value;
+    if(ev.target.id==='aiKey')S.aiCfg.apiKey=ev.target.value;
     else if(ev.target.id==='ghToken')S.aiCfg.ghToken=ev.target.value;
     if(S.aiCfg.test&&S.aiCfg.test.state==='fail'){S.aiCfg.test=null;var as=document.querySelector('.ai-status');if(as)as.remove();}
   }
