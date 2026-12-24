@@ -1125,6 +1125,8 @@ const ZH={
  aiCfgSaved:'AI 配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 AI 配置。',
  restored:'已恢复上次浏览的配装：{name}',
  traitAggTitle:'特质效果叠加汇总', traitAggEmpty:'尚未激活特质。', traitAggNote:'按已激活特质描述中的数值直接叠加（未考虑触发条件与上限），仅供参考；词条悬停可看释义。',
+ traitDim_dmg:'输出风格与水平', traitDim_def:'减伤与生存', traitDim_heal:'恢复手段', traitDim_save:'保命能力', traitDim_mob:'移动与机动', traitDim_util:'功能与资源',
+ traitLv0:'未强化', traitLv1:'一般', traitLv2:'中等', traitLv3:'较强', traitStyle:'输出风格', traitRel:'涉及特质',
  aiReview:'AI 优化', aiReviewTip:'让 AI 分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好 AI 并测试连接',
  aiDlgTitle:'AI 优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
  saveDlgTitle:'收藏配装', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
@@ -1278,6 +1280,8 @@ const EN={
  aiCfgSaved:'AI config saved; click Test Connection to verify.', aiCfgCleared:'AI config cleared.',
  restored:'Restored the last viewed build: {name}',
  traitAggTitle:'Aggregated Trait Effects', traitAggEmpty:'No traits active.', traitAggNote:'Values from active trait descriptions are summed directly (conditions and caps not considered); hover a term for its tooltip.',
+ traitDim_dmg:'Damage output', traitDim_def:'Damage mitigation', traitDim_heal:'Sustain', traitDim_save:'Survivability', traitDim_mob:'Mobility', traitDim_util:'Utility',
+ traitLv0:'None', traitLv1:'Light', traitLv2:'Moderate', traitLv3:'Strong', traitStyle:'Style', traitRel:'Traits involved',
  aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected (deepseek-flash).',
  aiReview:'AI Review', aiReviewTip:'Let the AI review the current loadout and suggest optimizations', aiReviewDisabled:'Configure the AI (top-right Config) and test the connection first',
  aiDlgTitle:'AI Suggestions', aiBusy:'Asking the model to review the current loadout…', aiClose:'Close', aiRegen:'Regenerate',
@@ -3358,37 +3362,80 @@ function renderTraits(){
 }
 
 /* ==== 08g3_summary.js ==== */
-/* traits page summary: lists on the left, aggregated trait effects on the right */
+/* traits page summary: aggregated effect evaluation (left) + active lists (right) */
+const TRAIT_DIM_ORDER=['dmg','def','heal','save','mob','util'];
+const TRAIT_DIM_KWS={
+  heal:['生命恢复','恢复生命','获得生命值','治疗效果','生命偷取','伤害偷取','脱战恢复','体力恢复','耐力恢复','治疗','偷取','恢复','回复'],
+  save:['免于死亡','免死','死亡蔑视','死亡时','死亡后','复活','重生','屏障','招架','格挡','不会损坏','濒死','致命'],
+  def:['受到的伤害','伤害抗性','韧性防御','所有抗性','抗性','护甲','减伤','承伤','反弹','生命值'],
+  dmg:['物理','流血','瘟疫','火焰','闪电','冰霜','燃烧','暴击','硬直','韧性伤害','攻速','攻击速度','处决','破甲','弱点','技能伤害','伤害','攻击'],
+  mob:['移动速度','闪避','翻滚','冲刺','跳跃','重量','耐力','体力'],
+  util:['经验','饱食度','专注','贪婪','银币','物品','获取']
+};
+const DMG_STYLE=['流血','瘟疫','火焰','闪电','冰霜','燃烧','冻结','物理','暴击','硬直'];
+function traitDimOf(stat){
+  let best='util',bl=0;
+  TRAIT_DIM_ORDER.forEach(function(k){
+    TRAIT_DIM_KWS[k].forEach(function(kw){
+      if(stat.indexOf(kw)>=0&&kw.length>bl){best=k;bl=kw.length;}
+    });
+  });
+  return best;
+}
 function traitAggHtml(){
-  const map=new Map();
+  const dims={};
+  TRAIT_DIM_ORDER.forEach(function(k){dims[k]={stats:new Map(),traits:[]};});
   ['off','def','utl','asc'].forEach(function(g){
     S.ts[g].forEach(function(id){
       if(!id)return;
       const p=parseTrait(id), ci=p[0], ti=p[1];
-      if(!(CLASSES[ci]&&CLASSES[ci].traits[ti]))return;
-      const d=traitDesc(ci,ti);
-      let m;
-      const re=/([\u4e00-\u9fff]{1,10})(增加|减少|提高)(\d+(?:\.\d+)?)(%?)/g;
+      const tr=CLASSES[ci]&&CLASSES[ci].traits[ti];
+      if(!tr)return;
+      const nm=traitName(ci,ti), d=traitDesc(ci,ti), cat=tr.cat;
+      let matched=false, m;
+      const re=/([\u4e00-\u9fff]{1,10})(增加|减少|提高|获得)(\d+(?:\.\d+)?)(%?)/g;
       while((m=re.exec(d))){
-        const key=m[1]+' '+m[2]+(m[4]||'');
-        let e=map.get(key);
-        if(!e){e={stat:m[1],dir:m[2],unit:m[4]||'',sum:0,n:0};map.set(key,e);}
+        const stat=m[1], dir=m[2], unit=m[4]||'';
+        if(/(时|期间|后|被击中)$/.test(stat))continue;
+        const dk=traitDimOf(stat);
+        const box=dims[dk];
+        const key=stat+' '+dir+unit;
+        let e=box.stats.get(key);
+        if(!e){e={stat:stat,dir:dir,unit:unit,sum:0,n:0};box.stats.set(key,e);}
         e.sum+=parseFloat(m[3]);e.n++;
+        if(box.traits.indexOf(nm)<0)box.traits.push(nm);
+        matched=true;
+      }
+      if(!matched){
+        const catMap={Offensive:'dmg',Defensive:'def',Utility:'util',Ascension:'dmg'};
+        const dk=catMap[cat]||'util';
+        if(dims[dk].traits.indexOf(nm)<0)dims[dk].traits.push(nm);
       }
     });
   });
-  if(!map.size)return '<p class="empty">'+t('traitAggEmpty')+'</p>';
-  const rows=Array.from(map.values()).sort(function(a,b){
-    if(a.n!==b.n)return b.n-a.n;
-    return b.sum-a.sum;
-  });
   const out=[];
-  rows.forEach(function(e){
-    const neg=(e.dir==='减少');
-    out.push('<div class="sum-row"><div class="sr-top">');
-    out.push('<span class="sr-title">'+escHtml(e.stat+' '+e.dir+(e.unit||''))+'</span>');
-    out.push('<span class="sr-src">'+t('srcCount',{n:e.n})+'</span></div>');
-    out.push('<div class="sr-val"><span class="v'+(neg?' neg':'')+'">'+(neg?'−':'+')+e.sum+(e.unit||'')+'</span></div>');
+  TRAIT_DIM_ORDER.forEach(function(k){
+    const box=dims[k];
+    const nStats=box.stats.size;
+    const lv=nStats>=3?'traitLv3':(nStats===2?'traitLv2':(nStats===1?'traitLv1':'traitLv0'));
+    out.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+t('traitDim_'+k)+'</span><span class="pr-tag '+(lv==='traitLv3'?'gold':'')+'">'+t(lv)+'</span></div>');
+    if(k==='dmg'){
+      const styles=[];
+      box.stats.forEach(function(e){
+        DMG_STYLE.forEach(function(kw){ if(e.stat.indexOf(kw)>=0&&styles.indexOf(kw)<0)styles.push(kw); });
+      });
+      if(styles.length)out.push('<p class="si-desc">'+t('traitStyle')+'：'+escHtml(styles.join(' · '))+'</p>');
+    }
+    if(box.traits.length)out.push('<p class="si-desc"><small>'+escHtml(t('traitRel')+'：'+box.traits.join('、'))+'</small></p>');
+    if(nStats){
+      const rows=Array.from(box.stats.values()).sort(function(a,b){return b.n-a.n||b.sum-a.sum;});
+      rows.forEach(function(e){
+        const neg=(e.dir==='减少');
+        out.push('<div class="sr-note"><b>'+escHtml(e.stat+' '+e.dir)+'</b> '+(neg?'−':'+')+e.sum+(e.unit||'')+' <small>'+t('srcCount',{n:e.n})+'</small></div>');
+      });
+    }else{
+      out.push('<p class="si-desc"><small>—</small></p>');
+    }
     out.push('</div>');
   });
   return out.join('');
@@ -3397,8 +3444,11 @@ function summaryHtml(){
   const out=[];
   out.push('<div class="trait-sum-wrap"><h3 class="sum-head">'+t('summaryTitle2')+'</h3>');
   out.push('<div class="sum-grid trait-sum-grid"><div class="sum-col">');
+  out.push('<h3 class="sum-head">'+t('traitAggTitle')+'</h3>');
+  out.push(traitAggHtml());
+  out.push('<p class="micro">'+t('traitAggNote')+'</p>');
+  out.push('</div><div class="sum-col">');
 
-  const descs=[];
   let nR=0;
   const runeRows=[];
   S.rm.forEach(function(id,i){
@@ -3417,7 +3467,6 @@ function summaryHtml(){
   out.push(runeRows.length?runeRows.join(''):'<p class="empty">'+t('sumRunesEmpty')+'</p>');
   out.push('</div>');
 
-  let nT=0;
   const traitRows=[];
   ['off','def','utl','asc'].forEach(function(g){
     S.ts[g].forEach(function(id){
@@ -3429,15 +3478,10 @@ function summaryHtml(){
       traitRows.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+gtag+'</span>'+clsIconHtml(ci)+'<b>'+escHtml(traitName(ci,ti))+'</b><small>'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</small></div><p class="si-desc">'+hl(d)+'</p></div>');
     });
   });
-  nT=traitRows.length;
-  out.push('<div class="sum-block"><div class="sb-title">'+t('sumTraits')+' <span class="badge">'+nT+'/'+TRAIT_TOTAL+'</span></div>');
+  out.push('<div class="sum-block"><div class="sb-title">'+t('sumTraits')+' <span class="badge">'+traitRows.length+'/'+TRAIT_TOTAL+'</span></div>');
   out.push(traitRows.length?traitRows.join(''):'<p class="empty">'+t('sumTraitsEmpty')+'</p>');
   out.push('</div>');
 
-  out.push('</div><div class="sum-col">');
-  out.push('<h3 class="sum-head">'+t('traitAggTitle')+'</h3>');
-  out.push(traitAggHtml());
-  out.push('<p class="micro">'+t('traitAggNote')+'</p>');
   out.push('</div></div></div>');
   return out.join('');
 }
