@@ -1109,6 +1109,8 @@ const ZH={
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「★ 收藏」先弹出面板填写名称、说明与注意事项，再保存宝石镶嵌与符文技能搭配（存在浏览器本地）。',
  presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'挨打反击流 · 刺剑剑斗士：靠浴血 / 正面迎击 / 怒火攻心 / 旧账新算持续叠野蛮 · 狂怒 · 甲壳，心魔满层时爆发并获抗性窗口；越战越勇。',
  presetBuiltinNotes:'开局主动挨几下叠层 → 愤怒啸叫回血 → 闪现打击触发参差伤口泄嗜血；心魔期间硬拼不闪避；残血优先啸叫续航。副手带 牧师通用「治疗」（回复 25% 最大生命值）+「投掷」掷矛符文补远程。耐力方案：玉石指环（造成伤害时获得体力）+ 副手 翡翠+兽牙（受到伤害时获得额外耐力 +15~25），手部还有 受伤获耐双保险；续航靠 参差伤口嗜血窗口 + 愤怒啸叫 25% 治疗 + 慰藉指环（可恢复生命 + 最大生命值）；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
+ presetBrute:'暴力推进流', presetBruteDesc:'蓄力推进 · 骑士大剑：参差伤口（最强单增伤，推进必吃）+ 负伤野兽（韧性防御 +10、挨打转可恢复生命）；正面迎击叠野蛮，心魔满层 +46% 伤害 / 20% 伤害减免 / +10 韧性防御（究极数值窗）；辅助 怒火攻心叠狂怒吸血。白板装备一刀 3000，三刀砍死瘟疫 4。',
+ presetBruteNotes:'输出循环：碎甲突刺 / 棱堡冲锋 起手接蓄力「推进」砸脸；防御栏 积怨（掉血回体力）可换 圣骑士 配重（蓄力期间挨打 +25% 伤害 / 韧伤 +50%），伤害直接拉满；击杀回耐宝石维持蓄力体力；宝石 Lv.21 可逐孔改 Lv.1。',
  runeScopeFit:'适配当前', runeScopeCerim:'全部 Cerim', runeScopeAll:'全部技能',
  runeScopeHint:'默认只列当前职业 Cerim 与当前武器适配符文；切到「全部 Cerim / 全部技能」可跨职业挑选（如刺剑带闪现打击、愤怒啸叫）。',
  presetEmpty:'还没有收藏的配装：点标签栏右侧「★ 收藏」保存当前搭配。',
@@ -1262,7 +1264,9 @@ const EN={
  saveFav:'★ Save', presetList:'Loadouts', presetTitle:'Loadouts',
  presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); ★ Save opens a panel for name, description and notes, then stores both gem socketing and the rune / trait loadout in browser storage.',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Hit-taken counter-flow · Rapier Fencer: stacks on being hit (Savagery / Fervor / Carapace) as the engine; Bathed in Blood and Meet-the-Blow turn damage into sustain — offense and defense in one.',
- presetBuiltinNotes:'Rotation: take a few hits to stack → Wrathful Scream to heal → Blink Strike triggers Jagged Wound and dumps Bloodlust; trade blows during Heart Demon without dodging; Scream first when low. Gems stored at Lv.21, flip per socket to Lv.1.',
+ presetBuiltinNotes:'Rotation: take a few hits to stack → Wrathful Scream to heal → Blink Strike triggers Jagged Wound and dumps Bloodlust; trade blows during Heart Demon without dodging; Scream first when low. Offhand: Cleric Heal (25% max HP) + Throw javelin rune. Sustain: Jagged Wound bloodlust window + Scream 25% heal + Solace Ring; gems stored at Lv.21, flip per socket to Lv.1.',
+ presetBrute:'Brute Charger', presetBruteDesc:'Charged push · Knight greatsword: Jagged Wound (strongest single damage buff, the push gets it) + Wounded Beast (poise defense +10, damage taken becomes recoverable life); Meet the Blow stacks Savagery, full Heart Demon: +46% damage / 20% damage reduction / +10 poise defense. Plain gear, one hit 3000 — plague 4 boss dies in three.',
+ presetBruteNotes:'Loop: Shatter Thrust / Bastion Charge into a charged Push; Defense slot Accumulated Grudge (HP loss to stamina) can be swapped for Paladin Counterweight (+25% damage / +50% poise damage when hit mid-charge); kill-stamina gems keep the charges coming; gems at Lv.21, flip per socket to Lv.1.',
  runeScopeFit:'Class + weapon', runeScopeCerim:'All Cerim', runeScopeAll:'All skills',
  runeScopeHint:'By default only this class\'s Cerim skills and runes matching the current weapon are listed; switch to All Cerim / All skills to pick across classes.',
  presetEmpty:'No saved loadouts yet: click ★ Save on the right of the tab bar.',
@@ -1923,18 +1927,14 @@ function render(){
   saveLast();
 }
 
-function builtinPresetData(){
+function classIdByZh(zh){
+  for(let i=0;i<CLASSES.length;i++){if(CLASSES[i].zh===zh)return i;}
+  return 0;
+}
+function builtinPresetData(bi){
   function g(gem,tier,ex){return {gem:gem,tier:1,ex:ex||0};}
   /* built-in preset gems use Lv.21 (tier 1); new gems default to Lv.1 (tier 0) */
   function sl(gems){const arr=gems.slice();while(arr.length<4)arr.push(null);return {cap:4,gems:arr};}
-  const st=freshState();
-  /* each item = 4 sockets = two fused pairs (1+2, 3+4) */
-  st.slots.weapon=sl([g(4),g(5),g(4),g(10)]);    /* 流血灌注 · 反击流血 */
-  st.slots.chest=sl([g(4),g(15),g(10),g(12)]);   /* 低血增伤 · 韧性伤害 */
-  st.slots.legs=sl([g(9),g(12),g(9),g(13)]);     /* 失衡回耐 · 耐耗-10% */
-  st.slots.hands=sl([g(10),g(13),g(11),g(18)]);  /* 受伤获耐 · 打断- */
-  st.slots.head=sl([g(7),g(9),g(4),g(12)]);      /* 钻石+翡翠: 击杀获得额外耐力 · 流血积累 */
-  st.slots.offhand={cap:2,gems:[g(9),g(10)]};    /* 翡翠+兽牙: 受到伤害时获得额外耐力 */
   function skillId(zh){let f=null;Object.keys(ATLAS_SKILLS).forEach(function(k){if(ATLAS_SKILLS[k].zh===zh)f=k;});return f;}
   function traitIdByZh(clsZh,trZh){
     for(let ci=0;ci<CLASSES.length;ci++){
@@ -1944,31 +1944,64 @@ function builtinPresetData(){
     }
     return null;
   }
-  const loadout={
-    mainW:4,offW:'38',cls:14,
-    rm:[skillId('闪现打击'),skillId('愤怒啸叫'),skillId('余震'),skillId('屠戮')],
-    ro:['1333182968031559806','3301092673295148571'], /* 副手: 治疗（牧师通用技能）+ 投掷（掷矛符文） */
-    ts:{
-      off:[traitIdByZh('蛮兵','旧账新算'),traitIdByZh('游侠','参差伤口')],
-      def:[traitIdByZh('野蛮人','正面迎击'),traitIdByZh('野蛮人','浴血')],
-      utl:[traitIdByZh('狂战士','怒火攻心')],
-      asc:[traitIdByZh('野蛮人','心魔')]
-    },
-    gear:{
-      weapon:"Siren Queen's Horn",
-      offhand:'Radiant Star',
-      head:'Helm Of Silence',
-      chest:'Armor Of Silence',
-      hands:'Gauntlets Of Silence',
-      legs:'Greaves Of Silence'
-    },
-    rings:['Fierce Ring','Jade Ring','Solace Ring']
-  };
+  const st=freshState();
+  let loadout;
+  if(bi===1){
+    /* 暴力推进流：骑士大剑 · 蓄力推进 · 白板装备 */
+    st.slots.weapon=sl([g(4),g(9),g(4),g(10)]);    /* 耐满增伤 · 反击流血 */
+    st.slots.chest=sl([g(4),g(15),g(10),g(12)]);   /* 低血增伤 · 韧性伤害 */
+    st.slots.legs=sl([g(9),g(13),g(9),g(12)]);     /* 耐耗-10% · 失衡回耐 */
+    st.slots.hands=sl([g(10),g(13),g(11),g(18)]);  /* 受伤获耐 · 打断- */
+    st.slots.head=sl([g(7),g(9),g(7),g(10)]);      /* 钻石+翡翠: 击杀回耐 · 钻石+兽牙: 失衡暴伤 */
+    st.slots.offhand={cap:2,gems:[null,null]};
+    loadout={
+      mainW:14,offW:'',cls:classIdByZh('骑士'),
+      rm:[skillId('推进'),skillId('裂地者'),skillId('碎甲突刺'),skillId('绝不留情')],
+      ro:[null,null],
+      ts:{
+        off:[traitIdByZh('游侠','参差伤口'),traitIdByZh('狂战士','负伤野兽')],
+        def:[traitIdByZh('野蛮人','正面迎击'),traitIdByZh('野蛮人','积怨')],
+        utl:[traitIdByZh('狂战士','怒火攻心')],
+        asc:[traitIdByZh('野蛮人','心魔')]
+      },
+      gear:{weapon:null,offhand:null,head:null,chest:null,hands:null,legs:null},
+      rings:[null,null,null]
+    };
+  }else{
+    /* 鬼人流：刺剑 · 剑斗士 · 挨打反击 */
+    st.slots.weapon=sl([g(4),g(5),g(4),g(10)]);    /* 流血灌注 · 反击流血 */
+    st.slots.chest=sl([g(4),g(15),g(10),g(12)]);   /* 低血增伤 · 韧性伤害 */
+    st.slots.legs=sl([g(9),g(12),g(9),g(13)]);     /* 失衡回耐 · 耐耗-10% */
+    st.slots.hands=sl([g(10),g(13),g(11),g(18)]);  /* 受伤获耐 · 打断- */
+    st.slots.head=sl([g(7),g(9),g(4),g(12)]);      /* 钻石+翡翠: 击杀获得额外耐力 · 流血积累 */
+    st.slots.offhand={cap:2,gems:[g(9),g(10)]};    /* 翡翠+兽牙: 受到伤害时获得额外耐力 */
+    loadout={
+      mainW:4,offW:'38',cls:14,
+      rm:[skillId('闪现打击'),skillId('愤怒啸叫'),skillId('余震'),skillId('屠戮')],
+      ro:['1333182968031559806','3301092673295148571'], /* 副手: 治疗（牧师通用技能）+ 投掷（掷矛符文） */
+      ts:{
+        off:[traitIdByZh('蛮兵','旧账新算'),traitIdByZh('游侠','参差伤口')],
+        def:[traitIdByZh('野蛮人','正面迎击'),traitIdByZh('野蛮人','浴血')],
+        utl:[traitIdByZh('狂战士','怒火攻心')],
+        asc:[traitIdByZh('野蛮人','心魔')]
+      },
+      gear:{
+        weapon:"Siren Queen's Horn",
+        offhand:'Radiant Star',
+        head:'Helm Of Silence',
+        chest:'Armor Of Silence',
+        hands:'Gauntlets Of Silence',
+        legs:'Greaves Of Silence'
+      },
+      rings:['Fierce Ring','Jade Ring','Solace Ring']
+    };
+  }
   return {v:1,ts:Date.now(),gems:{slots:st.slots},loadout:loadout};
 }
-function loadBuiltin(){
-  applyPresetObject(builtinPresetData());
-  S.curPreset={id:'builtin',name:t('presetBuiltin'),tag:t('presetBuiltinTag'),desc:t('presetBuiltinDesc'),notes:t('presetBuiltinNotes')};
+function loadBuiltin(bi){
+  bi=bi||0;
+  applyPresetObject(builtinPresetData(bi));
+  S.curPreset={id:'builtin'+bi,name:t(bi===1?'presetBrute':'presetBuiltin'),tag:t('presetBuiltinTag'),desc:t(bi===1?'presetBruteDesc':'presetBuiltinDesc'),notes:t(bi===1?'presetBruteNotes':'presetBuiltinNotes')};
   S.saveDlg=null;S.presetOpen=false;
   render();
   toast(t('presetLoaded',{name:t('presetBuiltin')}));
@@ -2050,7 +2083,7 @@ document.addEventListener('click',function(ev){
   else if(act==='cancelSave'){S.saveDlg=null;render();return;}
   else if(act==='loadPreset'){loadPreset(el.dataset.id);return;}
   else if(act==='rmPreset'){deletePreset(el.dataset.id);return;}
-  if(act==='loadBuiltin'){loadBuiltin();}
+  if(act==='loadBuiltin'){loadBuiltin(+el.dataset.bi||0);}
   else if(act==='reset'){resetAll();}
   else if(act==='view'){S.view=(el.dataset.v==='traits'?'traits':'doll');}
   else if(act==='sockQ'){
@@ -3923,12 +3956,17 @@ function renderPresets(){
   out.push('<div class="picker-head"><h3>'+t('presetTitle')+'</h3><button type="button" class="btn sm" data-act="closePresets" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
   out.push('<div class="picker-tools"><span class="preset-meta">'+t('presetHint')+'</span></div>');
   out.push('<div class="picker-list" id="presetList">');
-  // built-in sample
-  const bp=builtinPresetData();
-  out.push('<div class="preset-row"><button type="button" class="pick-row preset-main" data-act="loadBuiltin">'
-    +'<span class="pr-top"><b>'+escHtml(t('presetBuiltin'))+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(bp))+'</span></span></span>'
-    +'<span class="pr-desc">'+escHtml(t('presetBuiltinDesc'))+'</span>'
-    +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(t('presetBuiltinNotes'))+'</span></button></div>');
+  // built-in presets
+  [0,1].forEach(function(bi){
+    const bp=builtinPresetData(bi);
+    const nm=t(bi===1?'presetBrute':'presetBuiltin');
+    const de=t(bi===1?'presetBruteDesc':'presetBuiltinDesc');
+    const no=t(bi===1?'presetBruteNotes':'presetBuiltinNotes');
+    out.push('<div class="preset-row"><button type="button" class="pick-row preset-main" data-act="loadBuiltin" data-bi="'+bi+'">'
+      +'<span class="pr-top"><b>'+escHtml(nm)+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(bp))+'</span></span></span>'
+      +'<span class="pr-desc">'+escHtml(de)+'</span>'
+      +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(no)+'</span></button></div>');
+  });
   if(!PRESETS.length){
     out.push('<p class="empty" style="padding:10px">'+t('presetEmpty')+'</p>');
   }
