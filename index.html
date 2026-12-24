@@ -1579,16 +1579,18 @@ function renderDoll(M){
     const sl=S.slots[s.key];
     const fusN=(typeof S.fuse[s.key]==='number')?S.fuse[s.key]:Math.floor(sl.gems.length/2);
     function dotOf(g){return g?dotHtml(g.gem,'',gemName(g.gem)+' Lv.'+socketLv(g)):'<i class="dot empty"></i>';}
-    /* 融合对：两点装入同一金色胶囊（视觉上连在一起）；未融合的点独立显示 */
+    /* 融合对：两点装入同一金色胶囊（视觉上连在一起）；仅当对内两颗宝石都已镶嵌，空点/单颗平铺显示 */
     let dots='';
     for(let i=0;i<sl.gems.length;i+=2){
-      const has2=i+1<sl.gems.length, on=has2&&(i>>1)<fusN;
+      const has2=i+1<sl.gems.length;
+      const both=has2&&!!(sl.gems[i]&&sl.gems[i+1]);
+      const on=has2&&(i>>1)<fusN;
       const d1=dotOf(sl.gems[i]);
-      if(has2&&on){
+      if(has2&&on&&both){
         dots+='<span class="fuse-pair on" title="'+escAttr(t('fusionCount',{n:(i>>1)+1}))+'">'+d1+dotOf(sl.gems[i+1])+'</span>';
       }else{
         dots+=d1;
-        if(has2)dots+='<span class="fuse-pair">'+dotOf(sl.gems[i+1])+'</span>';
+        if(has2)dots+=dotOf(sl.gems[i+1]);
       }
     }
     const sub=fusCount[s.key]?t('fusTag',{n:fusCount[s.key]}):t('socketN',{n:sl.cap});
