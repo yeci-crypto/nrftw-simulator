@@ -854,6 +854,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .share-cv-wrap{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);padding:8px;max-height:56vh;overflow:auto}
 #shareCv{width:100%;height:auto;display:block}
 .share-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.sum-gear-h{margin-top:22px}
 </style>
 </head>
 <body>
@@ -1043,6 +1044,7 @@ const ZH={
  trkGroup:'其他副手（烟斗 / 箭袋 / 饰品）', trkTag:'无符文槽', trkNote:'公测新增副手，无符文槽，仅作配装记录',
  gearWikiNote:'装备与中文名取自公开测试版（BUILD 27503322）官方中文数据：护甲 {a} 件 · 武器 {w} 把 · 盾牌 {s} 面 · 其他副手 {t} 件；装备选择不影响宝石数值。',
  matP:'板甲', matM:'锁甲', matL:'皮甲', matC:'布甲',
+ gearStats:'装备', tblSlot:'部位', tblGear:'装备',
  importBtn:'导入', exportBtn:'导出', shareBtn:'分享',
  exportOk:'已导出：{name}', importOk:'已导入：{name}', importErr:'导入失败：文件格式不正确', importName:'导入配装',
  shareTitle:'分享配装到 B 站动态', shareCopied:'文案已复制', shareSaved:'图片已保存',
@@ -1193,6 +1195,7 @@ const EN={
  trkGroup:'Other offhands (pipe / quiver / trinket)', trkTag:'No rune slots', trkNote:'new offhand series, no rune slots, recorded for the build only',
  gearWikiNote:'Gear & Chinese names from the Open Beta build 27503322 official localization: {a} armor · {w} weapons · {s} shields · {t} other offhands; gear choice does not affect gem math.',
  matP:'Plate', matM:'Mesh', matL:'Leather', matC:'Cloth',
+ gearStats:'Gear', tblSlot:'Slot', tblGear:'Item',
  importBtn:'Import', exportBtn:'Export', shareBtn:'Share',
  exportOk:'Exported: {name}', importOk:'Imported: {name}', importErr:'Import failed: invalid file', importName:'Imported build',
  shareTitle:'Share build to Bilibili', shareCopied:'Text copied', shareSaved:'Image saved',
@@ -1789,6 +1792,25 @@ function renderSummary(M){
   }
   trows.push('</tbody></table>');
   out.push(any?trows.join(''):'<p class="empty">'+t('emptyAll')+'</p>');
+
+  /* gear summary */
+  out.push('<h3 class="sum-gear-h">'+t('gearStats')+'</h3>');
+  const grows=[];
+  function gearRow(label,txt){grows.push('<tr><td><span class="gemcell">'+label+'</span></td><td>'+txt+'</td></tr>');}
+  const gw=S.gear.weapon&&WEAPON_ITEM_BY_EN[S.gear.weapon];
+  gearRow(slotName('weapon'),gw?escHtml(itemZh(gw))+' <small>'+escHtml(wName(S.mainW))+'</small>':escHtml(wName(S.mainW)));
+  if(isTwoH(S.mainW))gearRow(slotName('offhand'),escHtml(t('offShared')));
+  else{
+    const go=S.gear.offhand&&(SHIELD_ITEM_BY_EN[S.gear.offhand]||TRINKET_ITEM_BY_EN[S.gear.offhand]);
+    gearRow(slotName('offhand'),go?escHtml(itemZh(go))+' <small>'+escHtml(+S.offW?wName(+S.offW):t('trkTag'))+'</small>':(+S.offW?escHtml(wName(+S.offW)):escHtml(t('offNone'))));
+  }
+  ['head','chest','hands','legs'].forEach(function(sk){
+    const ga=S.gear[sk]&&ARMOR_BY_NAME[S.gear[sk]];
+    gearRow(slotName(sk),ga?escHtml(itemZh(ga))+' <small>'+escHtml(armorMatName(ga.m))+'</small>':'—');
+  });
+  const rg=S.rings.filter(Boolean).map(function(n){return itemZh(RING_BY_EN[n]||n);});
+  gearRow(t('ringsTitle')+'（'+rg.length+'/3）',rg.length?escHtml(rg.join(' / ')):'—');
+  out.push('<table class="tbl"><thead><tr><th>'+t('tblSlot')+'</th><th>'+t('tblGear')+'</th></tr></thead><tbody>'+grows.join('')+'</tbody></table>');
   out.push('</div><div class="sum-col"><h3>'+t('effectTotals')+' <span class="badge">'+lines.length+'</span></h3>');
 
   const groups=new Map();
