@@ -819,6 +819,19 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .save-tip{margin:0;font-size:11.5px;color:var(--ink3);line-height:1.55}
 .save-err{margin:0;font-size:12px;color:#ff9d8b}
 .save-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+/* AI 配置与优化建议 */
+.ai-btn{margin-bottom:5px;white-space:nowrap}
+.ai-status{font-size:12px;line-height:1.6;margin:2px 0;color:var(--ink3)}
+.ai-status.ok{color:#8fe6b8}
+.ai-status.bad{color:#ff9d8b}
+.ai-status.busy{color:var(--gold2)}
+.ai-show{font-size:12px;color:var(--ink3)}
+.ai-card{width:min(680px,96vw)}
+.ai-out{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);padding:10px 12px;font-size:13px;line-height:1.8;color:#f3eee5;white-space:pre-wrap;word-break:break-word;max-height:52vh;overflow:auto}
+.ai-busy{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13px;padding:4px 0}
+.ai-busy::before{content:'';width:14px;height:14px;flex:none;border:2px solid rgba(240,195,108,.3);border-top-color:var(--gold2);border-radius:50%;animation:aispin 1s linear infinite}
+@keyframes aispin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -835,6 +848,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   <div class="mast-actions">
     <button type="button" class="btn ghost" data-act="openPresets" data-t="presetList">配装列表</button>
     <button type="button" class="btn ghost" data-act="reset" data-t="reset">清空全部</button>
+    <button type="button" class="btn ghost" data-act="openAICfg" data-t="aiCfg" id="aiCfgBtn">配置</button>
   </div>
 </header>
 
@@ -844,6 +858,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="doll" data-t="tabDoll">宝石融合</button>
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
   </nav>
+  <button type="button" class="btn ghost ai-btn" id="aiBtn" data-act="aiReview" data-t="aiReview" disabled>AI 优化</button>
   <button type="button" class="btn primary fav-btn" data-act="savePreset" data-t="saveFav">★ 收藏</button>
 </div>
 <div id="viewDoll">
@@ -901,6 +916,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
 <div id="picker" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="presets" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="saveDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
+<div id="aiCfg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
+<div id="aiDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <details class="rules">
@@ -1039,6 +1056,15 @@ const ZH={
  presetSaved:'已收藏：{name}', presetLoaded:'已载入：{name}', presetRemoved:'已删除：{name}',
  presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已清空宝石与符文技能搭配',
  curPreset:'当前配装', pbDesc:'说明', pbNotes:'注意事项',
+ aiCfg:'配置', aiCfgTitle:'AI 配置（OpenAI 兼容接口）',
+ aiCfgIntro:'填入兼容 OpenAI /v1/chat/completions 的接口（OpenAI、DeepSeek、Moonshot、OpenRouter、本地 Ollama 等）；API Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
+ aiUrl:'API 地址（Base URL）', aiModel:'模型名称', aiKey:'API Key / Token', aiKeyShow:'显示 Key',
+ aiTest:'测试连接', aiTesting:'正在测试连接…', aiOk:'连接成功', aiFail:'连接失败', aiSave:'保存配置', aiClear:'清除配置',
+ aiCfgNeed:'请先填写 API 地址、模型名称与 API Key。', aiCfgUrlBad:'API 地址需要以 http:// 或 https:// 开头。',
+ aiCfgSaved:'AI 配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 AI 配置。',
+ aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（{m}）。',
+ aiReview:'AI 优化', aiReviewTip:'让 AI 分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好 AI 并测试连接',
+ aiDlgTitle:'AI 优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
  saveDlgTitle:'收藏配装', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
  saveNamePh:'给这套配装起个名字', saveDescPh:'这套配装的定位、核心思路、适用场景…（可留空）', saveNotesPh:'使用时要注意的地方：循环手法、脆皮期、对特定 Boss 的调整…（可留空）',
  saveDlgTip:'名称、说明与注意事项会保存在配装里，并显示在标签栏上方与配装列表中。', saveCancel:'取消', saveConfirm:'保存到收藏', saveNameReq:'请先填写配装名称。',
@@ -1155,6 +1181,15 @@ const EN={
  presetSaved:'Saved: {name}', presetLoaded:'Loaded: {name}', presetRemoved:'Deleted: {name}',
  presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'Gems and rune loadout cleared',
  curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes',
+ aiCfg:'Config', aiCfgTitle:'AI Config (OpenAI-compatible)',
+ aiCfgIntro:'Enter any OpenAI /v1/chat/completions compatible endpoint (OpenAI, DeepSeek, Moonshot, OpenRouter, local Ollama…); the API key is stored only in this browser\'s localStorage and never sent anywhere else. After filling in, click Test Connection to enable the AI button in the tab bar.',
+ aiUrl:'API base URL', aiModel:'Model name', aiKey:'API Key / Token', aiKeyShow:'Show key',
+ aiTest:'Test connection', aiTesting:'Testing connection…', aiOk:'Connection OK', aiFail:'Connection failed', aiSave:'Save config', aiClear:'Clear config',
+ aiCfgNeed:'Please fill in the base URL, model name and API key first.', aiCfgUrlBad:'The base URL must start with http:// or https://.',
+ aiCfgSaved:'AI config saved; click Test Connection to verify.', aiCfgCleared:'AI config cleared.',
+ aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected ({m}).',
+ aiReview:'AI Review', aiReviewTip:'Let the AI review the current loadout and suggest optimizations', aiReviewDisabled:'Configure the AI (top-right Config) and test the connection first',
+ aiDlgTitle:'AI Suggestions', aiBusy:'Asking the model to review the current loadout…', aiClose:'Close', aiRegen:'Regenerate',
  saveDlgTitle:'Save Loadout', fieldName:'Loadout name', fieldDesc:'Description', fieldNotes:'Notes',
  saveNamePh:'Name this loadout', saveDescPh:'Role, core loop, when to use it… (optional)', saveNotesPh:'Things to watch: rotation, squishy windows, boss adjustments… (optional)',
  saveDlgTip:'The name, description and notes are stored with the loadout and shown above the tab bar and in the loadout list.', saveCancel:'Cancel', saveConfirm:'Save', saveNameReq:'Please enter a loadout name first.',
@@ -1246,7 +1281,7 @@ function freshState(){
   return {view:'doll',sel:'chest',flash:null,
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
-    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,runeScope:'fit',
+    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)}};
 }
 let S=freshState();
@@ -1571,7 +1606,7 @@ function renderSummary(M){
 
 /* ==== 08a_render.js ==== */
 function syncScrollLock(){
-  const open=!!(S.picker||S.presetOpen||S.saveDlg);
+  const open=!!(S.picker||S.presetOpen||S.saveDlg||S.aiCfgOpen||S.aiDlg);
   document.documentElement.classList.toggle('modal-open',open);
 }
 
@@ -1599,7 +1634,15 @@ function render(){
   renderPicker();
   renderPresets();
   renderSaveDlg();
+  renderAICfg();
+  renderAIDlg();
   renderPresetBanner();
+  const ab=document.getElementById('aiBtn');
+  if(ab){
+    const ok=aiReady();
+    ab.disabled=!ok;
+    ab.title=ok?t('aiReviewTip'):t('aiReviewDisabled');
+  }
 }
 
 function builtinPresetData(){
@@ -1688,6 +1731,8 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='picker'){closePicker();return;}
   if(ev.target&&ev.target.id==='presets'){S.presetOpen=false;render();return;}
   if(ev.target&&ev.target.id==='saveDlg'){S.saveDlg=null;render();return;}
+  if(ev.target&&ev.target.id==='aiCfg'){S.aiCfgOpen=false;S.aiCfg=null;render();return;}
+  if(ev.target&&ev.target.id==='aiDlg'){S.aiDlg=null;render();return;}
   const hs=ev.target.closest('.hotspot');
   if(hs){S.sel=hs.dataset.slot;render();return;}
   const el=ev.target.closest('[data-act]');
@@ -1697,6 +1742,14 @@ document.addEventListener('click',function(ev){
   else if(act==='closePresets'){S.presetOpen=false;render();return;}
   else if(act==='savePreset'){openSaveDlg();return;}
   else if(act==='confirmSave'){confirmSaveDlg();return;}
+  else if(act==='openAICfg'){openAICfg();return;}
+  else if(act==='closeAICfg'){closeAICfg();return;}
+  else if(act==='aiTest'){aiTest();return;}
+  else if(act==='aiSave'){aiSave();return;}
+  else if(act==='aiClear'){aiClear();return;}
+  else if(act==='aiReview'){openAIReview();return;}
+  else if(act==='aiRegen'){openAIReview();return;}
+  else if(act==='closeAIDlg'){S.aiDlg=null;render();return;}
   else if(act==='cancelSave'){S.saveDlg=null;render();return;}
   else if(act==='loadPreset'){loadPreset(el.dataset.id);return;}
   else if(act==='rmPreset'){deletePreset(el.dataset.id);return;}
@@ -2712,6 +2765,240 @@ function toast(msg){
   _toastTimer=setTimeout(function(){el.hidden=true;},2200);
 }
 
+/* ==== 08k_ai.js ==== */
+/* AI advisor: OpenAI-compatible chat endpoint, config in localStorage */
+const AI_KEY='wckd_ai_cfg_v1';
+let AI_CFG=null;
+function loadAICfg(){
+  try{
+    const raw=window.localStorage.getItem(AI_KEY);
+    AI_CFG=raw?JSON.parse(raw):null;
+    if(AI_CFG&&(!AI_CFG.baseUrl||!AI_CFG.model||!AI_CFG.apiKey||!AI_CFG.ok))AI_CFG.ok=false;
+  }catch(e){AI_CFG=null;}
+}
+function persistAICfg(){
+  try{
+    if(AI_CFG)window.localStorage.setItem(AI_KEY,JSON.stringify(AI_CFG));
+    else window.localStorage.removeItem(AI_KEY);
+  }catch(e){}
+}
+function aiReady(){return !!(AI_CFG&&AI_CFG.baseUrl&&AI_CFG.model&&AI_CFG.apiKey&&AI_CFG.ok);}
+const AI_SYS='你是《恶意不息》（No Rest for the Wicked）的构筑顾问。只使用用户提供的配装信息给建议，不要编造图鉴之外的数值或机制；用简体中文，简洁、可执行，按用户要求的结构输出。';
+function aiChat(userText,opts){
+  opts=opts||{};
+  const cfg=AI_CFG||{};
+  const base=String(cfg.baseUrl||'').replace(/\/+$/,'');
+  const ctl=new AbortController();
+  const timer=setTimeout(function(){ctl.abort();},opts.timeout||90000);
+  return fetch(base+'/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+(cfg.apiKey||'')},
+    body:JSON.stringify({model:cfg.model,messages:[{role:'system',content:AI_SYS},{role:'user',content:userText}],temperature:0.4,stream:false}),
+    signal:ctl.signal
+  }).then(function(r){
+    clearTimeout(timer);
+    return r.text().then(function(t){
+      let j=null;try{j=JSON.parse(t);}catch(e){}
+      if(!r.ok){
+        let msg=(j&&j.error&&j.error.message)||(j&&j.message)||('HTTP '+r.status+' '+t.slice(0,160));
+        throw new Error(msg);
+      }
+      if(!j||!j.choices||!j.choices[0])throw new Error('响应格式异常：'+t.slice(0,160));
+      const c=j.choices[0];
+      return (c.message&&c.message.content)||(c.text)||'';
+    });
+  }).catch(function(e){
+    clearTimeout(timer);
+    if(e&&e.name==='AbortError')throw new Error('请求超时（90 秒）');
+    throw e;
+  });
+}
+function buildAIPrompt(){
+  const M=bodyModel();
+  const L=[];
+  const c=CLASSES[S.cls]||CLASSES[0];
+  L.push('【当前配装】');
+  L.push('主手武器：'+wName(S.mainW)+'（'+wAlt(S.mainW)+'，'+(isTwoH(S.mainW)?'双手':'单手')+'）');
+  L.push('职业：'+clsName(c)+'（'+clsAlt(c)+'）');
+  L.push('副手：'+(isTwoH(S.mainW)?'双手占用':(+S.offW?wName(+S.offW):'无副手')));
+  const rl=[];
+  S.rm.forEach(function(id,i){if(id)rl.push('主手'+(i+1)+' '+abName(id)+'（'+abLabel(id)+'）：'+abDesc(id));});
+  S.ro.forEach(function(id,i){if(id)rl.push('副手'+(i+1)+' '+abName(id)+'（'+abLabel(id)+'）：'+abDesc(id));});
+  L.push('符文/技能：'+(rl.length?'\n  - '+rl.join('\n  - '):'无'));
+  const tl=[];
+  ['off','def','utl','asc'].forEach(function(g){
+    S.ts[g].forEach(function(id){
+      if(!id)return;
+      const p=parseTrait(id), tr=CLASSES[p[0]]&&CLASSES[p[0]].traits[p[1]];
+      if(!tr)return;
+      tl.push(t('grp_'+g)+' '+traitName(p[0],p[1])+'（'+clsName(CLASSES[p[0]])+' T'+tr.tier+'）：'+traitDesc(p[0],p[1]));
+    });
+  });
+  L.push('特质：'+(tl.length?'\n  - '+tl.join('\n  - '):'无'));
+  L.push('【宝石镶嵌】');
+  activeKeys().forEach(function(sk){
+    const sl=S.slots[sk], exm=M.exMap[sk]||[];
+    const parts=[];
+    sl.gems.forEach(function(g,idx){
+      if(!g)return;
+      const e=E[g.gem], lv=socketLv(g), ex=exm[idx]||0;
+      const pct=e.curve.indexOf('%')>=0;
+      parts.push('孔'+(idx+1)+' '+gemName(g.gem)+'（Lv.'+lv+(ex?'，升华'+ex+'层':'，未升华')+'）单颗 '+e.title+' '+display(singleX(g,M.counts,ex),pct,true));
+    });
+    if(parts.length)L.push(slotName(sk)+'：\n  - '+parts.join('\n  - '));
+    for(let a=0;a+1<sl.gems.length;a+=2){
+      const A=sl.gems[a],B=sl.gems[a+1];
+      if(!A||!B||A.gem===B.gem)continue;
+      const fus=M.lines.filter(function(l){return l.kind==='fusion'&&l.slot===sk&&l.pair===a;})[0];
+      if(!fus)continue;
+      L.push('  融合 孔'+(a+1)+'+孔'+(a+2)+'：'+gemName(A.gem)+'+'+gemName(B.gem)+'（Lv.'+fus.lv+'）→ '+E[fus.k].title+' '+valSpans(fus).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
+    }
+  });
+  const cnt=[];
+  for(let i=0;i<21;i++){
+    if(!M.counts[i])continue;
+    cnt.push(gemName(i)+'×'+M.counts[i]+(exempt(i)?'(固定值不衰减)':('，保留'+display(retOf(i,M.counts),true,false))));
+  }
+  L.push('【全身同种宝石】'+(cnt.length?cnt.join('；'):'无'));
+  const groups=new Map();
+  M.lines.forEach(function(l){
+    const e=E[l.k], key=e.ref||('k'+l.k);
+    let g=groups.get(key);
+    if(!g){g={title:e.title,parts:new Map(),n:0};groups.set(key,g);}
+    g.n++;
+    l.parts.forEach(function(p){
+      let acc=g.parts.get(p.m);
+      if(!acc){acc={x:0,pct:p.pct,sign:p.sign,tbd:false};g.parts.set(p.m,acc);}
+      if(p.x===null)acc.tbd=true;else acc.x+=p.x;
+      if(p.sign===false)acc.sign=false;
+    });
+  });
+  const tot=[];
+  groups.forEach(function(g){
+    const vals=[];
+    g.parts.forEach(function(p){vals.push(p.tbd?'待实测':display(p.x,p.pct,p.sign));});
+    tot.push(g.title+'（来源'+g.n+'）：'+vals.join(' / '));
+  });
+  L.push('【效果总览】'+(tot.length?'\n  - '+tot.join('\n  - '):'无'));
+  L.push('【任务】请评估这套配装并给出优化建议。结构：先用不超过 3 条总体结论点评当前思路；然后分「宝石调整」「符文/特质调整」「手法与注意事项」三部分，每条建议明确指出替换或新增哪一颗宝石 / 哪一个特质或技能，并给出理由；最后列出 2 条风险提示。只依据上面提供的信息，不编造数值；保持流派核心循环（挨打叠层→近战输出）。');
+  return L.join('\n');
+}
+function openAICfg(){
+  S.picker=null;S.presetOpen=false;S.saveDlg=null;S.aiDlg=null;
+  S.aiCfgOpen=true;
+  S.aiCfg={
+    baseUrl:(AI_CFG&&AI_CFG.baseUrl)||'',
+    model:(AI_CFG&&AI_CFG.model)||'',
+    apiKey:(AI_CFG&&AI_CFG.apiKey)||'',
+    test:null
+  };
+  render();
+  const inp=document.getElementById('aiUrl');
+  if(inp&&inp.focus)inp.focus();
+}
+function closeAICfg(){S.aiCfgOpen=false;S.aiCfg=null;render();}
+function aiCfgFromDom(){
+  const d=S.aiCfg;
+  const u=document.getElementById('aiUrl'), m=document.getElementById('aiModel'), k=document.getElementById('aiKey');
+  if(u)d.baseUrl=u.value.trim();
+  if(m)d.model=m.value.trim();
+  if(k)d.apiKey=k.value.trim();
+  return d;
+}
+function aiCfgValid(d){
+  if(!d.baseUrl||!d.model||!d.apiKey)return t('aiCfgNeed');
+  if(!/^https?:\/\//i.test(d.baseUrl))return t('aiCfgUrlBad');
+  return '';
+}
+function aiSave(){
+  const d=aiCfgFromDom();
+  const err=aiCfgValid(d);
+  if(err){d.test={state:'fail',msg:err};renderAICfg();return;}
+  AI_CFG={baseUrl:d.baseUrl,model:d.model,apiKey:d.apiKey,ok:false};
+  persistAICfg();
+  toast(t('aiCfgSaved'));
+  renderAICfg();
+}
+function aiTest(){
+  const d=aiCfgFromDom();
+  const err=aiCfgValid(d);
+  if(err){d.test={state:'fail',msg:err};renderAICfg();return;}
+  d.test={state:'busy'};
+  renderAICfg();
+  AI_CFG={baseUrl:d.baseUrl,model:d.model,apiKey:d.apiKey,ok:false};
+  aiChat('连接测试：请只回复四个字：连接成功',{timeout:30000}).then(function(reply){
+    AI_CFG.ok=true;persistAICfg();
+    d.test={state:'ok',msg:t('aiOk')+' · '+d.model+(reply?'（'+reply.slice(0,24)+'）':'')};
+    render();
+  }).catch(function(e){
+    d.test={state:'fail',msg:t('aiFail')+'：'+String(e.message||e)+(String(e.message||e).indexOf('Failed to fetch')>=0?'（可能是网络不可达或该接口不允许浏览器直连/CORS）':'')};
+    renderAICfg();
+  });
+}
+function aiClear(){
+  AI_CFG=null;persistAICfg();
+  if(S.aiCfg)S.aiCfg={baseUrl:'',model:'',apiKey:'',test:null};
+  render();
+  toast(t('aiCfgCleared'));
+}
+function renderAICfg(){
+  const ov=document.getElementById('aiCfg'); if(!ov)return;
+  if(!S.aiCfgOpen){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
+  const d=S.aiCfg||{baseUrl:'',model:'',apiKey:'',test:null};
+  const out=[];
+  out.push('<div class="picker-card save-card" role="document">');
+  out.push('<div class="picker-head"><h3>'+t('aiCfgTitle')+'</h3><button type="button" class="btn sm" data-act="closeAICfg" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
+  out.push('<div class="save-body">');
+  out.push('<p class="save-tip">'+t('aiCfgIntro')+'</p>');
+  out.push('<label class="field"><span class="field-lab">'+t('aiUrl')+'</span><input class="search" id="aiUrl" type="text" placeholder="https://api.openai.com/v1" value="'+escAttr(d.baseUrl||'')+'"></label>');
+  out.push('<label class="field"><span class="field-lab">'+t('aiModel')+'</span><input class="search" id="aiModel" type="text" placeholder="gpt-4o-mini / deepseek-chat / …" value="'+escAttr(d.model||'')+'"></label>');
+  out.push('<label class="field"><span class="field-lab">'+t('aiKey')+'</span><input class="search" id="aiKey" type="password" autocomplete="off" placeholder="sk-…" value="'+escAttr(d.apiKey||'')+'"></label>');
+  out.push('<label class="inline ai-show"><input type="checkbox" id="aiKeyShow"> '+t('aiKeyShow')+'</label>');
+  let st='';
+  if(d.test){
+    if(d.test.state==='busy')st='<p class="ai-status busy">'+t('aiTesting')+'</p>';
+    else if(d.test.state==='ok')st='<p class="ai-status ok">✓ '+escHtml(d.test.msg)+'</p>';
+    else st='<p class="ai-status bad">✕ '+escHtml(d.test.msg)+'</p>';
+  }else{
+    st='<p class="ai-status">'+(aiReady()?t('aiStateOk',{m:AI_CFG.model}):t('aiStateNone'))+'</p>';
+  }
+  out.push(st);
+  out.push('<div class="save-act"><button type="button" class="btn ghost" data-act="aiClear">'+t('aiClear')+'</button><button type="button" class="btn ghost" data-act="aiSave">'+t('aiSave')+'</button><button type="button" class="btn primary" data-act="aiTest">'+t('aiTest')+'</button></div>');
+  out.push('</div></div>');
+  ov.innerHTML=out.join('');ov.hidden=false;syncScrollLock();
+}
+function openAIReview(){
+  if(!aiReady()){toast(t('aiReviewDisabled'));return;}
+  if(S.aiDlg&&S.aiDlg.busy)return;
+  S.aiDlg={busy:true,text:'',err:''};
+  render();
+  aiChat(buildAIPrompt(),{timeout:120000}).then(function(text){
+    S.aiDlg={busy:false,text:String(text||'').trim()||'（模型返回了空内容）',err:''};
+    render();
+  }).catch(function(e){
+    let msg=String(e.message||e);
+    if(/Failed to fetch|NetworkError|Load failed/i.test(msg))msg+='（可能是网络不可达、接口不允许浏览器直连 CORS，或地址填写有误）';
+    S.aiDlg={busy:false,text:'',err:msg};
+    render();
+  });
+}
+function renderAIDlg(){
+  const ov=document.getElementById('aiDlg'); if(!ov)return;
+  if(!S.aiDlg){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
+  const d=S.aiDlg;
+  const out=[];
+  out.push('<div class="picker-card ai-card" role="document">');
+  out.push('<div class="picker-head"><h3>'+t('aiDlgTitle')+'</h3><button type="button" class="btn sm" data-act="closeAIDlg" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
+  out.push('<div class="save-body">');
+  if(d.busy)out.push('<p class="ai-busy">'+t('aiBusy')+'</p>');
+  if(d.err)out.push('<p class="ai-status bad">✕ '+escHtml(d.err)+'</p>');
+  if(d.text)out.push('<div class="ai-out">'+escHtml(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')+'</div>');
+  out.push('<div class="save-act"><button type="button" class="btn ghost" data-act="closeAIDlg">'+t('aiClose')+'</button><button type="button" class="btn primary" data-act="aiRegen"'+(d.busy?' disabled':'')+'>'+t('aiRegen')+'</button></div>');
+  out.push('</div></div>');
+  ov.innerHTML=out.join('');ov.hidden=false;syncScrollLock();
+}
+loadAICfg();
+
 /* ==== 09_change_input.js ==== */
 document.addEventListener('input',function(ev){
   if(ev.target&&ev.target.id==='pickSearch'){
@@ -2722,6 +3009,20 @@ document.addEventListener('input',function(ev){
     if(ev.target.id==='svName'){S.saveDlg.name=ev.target.value;if(S.saveDlg.err){S.saveDlg.err='';var er=document.querySelector('.save-err');if(er)er.remove();}}
     else if(ev.target.id==='svDesc')S.saveDlg.desc=ev.target.value;
     else if(ev.target.id==='svNotes')S.saveDlg.notes=ev.target.value;
+  }
+  if(S.aiCfgOpen&&S.aiCfg&&ev.target){
+    if(ev.target.id==='aiUrl')S.aiCfg.baseUrl=ev.target.value;
+    else if(ev.target.id==='aiModel')S.aiCfg.model=ev.target.value;
+    else if(ev.target.id==='aiKey')S.aiCfg.apiKey=ev.target.value;
+    if(S.aiCfg.test&&S.aiCfg.test.state==='fail'){S.aiCfg.test=null;var as=document.querySelector('.ai-status');if(as)as.remove();}
+  }
+});
+
+document.addEventListener('change',function(ev){
+  const el=ev.target;
+  if(el&&el.id==='aiKeyShow'){
+    const inp=document.getElementById('aiKey');
+    if(inp)inp.type=el.checked?'text':'password';
   }
 });
 
@@ -2736,6 +3037,8 @@ document.addEventListener('change',function(ev){
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if(S.saveDlg){S.saveDlg=null;render();}
+    else if(S.aiDlg){S.aiDlg=null;render();}
+    else if(S.aiCfgOpen){S.aiCfgOpen=false;S.aiCfg=null;render();}
     else if(S.picker)closePicker();
   }else if(ev.key==='Enter'&&ev.target&&ev.target.id==='svName'&&S.saveDlg){
     ev.preventDefault();
