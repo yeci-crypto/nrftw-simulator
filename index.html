@@ -795,6 +795,30 @@ mark.kw{background:rgba(240,195,108,.2);color:#ffdca6;border-bottom:1px solid rg
 .picker-overlay{overflow:hidden}
 html.modal-open,html.modal-open body{overflow:hidden}
 
+
+/* 当前配装信息条 + 收藏弹窗 */
+.preset-banner{margin:0 0 12px;padding:10px 14px 11px;border:1px solid rgba(240,195,108,.4);border-left:3px solid var(--gold);
+  background:linear-gradient(180deg,rgba(240,195,108,.12),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 26px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.preset-banner[hidden]{display:none}
+.pb-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pb-tag{font-size:10px;line-height:1.6;padding:0 6px;border:1px solid rgba(240,195,108,.5);background:rgba(240,195,108,.16);color:#f6d79a;letter-spacing:1px;white-space:nowrap}
+.pb-name{font:700 16px/1.35 var(--font-serif);letter-spacing:1.5px;color:#faf5ea}
+.pb-desc,.pb-notes{margin:5px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.pb-k{display:inline-block;margin-right:6px;font-weight:700;color:var(--gold2)}
+.pb-notes .pb-k{color:#ffb09c}
+.preset-desc-txt,.preset-notes-txt{display:block;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.preset-desc-txt .pb-k,.preset-notes-txt .pb-k{font-weight:700;color:var(--gold2)}
+.preset-notes-txt .pb-k{color:#ffb09c}
+.save-card{width:min(560px,96vw)}
+.save-body{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field-lab{font:700 12px/1.5 var(--font-serif);letter-spacing:1px;color:var(--gold2)}
+.save-ta{resize:vertical;min-height:76px;font:13px/1.6 var(--font-sans);width:100%;padding:7px 9px}
+.save-tip{margin:0;font-size:11.5px;color:var(--ink3);line-height:1.55}
+.save-err{margin:0;font-size:12px;color:#ff9d8b}
+.save-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -814,6 +838,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   </div>
 </header>
 
+<section class="preset-banner" id="presetBanner" aria-live="polite" hidden></section>
 <div class="tabs-bar">
   <nav class="top-tabs" role="tablist">
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="doll" data-t="tabDoll">宝石融合</button>
@@ -875,6 +900,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 
 <div id="picker" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="presets" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
+<div id="saveDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <details class="rules">
@@ -1003,14 +1029,19 @@ const ZH={
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
  tabDoll:'宝石融合', tabTraits:'符文技能',
  saveFav:'★ 收藏', presetList:'配装列表', presetTitle:'配装列表',
- presetHint:'点击配装即可载入；「收藏」会同时保存宝石镶嵌与符文技能搭配（存在浏览器本地）。',
+ presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「★ 收藏」先弹出面板填写名称、说明与注意事项，再保存宝石镶嵌与符文技能搭配（存在浏览器本地）。',
  presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'刺剑（海妖女王之角）· 剑斗士｜技能：闪现打击 + 愤怒啸叫 + 余震 + 屠戮｜特质：旧账新算 / 参差伤口（进攻）· 正面迎击 / 浴血（防御）· 怒火攻心（辅助）· 心魔（升华）｜武器推荐（4 孔双融合）：金属钉+黑珍珠（流血灌注）+ 金属钉+兽牙（反击流血）｜防具推荐（4 孔×4）：胸甲 金属钉+大理石 / 兽牙+花岗石、腿部 翡翠+花岗石 / 翡翠+玉石、手套 兽牙+玉石 / 羽毛+盾徽、头部 黑珍珠+翡翠 / 金属钉+花岗石｜副手推荐：轻盾（2 孔）宝石+月光石（专注消耗减少）。共 22 颗 Lv.21 宝石、11 条融合。',
+ presetBuiltinNotes:'挨打叠层：先吃几下叠野蛮 / 狂怒 / 甲壳，再开闪现打击触发参差伤口并泄嗜血；心魔期间不要闪避；血量偏低时优先愤怒啸叫回血。副手可按需换成受击回体 / 受击回专注的搭配；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
  runeScopeFit:'适配当前', runeScopeCerim:'全部 Cerim', runeScopeAll:'全部技能',
  runeScopeHint:'默认只列当前职业 Cerim 与当前武器适配符文；切到「全部 Cerim / 全部技能」可跨职业挑选（如刺剑带闪现打击、愤怒啸叫）。',
  presetEmpty:'还没有收藏的配装：点标签栏右侧「★ 收藏」保存当前搭配。',
  presetMeta:'{g} 颗宝石 · {w} · {cls} · 符文 {r}/6 · 特质 {t}/6',
  presetSaved:'已收藏：{name}', presetLoaded:'已载入：{name}', presetRemoved:'已删除：{name}',
  presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已清空宝石与符文技能搭配',
+ curPreset:'当前配装', pbDesc:'说明', pbNotes:'注意事项',
+ saveDlgTitle:'收藏配装', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
+ saveNamePh:'给这套配装起个名字', saveDescPh:'这套配装的定位、核心思路、适用场景…（可留空）', saveNotesPh:'使用时要注意的地方：循环手法、脆皮期、对特定 Boss 的调整…（可留空）',
+ saveDlgTip:'名称、说明与注意事项会保存在配装里，并显示在标签栏上方与配装列表中。', saveCancel:'取消', saveConfirm:'保存到收藏', saveNameReq:'请先填写配装名称。',
  traitsTitle:'特质搭配',
  loadoutStats:'{cls} · 特质 {tr}/{trm} · 技能 {sk}/{skm} · 符文 {rn}/{rnm}',
  traitsNote:'数据取自 WCKD 职业图鉴（BUILD 36880）：24 职业 / 384 条特质 / 职业 Cerim 技能与 221 条符文技能，均含中英文名称与说明。Wiki 机制：职业由当前武器原型决定；职业升级解锁特质，可与其他职业自由混用、无锁定（FFT 式职业系统）。搭配上限（特质 3 / 技能 2 / 符文 3）与参考关键词为模拟设定；搭配栏仅作示意，不参与宝石数值计算。',
@@ -1064,7 +1095,7 @@ const ZH={
   +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
-  +'<li><b>配装收藏与清空</b>：标签栏右侧「★ 收藏」把当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）连同符文技能搭配（主/副手武器、职业、主副手符文/技能、10 槽特质）整体保存到浏览器本地 localStorage；「配装列表」可载入或删除已收藏配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配，不影响收藏。界面仅保留中文（已移除中英切换）。</li>'
+  +'<li><b>配装收藏与清空</b>：点标签栏右侧「★ 收藏」会先弹出面板，填写配装名称、说明与注意事项后保存；保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、10 槽特质），存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入或删除已收藏配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响收藏。界面仅保留中文（已移除中英切换）。</li>'
   +'</ul>'
 };
 
@@ -1114,14 +1145,19 @@ const EN={
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
  tabDoll:'Gem Fusion', tabTraits:'Rune Skills',
  saveFav:'★ Save', presetList:'Loadouts', presetTitle:'Loadouts',
- presetHint:'Click a loadout to load it; Save stores both gem socketing and the rune / trait loadout in browser storage.',
+ presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); ★ Save opens a panel for name, description and notes, then stores both gem socketing and the rune / trait loadout in browser storage.',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Rapier (Siren Queen’s Horn) · Fencer | skills: Blink Strike + Wrathful Scream + Aftershock + Massacre | traits: 旧账新算 / 参差伤口 (Off) · 正面迎击 / 浴血 (Def) · 怒火攻心 (Util) · 心魔 (Asc) | weapon (4 sockets, two fusions): Spike+Black Pearl (bleed infusion) + Spike+Fang (retaliation bleed) | armour (4 sockets each): chest Spike+Marble / Fang+Granite, legs Emerald+Granite / Emerald+Jade, hands Fang+Jade / Feather+Ward, head Black Pearl+Emerald / Spike+Granite | off-hand: Light Shield (2 sockets) Jewel+Moon Stone (lower focus cost). 22 gems at Lv.21, 11 fusions.',
+ presetBuiltinNotes:'Stack by getting hit: take a few hits to build Savagery / Rage / Carapace, then open with Blink Strike to trigger the Jagged Wound window and dump Bloodlust; do not dodge while 心魔 is active; use Wrathful Scream first when low. The off-hand can be swapped to hit-stamina or hit-focus pairs; gems are stored at Lv.21 and can be flipped per socket to Lv.1.',
  runeScopeFit:'Class + weapon', runeScopeCerim:'All Cerim', runeScopeAll:'All skills',
  runeScopeHint:'By default only this class\'s Cerim skills and runes matching the current weapon are listed; switch to All Cerim / All skills to pick across classes.',
  presetEmpty:'No saved loadouts yet: click ★ Save on the right of the tab bar.',
  presetMeta:'{g} gems · {w} · {cls} · runes {r}/6 · traits {t}/6',
  presetSaved:'Saved: {name}', presetLoaded:'Loaded: {name}', presetRemoved:'Deleted: {name}',
  presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'Gems and rune loadout cleared',
+ curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes',
+ saveDlgTitle:'Save Loadout', fieldName:'Loadout name', fieldDesc:'Description', fieldNotes:'Notes',
+ saveNamePh:'Name this loadout', saveDescPh:'Role, core loop, when to use it… (optional)', saveNotesPh:'Things to watch: rotation, squishy windows, boss adjustments… (optional)',
+ saveDlgTip:'The name, description and notes are stored with the loadout and shown above the tab bar and in the loadout list.', saveCancel:'Cancel', saveConfirm:'Save', saveNameReq:'Please enter a loadout name first.',
  traitsTitle:'Trait Loadout',
  loadoutStats:'{cls} · traits {tr}/{trm} · skills {sk}/{skm} · runes {rn}/{rnm}',
  traitsNote:'Data from the WCKD Class Atlas (BUILD 36880): 24 classes / 384 traits / class Cerim skills and 221 rune skills, each with Chinese and English names and descriptions. Wiki mechanics: the active weapon archetype determines your class; leveling a class unlocks traits that mix freely across classes with no lock-in (FFT-style jobs). Loadout caps (3 traits / 2 skills / 3 runes) and suggested keywords are simulator assumptions; the loadout is display only and not used in gem math.',
@@ -1210,7 +1246,7 @@ function freshState(){
   return {view:'doll',sel:'chest',flash:null,
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
-    picker:null,pickQ:'',pickClass:'',presetOpen:false,runeScope:'fit',
+    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,runeScope:'fit',
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)}};
 }
 let S=freshState();
@@ -1535,7 +1571,7 @@ function renderSummary(M){
 
 /* ==== 08a_render.js ==== */
 function syncScrollLock(){
-  const open=!!(S.picker||S.presetOpen);
+  const open=!!(S.picker||S.presetOpen||S.saveDlg);
   document.documentElement.classList.toggle('modal-open',open);
 }
 
@@ -1562,6 +1598,8 @@ function render(){
   }
   renderPicker();
   renderPresets();
+  renderSaveDlg();
+  renderPresetBanner();
 }
 
 function builtinPresetData(){
@@ -1599,7 +1637,8 @@ function builtinPresetData(){
 }
 function loadBuiltin(){
   applyPresetObject(builtinPresetData());
-  S.presetOpen=false;
+  S.curPreset={id:'builtin',name:t('presetBuiltin'),tag:t('presetBuiltinTag'),desc:t('presetBuiltinDesc'),notes:t('presetBuiltinNotes')};
+  S.saveDlg=null;S.presetOpen=false;
   render();
   toast(t('presetLoaded',{name:t('presetBuiltin')}));
 }
@@ -1648,6 +1687,7 @@ function rmSlot(kind,i){
 document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='picker'){closePicker();return;}
   if(ev.target&&ev.target.id==='presets'){S.presetOpen=false;render();return;}
+  if(ev.target&&ev.target.id==='saveDlg'){S.saveDlg=null;render();return;}
   const hs=ev.target.closest('.hotspot');
   if(hs){S.sel=hs.dataset.slot;render();return;}
   const el=ev.target.closest('[data-act]');
@@ -1655,7 +1695,9 @@ document.addEventListener('click',function(ev){
   const act=el.dataset.act;
   if(act==='openPresets'){S.presetOpen=true;S.picker=null;render();return;}
   else if(act==='closePresets'){S.presetOpen=false;render();return;}
-  else if(act==='savePreset'){savePreset();return;}
+  else if(act==='savePreset'){openSaveDlg();return;}
+  else if(act==='confirmSave'){confirmSaveDlg();return;}
+  else if(act==='cancelSave'){S.saveDlg=null;render();return;}
   else if(act==='loadPreset'){loadPreset(el.dataset.id);return;}
   else if(act==='rmPreset'){deletePreset(el.dataset.id);return;}
   if(act==='loadBuiltin'){loadBuiltin();}
@@ -2470,7 +2512,7 @@ function loadPresets(){
   try{
     const raw=window.localStorage.getItem(PRESET_KEY);
     const arr=raw?JSON.parse(raw):[];
-    PRESETS=Array.isArray(arr)?arr.filter(function(p){return p&&p.data&&p.id;}).map(function(p){p.data=normPresetData(p.data);return p;}):[];
+    PRESETS=Array.isArray(arr)?arr.filter(function(p){return p&&p.data&&p.id;}).map(function(p){p.data=normPresetData(p.data);p.desc=(typeof p.desc==='string')?p.desc:'';p.notes=(typeof p.notes==='string')?p.notes:'';return p;}):[];
   }catch(e){PRESETS=[];}
 }
 function persistPresets(){
@@ -2499,13 +2541,49 @@ function snapshotState(){
     loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts))}
   };
 }
-function savePreset(){
+function openSaveDlg(){
+  S.picker=null;S.presetOpen=false;
+  S.saveDlg={name:nextPresetName(),desc:'',notes:'',err:''};
+  render();
+  const inp=document.getElementById('svName');
+  if(inp){inp.focus();if(inp.select)inp.select();}
+}
+function confirmSaveDlg(){
+  if(!S.saveDlg)return;
+  const d=S.saveDlg;
+  const n=document.getElementById('svName'), de=document.getElementById('svDesc'), no=document.getElementById('svNotes');
+  if(n)d.name=n.value; if(de)d.desc=de.value; if(no)d.notes=no.value;
+  if(!String(d.name||'').trim()){d.err=t('saveNameReq');renderSaveDlg();const inp=document.getElementById('svName');if(inp)inp.focus();return;}
+  savePreset({name:d.name,desc:d.desc,notes:d.notes});
+}
+function renderSaveDlg(){
+  const ov=document.getElementById('saveDlg'); if(!ov)return;
+  if(!S.saveDlg){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
+  const d=S.saveDlg;
+  const out=[];
+  out.push('<div class="picker-card save-card" role="document">');
+  out.push('<div class="picker-head"><h3>'+t('saveDlgTitle')+'</h3><button type="button" class="btn sm" data-act="cancelSave" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
+  out.push('<div class="save-body">');
+  out.push('<label class="field"><span class="field-lab">'+t('fieldName')+'</span><input class="search" id="svName" type="text" maxlength="60" placeholder="'+escAttr(t('saveNamePh'))+'" value="'+escAttr(d.name||'')+'"></label>');
+  if(d.err)out.push('<p class="save-err">'+escHtml(d.err)+'</p>');
+  out.push('<label class="field"><span class="field-lab">'+t('fieldDesc')+'</span><textarea class="search save-ta" id="svDesc" rows="3" placeholder="'+escAttr(t('saveDescPh'))+'">'+escHtml(d.desc||'')+'</textarea></label>');
+  out.push('<label class="field"><span class="field-lab">'+t('fieldNotes')+'</span><textarea class="search save-ta" id="svNotes" rows="3" placeholder="'+escAttr(t('saveNotesPh'))+'">'+escHtml(d.notes||'')+'</textarea></label>');
+  out.push('<p class="save-tip">'+t('saveDlgTip')+'</p>');
+  out.push('<div class="save-act"><button type="button" class="btn ghost" data-act="cancelSave">'+t('saveCancel')+'</button><button type="button" class="btn primary" data-act="confirmSave">'+t('saveConfirm')+'</button></div>');
+  out.push('</div></div>');
+  ov.innerHTML=out.join('');ov.hidden=false;syncScrollLock();
+}
+function savePreset(meta){
   const snap=snapshotState();
   const id='p'+snap.ts+'-'+Math.random().toString(36).slice(2,6);
-  const name=nextPresetName();
-  PRESETS.push({id:id,name:name,ts:snap.ts,data:snap});
+  const m=meta||{};
+  const name=String(m.name||'').trim()||nextPresetName();
+  const desc=String(m.desc||'').trim(), notes=String(m.notes||'').trim();
+  const rec={id:id,name:name,ts:snap.ts,desc:desc,notes:notes,data:snap};
+  PRESETS.push(rec);
   persistPresets();
-  S.presetOpen=false;
+  S.saveDlg=null;S.presetOpen=false;
+  S.curPreset={id:rec.id,name:rec.name,desc:rec.desc,notes:rec.notes};
   render();
   toast(t('presetSaved',{name:name}));
 }
@@ -2513,7 +2591,8 @@ function loadPreset(id){
   const p=PRESETS.filter(function(x){return x.id===id;})[0];
   if(!p)return;
   applyPresetObject(p.data);
-  S.presetOpen=false;
+  S.curPreset={id:p.id,name:p.name,desc:p.desc||'',notes:p.notes||''};
+  S.saveDlg=null;S.presetOpen=false;
   render();
   toast(t('presetLoaded',{name:p.name}));
 }
@@ -2522,6 +2601,7 @@ function deletePreset(id){
   if(!p)return;
   PRESETS=PRESETS.filter(function(x){return x.id!==id;});
   persistPresets();
+  if(S.curPreset&&S.curPreset.id===id){S.curPreset=null;S.saveDlg=null;}
   render();
   toast(t('presetRemoved',{name:p.name}));
 }
@@ -2590,7 +2670,8 @@ function renderPresets(){
   const bp=builtinPresetData();
   out.push('<div class="preset-row"><button type="button" class="pick-row preset-main" data-act="loadBuiltin">'
     +'<span class="pr-top"><b>'+escHtml(t('presetBuiltin'))+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(bp))+'</span></span></span>'
-    +'<span class="pr-desc">'+escHtml(t('presetBuiltinDesc'))+'</span></button></div>');
+    +'<span class="pr-desc">'+escHtml(t('presetBuiltinDesc'))+'</span>'
+    +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(t('presetBuiltinNotes'))+'</span></button></div>');
   if(!PRESETS.length){
     out.push('<p class="empty" style="padding:10px">'+t('presetEmpty')+'</p>');
   }
@@ -2598,7 +2679,10 @@ function renderPresets(){
     out.push('<div class="preset-row">'
       +'<button type="button" class="pick-row preset-main" data-act="loadPreset" data-id="'+escAttr(p.id)+'">'
       +'<span class="pr-top"><b>★ '+escHtml(p.name)+'</b><span class="pr-tags"><span class="pr-tag">'+escHtml(fmtPresetTime(p.ts))+'</span></span></span>'
-      +'<span class="pr-desc">'+escHtml(presetMetaHTML(p.data))+'</span></button>'
+      +'<span class="pr-desc">'+escHtml(presetMetaHTML(p.data))+'</span>'
+      +(p.desc?'<span class="pr-desc preset-desc-txt"><b class="pb-k">'+escHtml(t('pbDesc'))+'</b>'+escHtml(p.desc)+'</span>':'')
+      +(p.notes?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(p.notes)+'</span>':'')
+      +'</button>'
       +'<button type="button" class="btn sm" data-act="rmPreset" data-id="'+escAttr(p.id)+'">'+t('presetDelete')+'</button>'
       +'</div>');
   });
@@ -2606,6 +2690,16 @@ function renderPresets(){
   ov.innerHTML=out.join('');
   ov.hidden=false;
   syncScrollLock();
+}
+function renderPresetBanner(){
+  const el=document.getElementById('presetBanner'); if(!el)return;
+  const c=S.curPreset;
+  if(!c){el.hidden=true;el.innerHTML='';return;}
+  const out=[];
+  out.push('<div class="pb-head"><span class="pb-tag">'+t('curPreset')+'</span><span class="pb-name">'+escHtml(c.name)+'</span>'+(c.tag?'<span class="pr-tag gold">'+escHtml(c.tag)+'</span>':'')+'</div>');
+  if(c.desc)out.push('<p class="pb-desc"><span class="pb-k">'+t('pbDesc')+'</span>'+escHtml(c.desc)+'</p>');
+  if(c.notes)out.push('<p class="pb-notes"><span class="pb-k">'+t('pbNotes')+'</span>'+escHtml(c.notes)+'</p>');
+  el.innerHTML=out.join('');el.hidden=false;
 }
 loadPresets();
 let _toastTimer=null;
@@ -2624,6 +2718,11 @@ document.addEventListener('input',function(ev){
     S.pickQ=ev.target.value;
     updatePickerList();
   }
+  if(S.saveDlg&&ev.target){
+    if(ev.target.id==='svName'){S.saveDlg.name=ev.target.value;if(S.saveDlg.err){S.saveDlg.err='';var er=document.querySelector('.save-err');if(er)er.remove();}}
+    else if(ev.target.id==='svDesc')S.saveDlg.desc=ev.target.value;
+    else if(ev.target.id==='svNotes')S.saveDlg.notes=ev.target.value;
+  }
 });
 
 document.addEventListener('change',function(ev){
@@ -2635,7 +2734,13 @@ document.addEventListener('change',function(ev){
 });
 
 document.addEventListener('keydown',function(ev){
-  if(ev.key==='Escape'&&S.picker)closePicker();
+  if(ev.key==='Escape'){
+    if(S.saveDlg){S.saveDlg=null;render();}
+    else if(S.picker)closePicker();
+  }else if(ev.key==='Enter'&&ev.target&&ev.target.id==='svName'&&S.saveDlg){
+    ev.preventDefault();
+    confirmSaveDlg();
+  }
 });
 
 render();
