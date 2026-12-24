@@ -884,7 +884,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   <button type="button" class="btn ghost ai-btn" data-act="importBuild" data-t="importBtn">导入</button>
   <button type="button" class="btn ghost ai-btn" data-act="exportBuild" data-t="exportBtn">导出</button>
   <button type="button" class="btn ghost ai-btn" data-act="openShare" data-t="shareBtn">分享</button>
-  <button type="button" class="btn ghost ai-btn" data-act="openPR" data-t="prBtn">投稿</button>
+  <button type="button" class="btn ghost ai-btn" id="prBtn" data-act="openPR" data-t="prBtn" disabled>投稿</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
   <button type="button" class="btn primary fav-btn" data-act="savePreset" data-t="saveFav">★ 收藏</button>
 </div>
@@ -946,7 +946,6 @@ html.modal-open,html.modal-open body{overflow:hidden}
 <div id="aiCfg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="aiDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="shareDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
-<div id="prDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <details class="rules">
@@ -1052,12 +1051,14 @@ const ZH={
  shareSecLoad:'武器与职业', shareSecGear:'装备与戒指',
  shareHint:'①「下载图片」保存图文卡片 → ②「复制文案」 → ③「打开 B 站动态」登录后粘贴文字并上传图片发布（浏览器页面无法代登录 B 站，最后一步需手动完成）。',
  prBtn:'投稿', prTitle:'投稿配装（创建 PR）',
- prTip:'配装 JSON 会提交到 GitHub 仓库 {owner}/{repo} 的 builds/ 目录并自动创建 Pull Request；仓库主直接建分支，其他人先自动 fork。',
- prTokenLab:'GitHub Token', prTokenPh:'fine-grained token：对本仓库开通 Contents 与 Pull requests 的 Read and write',
- prTokenSave:'保存令牌（存本地）', prTokenSaved:'令牌已保存到本地',
+ prCfgIntro:'投稿配装：填写 GitHub Token 后，可一键把当前配装作为 Pull Request 提交到仓库（PR 描述会附带完整配装汇总）。Token 只保存在本机浏览器。',
+ prTokenLab:'GitHub Token（投稿用）', prTokenPh:'fine-grained token：对本仓库开通 Contents 与 Pull requests 的 Read and write',
+ prTokenSaved:'令牌已保存到本地',
+ prBusyTip:'正在投稿…',
+ prNeedCfg:'请先在「配置」中填写 GitHub Token（投稿用）',
  prDescPh:'一句话介绍这套配装（可选，显示在 PR 描述里）', prSubmit:'创建 PR',
  prStepUser:'正在验证令牌…', prStepFork:'正在 fork 仓库到 {user}…', prStepBranch:'正在创建分支…', prStepFile:'正在提交配装文件…', prStepPull:'正在创建 Pull Request…',
- prDone:'PR 已创建', prFail:'投稿失败', prErrNoToken:'请先填写 GitHub Token', prErr401:'令牌无效或已过期', prErr403:'令牌权限不足（需要本仓库 Contents 与 Pull requests 的读写权限）',
+ prDone:'PR 已创建，已打开新页面', prFail:'投稿失败', prErrNoToken:'请先在「配置」中填写 GitHub Token', prErr401:'令牌无效或已过期', prErr403:'令牌权限不足（需要本仓库 Contents 与 Pull requests 的读写权限）',
  ringsTitle:'戒指', ringCount:'{n}/3', ringSlotN:'戒指 {n}', ringWorn:'已佩戴', ringUnique:'独特',
  ringNote:'戒指没有宝石孔，最多佩戴 3 枚（不可重复）；数据来自公开测试版官方中文（BUILD 27503322）。',
  pairEmpty:'两颗相邻宝石融合', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
@@ -1200,12 +1201,14 @@ const EN={
  shareSecLoad:'Weapon & class', shareSecGear:'Gear & rings',
  shareHint:'1) Save the card image 2) Copy the text 3) Open bilibili dynamic page, paste and upload (the page cannot post on your behalf).',
  prBtn:'Submit', prTitle:'Submit build (create a PR)',
- prTip:'The build JSON is committed to the builds/ folder of {owner}/{repo} and a Pull Request is created automatically; the repo owner gets a direct branch, others are forked first.',
- prTokenLab:'GitHub Token', prTokenPh:'fine-grained token with Contents & Pull requests read/write on this repo',
- prTokenSave:'Save token (local)', prTokenSaved:'Token saved locally',
+ prCfgIntro:'Build submission: enter a GitHub Token to submit the current build as a Pull Request (the PR description includes the full build summary). The token is stored locally only.',
+ prTokenLab:'GitHub Token (for submission)', prTokenPh:'fine-grained token with Contents & Pull requests read/write on this repo',
+ prTokenSaved:'Token saved locally',
+ prBusyTip:'Submitting…',
+ prNeedCfg:'Configure a GitHub Token first (配置 panel)',
  prDescPh:'One-line intro of the build (optional, shown in the PR description)', prSubmit:'Create PR',
  prStepUser:'Verifying token…', prStepFork:'Forking the repo to {user}…', prStepBranch:'Creating branch…', prStepFile:'Committing build file…', prStepPull:'Creating Pull Request…',
- prDone:'PR created', prFail:'Submit failed', prErrNoToken:'Enter a GitHub Token first', prErr401:'Token invalid or expired', prErr403:'Insufficient token scope (needs Contents & Pull requests read/write on this repo)',
+ prDone:'PR created, opened in a new tab', prFail:'Submit failed', prErrNoToken:'Configure a GitHub Token first', prErr401:'Token invalid or expired', prErr403:'Insufficient token scope (needs Contents & Pull requests read/write on this repo)',
  ringsTitle:'Rings', ringCount:'{n}/3', ringSlotN:'Ring {n}', ringWorn:'worn', ringUnique:'Unique',
  ringNote:'Rings have no gem sockets; wear up to 3 (no duplicates). Data: open beta build 27503322 official zh.',
  pairEmpty:'two adjacent gems fuse here', pairSame:'same gem type does not fuse', pairNeed:'swap in a different gem to fuse',
@@ -1355,7 +1358,7 @@ function freshState(){
   return {view:'doll',sel:'chest',flash:null,
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
-    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',shareDlg:null,prDlg:null,
+    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',shareDlg:null,prBusy:false,
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)},
     gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null},
     rings:[null,null,null]};
@@ -1825,7 +1828,7 @@ function renderSummary(M){
 
 /* ==== 08a_render.js ==== */
 function syncScrollLock(){
-  const open=!!(S.picker||S.presetOpen||S.saveDlg||S.aiCfgOpen||S.aiDlg||S.shareDlg||S.prDlg);
+  const open=!!(S.picker||S.presetOpen||S.saveDlg||S.aiCfgOpen||S.aiDlg||S.shareDlg);
   document.documentElement.classList.toggle('modal-open',open);
 }
 
@@ -1856,13 +1859,18 @@ function render(){
   renderAICfg();
   renderAIDlg();
   renderShareDlg();
-  renderPRDlg();
   renderPresetBanner();
   const ab=document.getElementById('aiBtn');
   if(ab){
     const ok=aiReady();
     ab.disabled=!ok;
     ab.title=ok?t('aiReviewTip'):t('aiReviewDisabled');
+  }
+  const pb=document.getElementById('prBtn');
+  if(pb){
+    const ok=ghTokenReady();
+    pb.disabled=!ok||!!S.prBusy;
+    pb.title=ok?(S.prBusy?t('prBusyTip'):t('prTip',{owner:GH_OWNER,repo:GH_REPO})):t('prNeedCfg');
   }
 }
 
@@ -1964,7 +1972,6 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='aiCfg'){S.aiCfgOpen=false;S.aiCfg=null;render();return;}
   if(ev.target&&ev.target.id==='aiDlg'){S.aiDlg=null;render();return;}
   if(ev.target&&ev.target.id==='shareDlg'){S.shareDlg=null;render();return;}
-  if(ev.target&&ev.target.id==='prDlg'){S.prDlg=null;render();return;}
   const hs=ev.target.closest('.hotspot');
   if(hs){S.sel=hs.dataset.slot;render();return;}
   const el=ev.target.closest('[data-act]');
@@ -2089,10 +2096,7 @@ document.addEventListener('click',function(ev){
   else if(act==='shareCopy'){shareCopyText();return;}
   else if(act==='shareDownload'){shareDownloadImg();return;}
   else if(act==='shareOpenBili'){window.open('https://t.bilibili.com/','_blank');return;}
-  else if(act==='openPR'){openPRDlg();return;}
-  else if(act==='closePR'){S.prDlg=null;render();return;}
-  else if(act==='ghSaveToken'){ghSaveToken();return;}
-  else if(act==='submitPR'){submitPR();return;}
+  else if(act==='openPR'){submitPR();return;}
   else if(act==='openRing'){
     S.picker={type:'ring',idx:+el.dataset.i};S.pickQ='';
     renderPicker();
@@ -4116,6 +4120,7 @@ function openAICfg(){
     baseUrl:(AI_CFG&&AI_CFG.baseUrl)||'',
     model:(AI_CFG&&AI_CFG.model)||'',
     apiKey:(AI_CFG&&AI_CFG.apiKey)||'',
+    ghToken:ghToken(),
     test:null
   };
   render();
@@ -4125,10 +4130,11 @@ function openAICfg(){
 function closeAICfg(){S.aiCfgOpen=false;S.aiCfg=null;render();}
 function aiCfgFromDom(){
   const d=S.aiCfg;
-  const u=document.getElementById('aiUrl'), m=document.getElementById('aiModel'), k=document.getElementById('aiKey');
+  const u=document.getElementById('aiUrl'), m=document.getElementById('aiModel'), k=document.getElementById('aiKey'), g=document.getElementById('ghToken');
   if(u)d.baseUrl=u.value.trim();
   if(m)d.model=m.value.trim();
   if(k)d.apiKey=k.value.trim();
+  if(g)d.ghToken=g.value;
   return d;
 }
 function aiCfgValid(d){
@@ -4138,12 +4144,13 @@ function aiCfgValid(d){
 }
 function aiSave(){
   const d=aiCfgFromDom();
+  try{window.localStorage.setItem(GH_TOKEN_KEY,String(d.ghToken||'').trim());}catch(e){}
   const err=aiCfgValid(d);
-  if(err){d.test={state:'fail',msg:err};renderAICfg();return;}
+  if(err){d.test={state:'fail',msg:err};render();return;}
   AI_CFG={baseUrl:d.baseUrl,model:d.model,apiKey:d.apiKey,ok:false};
   persistAICfg();
   toast(t('aiCfgSaved'));
-  renderAICfg();
+  render();
 }
 function aiTest(){
   const d=aiCfgFromDom();
@@ -4163,7 +4170,7 @@ function aiTest(){
 }
 function aiClear(){
   AI_CFG=null;persistAICfg();
-  if(S.aiCfg)S.aiCfg={baseUrl:'',model:'',apiKey:'',test:null};
+  if(S.aiCfg)S.aiCfg={baseUrl:'',model:'',apiKey:'',ghToken:ghToken(),test:null};
   render();
   toast(t('aiCfgCleared'));
 }
@@ -4180,6 +4187,8 @@ function renderAICfg(){
   out.push('<label class="field"><span class="field-lab">'+t('aiModel')+'</span><input class="search" id="aiModel" type="text" placeholder="gpt-4o-mini / deepseek-chat / …" value="'+escAttr(d.model||'')+'"></label>');
   out.push('<label class="field"><span class="field-lab">'+t('aiKey')+'</span><input class="search" id="aiKey" type="password" autocomplete="off" placeholder="sk-…" value="'+escAttr(d.apiKey||'')+'"></label>');
   out.push('<label class="inline ai-show"><input type="checkbox" id="aiKeyShow"> '+t('aiKeyShow')+'</label>');
+  out.push('<p class="save-tip" style="margin-top:8px">'+t('prCfgIntro')+'</p>');
+  out.push('<label class="field"><span class="field-lab">'+t('prTokenLab')+'</span><input class="search" id="ghToken" type="password" autocomplete="off" placeholder="'+escAttr(t('prTokenPh'))+'" value="'+escAttr(d.ghToken||'')+'"></label>');
   let st='';
   if(d.test){
     if(d.test.state==='busy')st='<p class="ai-status busy">'+t('aiTesting')+'</p>';
@@ -4431,8 +4440,12 @@ function shareDownloadImg(){
 }
 
 /* ==== 08m_pr.js ==== */
-/* submit build to the simulator repo as a pull request (GitHub API, user-provided token) */
+/* submit build to the simulator repo as a pull request (GitHub API, token from the config panel) */
 const GH_OWNER='yeci-crypto', GH_REPO='nrftw-simulator', GH_TOKEN_KEY='wckd_gh_token';
+function ghToken(){
+  try{return String(window.localStorage.getItem(GH_TOKEN_KEY)||'').trim();}catch(e){return '';}
+}
+function ghTokenReady(){return !!ghToken();}
 function ghHeaders(t){
   return {'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
 }
@@ -4448,75 +4461,47 @@ async function ghReq(url,opts){
   return r.status===204?null:r.json();
 }
 function ghB64(str){return btoa(unescape(encodeURIComponent(str)));}
-function openPRDlg(){
-  let tk='';
-  try{tk=window.localStorage.getItem(GH_TOKEN_KEY)||'';}catch(e){}
-  S.prDlg={token:tk,name:S.curPreset&&S.curPreset.name?S.curPreset.name:'',desc:'',status:'',busy:false,prUrl:'',err:''};
-  render();
-}
-function renderPRDlg(){
-  const ov=document.getElementById('prDlg');if(!ov)return;
-  if(!S.prDlg){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
-  const P=S.prDlg;
-  const out=[];
-  out.push('<div class="picker-card save-card pr-card" role="document">');
-  out.push('<div class="picker-head"><h3>'+t('prTitle')+'</h3><button type="button" class="btn sm" data-act="closePR" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
-  out.push('<div class="save-body">');
-  out.push('<p class="save-tip">'+t('prTip',{owner:GH_OWNER,repo:GH_REPO})+'</p>');
-  out.push('<label class="field"><span class="field-lab">'+t('prTokenLab')+'</span><input class="search" id="prToken" type="password" placeholder="'+escAttr(t('prTokenPh'))+'" value="'+escAttr(P.token)+'"></label>');
-  out.push('<div class="save-act"><button type="button" class="btn sm ghost" data-act="ghSaveToken">'+t('prTokenSave')+'</button></div>');
-  out.push('<label class="field"><span class="field-lab">'+t('fieldName')+'</span><input class="search" id="prName" type="text" maxlength="60" value="'+escAttr(P.name)+'"></label>');
-  out.push('<label class="field"><span class="field-lab">'+t('fieldDesc')+'</span><textarea class="search save-ta" id="prDesc" rows="3" placeholder="'+escAttr(t('prDescPh'))+'">'+escHtml(P.desc)+'</textarea></label>');
-  if(P.status)out.push('<p class="ai-status busy">'+escHtml(P.status)+'</p>');
-  if(P.prUrl)out.push('<p class="ai-status ok"><a href="'+escAttr(P.prUrl)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">'+escHtml(P.prUrl)+'</a></p>');
-  if(P.err)out.push('<p class="save-err">'+escHtml(P.err)+'</p>');
-  out.push('<div class="save-act"><button type="button" class="btn ghost" data-act="closePR">'+t('pickerClose')+'</button><button type="button" class="btn primary" data-act="submitPR"'+(P.busy?' disabled':'')+'>'+t('prSubmit')+'</button></div>');
-  out.push('</div></div>');
-  ov.innerHTML=out.join('');ov.hidden=false;syncScrollLock();
-}
 async function submitPR(){
-  const P=S.prDlg;if(!P||P.busy)return;
-  const name=String(P.name||'').trim()||t('importName');
-  P.busy=true;P.err='';P.prUrl='';
+  if(!ghTokenReady()){toast(t('prNeedCfg'));return;}
+  if(S.prBusy)return;
+  S.prBusy=true;render();
+  const name=S.curPreset&&S.curPreset.name?S.curPreset.name:t('importName');
+  const desc=S.curPreset&&S.curPreset.desc?S.curPreset.desc:'';
+  const tk=ghToken();
   try{
-    if(!String(P.token||'').trim())throw new Error(t('prErrNoToken'));
-    P.status=t('prStepUser');render();
-    const me=await ghReq('https://api.github.com/user',{headers:ghHeaders(P.token)});
+    toast(t('prStepUser'));
+    const me=await ghReq('https://api.github.com/user',{headers:ghHeaders(tk)});
     let target=GH_OWNER+'/'+GH_REPO,isFork=false;
     if(String(me.login).toLowerCase()!==GH_OWNER){
-      P.status=t('prStepFork',{user:me.login});render();
-      await ghReq('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/forks',{method:'POST',headers:ghHeaders(P.token),body:'{}'});
+      toast(t('prStepFork',{user:me.login}));
+      await ghReq('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/forks',{method:'POST',headers:ghHeaders(tk),body:'{}'});
       target=me.login+'/'+GH_REPO;isFork=true;
       for(let i=0;i<15;i++){
-        try{await ghReq('https://api.github.com/repos/'+target,{headers:ghHeaders(P.token)});break;}
+        try{await ghReq('https://api.github.com/repos/'+target,{headers:ghHeaders(tk)});break;}
         catch(e){await new Promise(function(r){setTimeout(r,1500);});}
       }
     }
-    P.status=t('prStepBranch');render();
-    const br=await ghReq('https://api.github.com/repos/'+target+'/branches/main',{headers:ghHeaders(P.token)});
+    toast(t('prStepBranch'));
+    const br=await ghReq('https://api.github.com/repos/'+target+'/branches/main',{headers:ghHeaders(tk)});
     const branch='builds-'+Date.now().toString(36);
-    await ghReq('https://api.github.com/repos/'+target+'/git/refs',{method:'POST',headers:ghHeaders(P.token),body:JSON.stringify({ref:'refs/heads/'+branch,sha:br.commit.sha})});
-    P.status=t('prStepFile');render();
+    await ghReq('https://api.github.com/repos/'+target+'/git/refs',{method:'POST',headers:ghHeaders(tk),body:JSON.stringify({ref:'refs/heads/'+branch,sha:br.commit.sha})});
+    toast(t('prStepFile'));
     const snap=snapshotState();
-    const meta={name:name,desc:String(P.desc||''),notes:S.curPreset?S.curPreset.notes:''};
+    const meta={name:name,desc:desc,notes:S.curPreset?S.curPreset.notes:''};
     const data={type:'nrftw-simulator-build',v:1,ts:Date.now(),meta:meta,gems:snap.gems,loadout:snap.loadout};
     const fname='builds/'+name.replace(/[^\w\u4e00-\u9fff-]+/g,'_')+'-'+Date.now()+'.json';
     await ghReq('https://api.github.com/repos/'+target+'/contents/'+fname.split('/').map(encodeURIComponent).join('/')+'?ref='+branch,
-      {method:'PUT',headers:ghHeaders(P.token),body:JSON.stringify({message:'配装投稿：'+name,content:ghB64(JSON.stringify(data,null,2)),branch:branch})});
-    P.status=t('prStepPull');render();
-    const pr=await ghReq('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/pulls',{method:'POST',headers:ghHeaders(P.token),
+      {method:'PUT',headers:ghHeaders(tk),body:JSON.stringify({message:'配装投稿：'+name,content:ghB64(JSON.stringify(data,null,2)),branch:branch})});
+    toast(t('prStepPull'));
+    const pr=await ghReq('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/pulls',{method:'POST',headers:ghHeaders(tk),
       body:JSON.stringify({title:'配装投稿：'+name,head:(isFork?me.login+':':'')+branch,base:'main',
-        body:(String(P.desc||'')+'\n\n---\n\n```\n'+shareText()+'\n```')})});
-    P.busy=false;P.status='';P.prUrl=pr.html_url;render();
+        body:(desc+'\n\n---\n\n```\n'+shareText()+'\n```')})});
     toast(t('prDone'));
+    if(pr&&pr.html_url)window.open(pr.html_url,'_blank');
   }catch(e){
-    P.busy=false;P.status='';P.err=e&&e.message?String(e.message):t('prFail');render();
+    toast((t('prFail')+'：'+(e&&e.message?String(e.message):'')));
   }
-}
-function ghSaveToken(){
-  const P=S.prDlg;if(!P)return;
-  try{window.localStorage.setItem(GH_TOKEN_KEY,String(P.token||'').trim());}catch(e){}
-  toast(t('prTokenSaved'));
+  S.prBusy=false;render();
 }
 
 /* ==== 09_change_input.js ==== */
@@ -4530,15 +4515,11 @@ document.addEventListener('input',function(ev){
     else if(ev.target.id==='svDesc')S.saveDlg.desc=ev.target.value;
     else if(ev.target.id==='svNotes')S.saveDlg.notes=ev.target.value;
   }
-  if(S.prDlg&&ev.target){
-    if(ev.target.id==='prToken')S.prDlg.token=ev.target.value;
-    else if(ev.target.id==='prName')S.prDlg.name=ev.target.value;
-    else if(ev.target.id==='prDesc')S.prDlg.desc=ev.target.value;
-  }
   if(S.aiCfgOpen&&S.aiCfg&&ev.target){
     if(ev.target.id==='aiUrl')S.aiCfg.baseUrl=ev.target.value;
     else if(ev.target.id==='aiModel')S.aiCfg.model=ev.target.value;
     else if(ev.target.id==='aiKey')S.aiCfg.apiKey=ev.target.value;
+    else if(ev.target.id==='ghToken')S.aiCfg.ghToken=ev.target.value;
     if(S.aiCfg.test&&S.aiCfg.test.state==='fail'){S.aiCfg.test=null;var as=document.querySelector('.ai-status');if(as)as.remove();}
   }
 });
@@ -4570,7 +4551,6 @@ document.addEventListener('change',function(ev){
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if(S.saveDlg){S.saveDlg=null;render();}
-    else if(S.prDlg){S.prDlg=null;render();}
     else if(S.shareDlg){S.shareDlg=null;render();}
     else if(S.aiDlg){S.aiDlg=null;render();}
     else if(S.aiCfgOpen){S.aiCfgOpen=false;S.aiCfg=null;render();}
