@@ -873,14 +873,17 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .sock-pair.cut .pair-link{padding:0}
 .sock-pair.cut .pair-link::before{display:none}
 
+/* 标签栏图标按钮 */
+.tabs-bar .icon-btn{padding:7px 10px;font-size:15px;line-height:1;min-width:0;letter-spacing:0}
+.tabs-bar .icon-btn:disabled{opacity:.4}
+
 /* ===================== 手机自适应 ===================== */
 @media (max-width:640px){
   /* 标签栏：主标签独占首行两列，功能按钮三列流式铺排 */
   .tabs-bar{flex-wrap:wrap;gap:6px;align-items:stretch;margin-bottom:12px}
   .tabs-bar .top-tabs{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .tabs-bar .top-tab{width:100%;min-width:0;text-align:center;padding:10px 8px;font-size:14.5px}
-  .tabs-bar .btn{flex:1 1 29%;min-width:0;justify-content:center;text-align:center;padding:8px 6px;font-size:12.5px;white-space:nowrap}
-  .tabs-bar .fav-btn{flex:1 1 29%;margin:0}
+  .tabs-bar .btn{flex:0 0 auto;min-width:0;justify-content:center;text-align:center;padding:7px 9px;font-size:14px;white-space:nowrap}
   /* 预设横幅默认收起为 3 行摘要，点按展开全文 */
   .preset-banner{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .preset-banner .pb-desc,.preset-banner .pb-notes{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -900,8 +903,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   .save-card{width:calc(100vw - 16px);max-width:none}
 }
 @media (max-width:400px){
-  .tabs-bar .btn{flex:1 1 45%}
-  .tabs-bar .fav-btn{flex:1 1 45%}
+  .tabs-bar .btn{flex:0 0 auto;padding:7px 10px}
 }
 </style>
 </head>
@@ -928,13 +930,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="doll" data-t="tabDoll">宝石融合</button>
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
   </nav>
-  <button type="button" class="btn ghost ai-btn" id="aiBtn" data-act="aiReview" data-t="aiReview" disabled>AI 优化</button>
-  <button type="button" class="btn ghost ai-btn" data-act="reset" data-t="reset">重置</button>
-  <button type="button" class="btn primary fav-btn" data-act="savePreset" data-t="saveFav">★ 收藏</button>
-  <button type="button" class="btn ghost ai-btn" id="prBtn" data-act="openPR" data-t="prBtn" disabled>投稿</button>
-  <button type="button" class="btn ghost ai-btn" data-act="openShare" data-t="shareBtn">分享</button>
-  <button type="button" class="btn ghost ai-btn" data-act="importBuild" data-t="importBtn">导入</button>
-  <button type="button" class="btn ghost ai-btn" data-act="exportBuild" data-t="exportBtn">导出</button>
+  <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 优化">✦</button>
+  <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
+  <button type="button" class="btn ghost icon-btn" data-act="savePreset" data-tip="saveFav" title="收藏">★</button>
+  <button type="button" class="btn ghost icon-btn" id="prBtn" data-act="openPR" data-tip="prBtn" disabled title="投稿">⇪</button>
+  <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
+  <button type="button" class="btn ghost icon-btn" data-act="importBuild" data-tip="importBtn" title="导入">⤓</button>
+  <button type="button" class="btn ghost icon-btn" data-act="exportBuild" data-tip="exportBtn" title="导出">⤒</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </div>
 <div id="viewDoll">
@@ -1081,7 +1083,7 @@ function retOf(i,counts){return exempt(i)?Q:interp(raw[i][0],counts[i]);}
 const ZH={
  title:'恶意不息模拟器', subtitle:'恶意不息 · 宝石图鉴 + 职业图鉴 BUILD 36880',
  ghRepoLink:'GitHub 仓库', ghWelcome:'欢迎使用「投稿」功能把你的配装分享到 GitHub 仓库，方便其他玩家直接导入使用',
- demo:'示例配装', reset:'重置', dollTitle:'纸娃娃', weapon1:'单手武器', weapon2:'双手武器',
+ demo:'示例配装', reset:'新建配装（清空当前）', dollTitle:'纸娃娃', weapon1:'单手武器', weapon2:'双手武器',
  dollHint:'点击部位切换镶嵌对象；墨底描金为当前选中。',
  lockedTag:'封存', fusTag:'融合 ×{n}', socketN:'{n} 孔', socketCount:'孔位 {n}',
  tabForge:'镶嵌模拟', tabReverse:'效果反推',
@@ -1159,7 +1161,7 @@ const ZH={
  presetEmpty:'还没有收藏的配装：点标签栏右侧「★ 收藏」保存当前搭配。',
  presetMeta:'{g} 颗宝石 · {w} · {cls} · 符文 {r}/6 · 特质 {t}/6',
  presetSaved:'已收藏：{name}', presetLoaded:'已载入：{name}', presetRemoved:'已删除：{name}',
- presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已清空宝石与符文技能搭配',
+ presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已新建空白配装',
  curPreset:'当前配装', pbDesc:'说明', pbNotes:'输出手法 / 注意事项',
  aiCfg:'配置', aiCfgTitle:'AI 配置（DeepSeek Flash）',
  aiCfgIntro:'接入 DeepSeek 官方接口，固定使用 deepseek-flash 模型（V4.1 Flash），只需填写 API Key（platform.deepseek.com 获取）。Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
@@ -1237,7 +1239,7 @@ const ZH={
 const EN={
  title:'No Rest for the Wicked Simulator', subtitle:'No Rest for the Wicked · Gem Atlas + Class Atlas BUILD 36880',
  ghRepoLink:'GitHub repo', ghWelcome:'Use Submit to share your build to the GitHub repo so other players can import it directly',
- demo:'Demo build', reset:'Reset', dollTitle:'Paper Doll', weapon1:'One-handed', weapon2:'Two-handed',
+ demo:'Demo build', reset:'New build (clears current)', dollTitle:'Paper Doll', weapon1:'One-handed', weapon2:'Two-handed',
  dollHint:'Click a slot to socket gems. Amber card = selected.',
  lockedTag:'Sealed', fusTag:'Fusion ×{n}', socketN:'{n} sockets', socketCount:'Sockets {n}',
  tabForge:'Socketing', tabReverse:'Reverse Lookup',
@@ -1315,7 +1317,7 @@ const EN={
  presetEmpty:'No saved loadouts yet: click ★ Save on the right of the tab bar.',
  presetMeta:'{g} gems · {w} · {cls} · runes {r}/6 · traits {t}/6',
  presetSaved:'Saved: {name}', presetLoaded:'Loaded: {name}', presetRemoved:'Deleted: {name}',
- presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'Gems and rune loadout cleared',
+ presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'New blank build created',
  curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes',
  aiCfg:'Config', aiCfgTitle:'AI Config (DeepSeek Flash)',
  aiCfgIntro:'Uses the official DeepSeek API with the deepseek-flash model (V4.1 Flash); only the API key is needed (get it at platform.deepseek.com). The key is stored only in this browser\'s localStorage. Click Test Connection to enable the AI button in the tab bar.',
@@ -1955,6 +1957,7 @@ function render(){
   document.documentElement.lang=(LANG==='zh'?'zh-CN':'en');
   TBD=t('tbdTxt');
   document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.dataset.t);});
+  document.querySelectorAll('[data-tip]').forEach(function(el){el.title=t(el.dataset.tip);});
   $('#rulesBody').innerHTML=t('rulesHtml');
   const inDoll=(S.view!=='traits');
   document.querySelectorAll('.top-tab').forEach(function(b){
