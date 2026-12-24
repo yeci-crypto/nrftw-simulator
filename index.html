@@ -1951,14 +1951,6 @@ function openSlot(kind,i){
   const inp=document.getElementById('pickSearch');
   if(inp&&inp.focus)inp.focus();
 }
-function openWeapon(side){
-  if(side==='off'&&isTwoH(S.mainW))return;
-  S.picker={type:'weapon',side:side};
-  S.pickQ='';
-  renderPicker();
-  const inp=document.getElementById('pickSearch');
-  if(inp&&inp.focus)inp.focus();
-}
 function rmSlot(kind,i){
   if(kind==='main')S.rm[i]=null;
   else if(kind==='off')S.ro[i]=null;
@@ -2124,14 +2116,6 @@ document.addEventListener('click',function(ev){
       S.picker=null;S.pickQ='';
     }
   }
-  else if(act==='pickCaster'){
-    const ci=+el.dataset.c, c=CLASSES[ci];
-    if(c){
-      S.cls=ci;
-      const ok={}; (c.cerim||[]).forEach(function(x){ok[x.id]=1;});
-      S.rm=S.rm.map(function(id){return (id&&ABILITY[id]&&ABILITY[id].cerim&&!ok[id])?null:id;});
-    }
-  }
   else if(act==='runeScope'){
     S.runeScope=el.dataset.s||'fit';
     renderPicker();
@@ -2205,7 +2189,6 @@ document.addEventListener('click',function(ev){
     }
     return;
   }
-  else if(act==='openWeapon'){openWeapon(el.dataset.side);return;}
   else if(act==='openSlot'){openSlot(el.dataset.kind,+el.dataset.i);return;}
   else if(act==='rmSlot'){rmSlot(el.dataset.kind,+el.dataset.i);}
   else if(act==='closePicker'){closePicker();return;}
@@ -2235,8 +2218,8 @@ document.addEventListener('click',function(ev){
     }
     return;
   }
-  else if(act==='kwPick'||act==='findFx'){
-    const kwid=(act==='kwPick')?el.dataset.kw:((CLASSES[S.cls].kws||[])[0]||'');
+  else if(act==='kwPick'){
+    const kwid=el.dataset.kw;
     const term=(kwid&&KW[kwid])?KW[kwid].pat[0]:'';
     S.view='doll';
     S.picker={type:'frev',slot:S.sel||'chest',pair:0,stage:'effect',k:null,sort:'default'};
@@ -3298,44 +3281,13 @@ function traitSlotHtml(grp,i){
   return '<div class="trait-slot filled"><button type="button" class="bs-main" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="ts-no">'+no+'</span><span class="bs-name">'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></span><span class="bs-sub">'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</span></button><button type="button" class="bs-x" data-act="rmSlot" data-kind="t-'+grp+'" data-i="'+i+'" aria-label="remove">✕</button></div>';
 }
 
-function gearSlotHtml(side){
-  if(side==='main'){
-    const c=CLASSES[S.cls]||CLASSES[0];
-    return '<button type="button" class="bind-slot gear filled" data-act="openWeapon" data-side="main">'
-      +'<span class="bs-no">'+t('mainWeapon')+'</span>'
-      +'<span class="bs-name">'+weaponIconHtml(S.mainW)+'<span>'+escHtml(wName(S.mainW))+'</span></span>'
-      +'<span class="bs-sub">'+escHtml(wAlt(S.mainW)+' · '+(isTwoH(S.mainW)?t('h2h'):t('h1h'))+' · '+clsName(c))+'</span>'
-      +'</button>';
-  }
-  if(isTwoH(S.mainW)){
-    return '<div class="bind-slot gear off-disabled"><span class="bs-no">'+t('offhandPick')+'</span><span class="bs-empty">'+t('offSharedShort')+'</span></div>';
-  }
-  const ow=+S.offW;
-  return '<button type="button" class="bind-slot gear'+(ow?' filled':' empty')+'" data-act="openWeapon" data-side="off">'
-    +'<span class="bs-no">'+t('offhandPick')+'</span>'
-    +'<span class="bs-name">'+(ow?weaponIconHtml(ow)+'<span>'+escHtml(wName(ow))+'</span>':'<span>'+escHtml(t('offNone'))+'</span>')+'</span>'
-    +'<span class="bs-sub">'+(ow?escHtml(wAlt(ow)):t('slotEmptyOff'))+'</span>'
-    +'</button>';
-}
-
 function renderTraits(){
   const c=CLASSES[S.cls]||CLASSES[0];
-  const cands=WEAPON_CLASSES[S.mainW]||[S.cls];
   const nR=activeRuneIds().length, nT=activeTraitIds().length;
   const out=[];
   out.push('<div class="panel-head"><h2>'+t('traitsTitle')+'</h2>');
   out.push('<div class="sum-stats">'+t('loadoutStats2',{w:wName(S.mainW),cls:clsName(c),r:nR,rm:6,tr:nT,tm:TRAIT_TOTAL})+'</div></div>');
   out.push('<div class="bind-grid"><div class="bind-left">');
-
-  out.push('<h3>'+t('weaponBind')+'</h3>');
-  out.push('<div class="slots-row c2 gear-row">'+gearSlotHtml('main')+gearSlotHtml('off')+'</div>');
-  if(cands.length>1){
-    out.push('<div class="cls-cast"><span class="lo-label">'+t('openWeaponCls')+'</span><div class="tb-list">');
-    cands.forEach(function(ci){
-      out.push('<button type="button" class="cls-chip'+(S.cls===ci?' on':'')+'" data-act="pickCaster" data-c="'+ci+'">'+clsIconHtml(ci)+'<span>'+clsName(CLASSES[ci])+'</span></button>');
-    });
-    out.push('</div></div>');
-  }
 
   out.push('<h3>'+t('mainSlots')+' <span class="fx-hint">'+t('mainSlotsHint')+'</span></h3><div class="slots-row c4">');
   for(let i=0;i<MAIN_MAX;i++)out.push(runeSlotHtml('main',i));
@@ -3359,21 +3311,8 @@ function renderTraits(){
 
 /* ==== 08g3_summary.js ==== */
 function summaryHtml(){
-  const c=CLASSES[S.cls]||CLASSES[0];
   const out=[];
   out.push('<h3>'+t('summaryTitle2')+'</h3>');
-  out.push('<div class="sum-block"><div class="sb-title">'+t('sumWeapon')+'</div>');
-  out.push('<div class="sb-line">'+weaponIconHtml(S.mainW)+'<b>'+escHtml(wName(S.mainW))+'</b> <small>'+escHtml(wAlt(S.mainW))+' · '+(isTwoH(S.mainW)?t('h2h'):t('h1h'))+'</small></div>');
-  out.push('<div class="sb-line">'+clsIconHtml(S.cls)+t('clsPick')+'：<b>'+escHtml(clsName(c))+'</b> <small>'+escHtml(clsAlt(c))+'</small></div>');
-  let offHtml;
-  if(isTwoH(S.mainW))offHtml=escHtml(t('offShared'));
-  else if(+S.offW)offHtml=weaponIconHtml(+S.offW)+escHtml(wName(+S.offW));
-  else offHtml=escHtml(t('offNone'));
-  out.push('<div class="sb-line">'+t('offhandPick')+'：'+offHtml+'</div>');
-  out.push('<p class="sb-desc">'+clsDesc(c)+'</p>');
-  if((c.kws||[]).length)out.push('<div class="cd-kws"><button type="button" class="btn sm" data-act="findFx">'+t('clsFindFx')+'</button></div>');
-  out.push('</div>');
-
   const descs=[];
   let nR=0;
   const runeRows=[];
