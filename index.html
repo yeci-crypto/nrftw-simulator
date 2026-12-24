@@ -870,7 +870,6 @@ html.modal-open,html.modal-open body{overflow:hidden}
   </div>
   <div class="mast-actions">
     <button type="button" class="btn ghost" data-act="openPresets" data-t="presetList">配装列表</button>
-    <button type="button" class="btn ghost" data-act="reset" data-t="reset">清空全部</button>
     <button type="button" class="btn ghost" data-act="openAICfg" data-t="aiCfg" id="aiCfgBtn">配置</button>
   </div>
 </header>
@@ -882,12 +881,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
   </nav>
   <button type="button" class="btn ghost ai-btn" id="aiBtn" data-act="aiReview" data-t="aiReview" disabled>AI 优化</button>
+  <button type="button" class="btn ghost ai-btn" data-act="reset" data-t="reset">重置</button>
+  <button type="button" class="btn primary fav-btn" data-act="savePreset" data-t="saveFav">★ 收藏</button>
+  <button type="button" class="btn ghost ai-btn" id="prBtn" data-act="openPR" data-t="prBtn" disabled>投稿</button>
+  <button type="button" class="btn ghost ai-btn" data-act="openShare" data-t="shareBtn">分享</button>
   <button type="button" class="btn ghost ai-btn" data-act="importBuild" data-t="importBtn">导入</button>
   <button type="button" class="btn ghost ai-btn" data-act="exportBuild" data-t="exportBtn">导出</button>
-  <button type="button" class="btn ghost ai-btn" data-act="openShare" data-t="shareBtn">分享</button>
-  <button type="button" class="btn ghost ai-btn" id="prBtn" data-act="openPR" data-t="prBtn" disabled>投稿</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
-  <button type="button" class="btn primary fav-btn" data-act="savePreset" data-t="saveFav">★ 收藏</button>
 </div>
 <div id="viewDoll">
 <main class="layout">
@@ -1032,7 +1032,7 @@ function retOf(i,counts){return exempt(i)?Q:interp(raw[i][0],counts[i]);}
 /* ==== 02_i18n_zh.js ==== */
 const ZH={
  title:'恶意不息模拟器', subtitle:'恶意不息 · 宝石图鉴 + 职业图鉴 BUILD 36880',
- demo:'示例配装', reset:'清空全部', dollTitle:'纸娃娃', weapon1:'单手武器', weapon2:'双手武器',
+ demo:'示例配装', reset:'重置', dollTitle:'纸娃娃', weapon1:'单手武器', weapon2:'双手武器',
  dollHint:'点击部位切换镶嵌对象；墨底描金为当前选中。',
  lockedTag:'封存', fusTag:'融合 ×{n}', socketN:'{n} 孔', socketCount:'孔位 {n}',
  tabForge:'镶嵌模拟', tabReverse:'效果反推',
@@ -1183,7 +1183,7 @@ const ZH={
 /* ==== 03_i18n_en.js ==== */
 const EN={
  title:'No Rest for the Wicked Simulator', subtitle:'No Rest for the Wicked · Gem Atlas + Class Atlas BUILD 36880',
- demo:'Demo build', reset:'Reset all', dollTitle:'Paper Doll', weapon1:'One-handed', weapon2:'Two-handed',
+ demo:'Demo build', reset:'Reset', dollTitle:'Paper Doll', weapon1:'One-handed', weapon2:'Two-handed',
  dollHint:'Click a slot to socket gems. Amber card = selected.',
  lockedTag:'Sealed', fusTag:'Fusion ×{n}', socketN:'{n} sockets', socketCount:'Sockets {n}',
  tabForge:'Socketing', tabReverse:'Reverse Lookup',
