@@ -1,0 +1,12 @@
+{
+  "type": "nrftw-simulator-build",
+  "v": 1,
+  "meta": {
+    "name": "TEST 配装",
+    "desc": "api 链路测试，请忽略"
+  },
+  "gems": {
+    "slots": {}
+  },
+  "loadout": {}
+}
