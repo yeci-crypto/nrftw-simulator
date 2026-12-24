@@ -95,6 +95,11 @@ h3{font:700 14px/1.4 var(--font-serif);letter-spacing:.8px;margin:0 0 6px}
 .hs-legs{left:50%;top:83%;transform:translateX(-50%)}
 .hs-weapon{left:0;top:61%}
 .hs-offhand{right:0;top:61%}
+.hs-rings{left:0;top:43%}
+.ring-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 8px}
+@media (max-width:760px){.ring-grid{grid-template-columns:1fr}}
+.ring-slot{position:relative;min-width:0}
+.ring-slot .bs-x{position:absolute;top:4px;right:4px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,#ccc);
   border:1.5px solid rgba(42,28,18,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);vertical-align:middle;flex:none}
 .dot.empty{background:transparent;border:1.5px dashed var(--line2);box-shadow:none}
@@ -1025,6 +1030,8 @@ const ZH={
  trkGroup:'其他副手（烟斗 / 箭袋 / 饰品）', trkTag:'无符文槽', trkNote:'公测新增副手，无符文槽，仅作配装记录',
  gearWikiNote:'装备与中文名取自公开测试版（BUILD 27503322）官方中文数据：护甲 {a} 件 · 武器 {w} 把 · 盾牌 {s} 面 · 其他副手 {t} 件；装备选择不影响宝石数值。',
  matP:'板甲', matM:'锁甲', matL:'皮甲', matC:'布甲',
+ ringsTitle:'戒指', ringCount:'{n}/3', ringSlotN:'戒指 {n}', ringWorn:'已佩戴', ringUnique:'独特',
+ ringNote:'戒指没有宝石孔，最多佩戴 3 枚（不可重复）；数据来自公开测试版官方中文（BUILD 27503322）。',
  pairEmpty:'两颗相邻宝石融合', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
  noGem:'本部位尚未镶嵌宝石，从上方选择一颗开始。',
  noFusion:'融合需同件装备内两颗不同种宝石。',
@@ -1157,6 +1164,8 @@ const EN={
  trkGroup:'Other offhands (pipe / quiver / trinket)', trkTag:'No rune slots', trkNote:'new offhand series, no rune slots, recorded for the build only',
  gearWikiNote:'Gear & Chinese names from the Open Beta build 27503322 official localization: {a} armor · {w} weapons · {s} shields · {t} other offhands; gear choice does not affect gem math.',
  matP:'Plate', matM:'Mesh', matL:'Leather', matC:'Cloth',
+ ringsTitle:'Rings', ringCount:'{n}/3', ringSlotN:'Ring {n}', ringWorn:'worn', ringUnique:'Unique',
+ ringNote:'Rings have no gem sockets; wear up to 3 (no duplicates). Data: open beta build 27503322 official zh.',
  pairEmpty:'two adjacent gems fuse here', pairSame:'same gem type does not fuse', pairNeed:'swap in a different gem to fuse',
  noGem:'No gems in this slot yet. Pick one from above to begin.',
  noFusion:'Fusion needs two different gem types in the same item.',
@@ -1306,7 +1315,8 @@ function freshState(){
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
     picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)},
-    gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null}};
+    gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null},
+    rings:[null,null,null]};
 }
 let S=freshState();
 function activeKeys(){return ORDER_1H;}
@@ -1464,6 +1474,19 @@ function renderDoll(M){
       +'</button>');
   });
   $('#hotspots').innerHTML=out.join('');
+  /* rings hotspot (left hand, no sockets, up to 3) */
+  const dots=[0,1,2].map(function(i){return S.rings[i]?dotHtml(11):'<i class="dot empty"></i>';}).join('');
+  const nr=S.rings.filter(Boolean).length;
+  const rb=document.createElement('button');
+  rb.type='button';
+  rb.className='hotspot hs-rings'+(S.sel==='rings'?' selected':'');
+  rb.setAttribute('data-slot','rings');
+  rb.setAttribute('aria-pressed',String(S.sel==='rings'));
+  rb.title=t('ringsTitle');
+  rb.innerHTML='<span class="hs-name">'+t('ringsTitle')+'</span>'
+    +'<span class="hs-dots">'+dots+'</span>'
+    +'<span class="hs-sub">'+t('ringCount',{n:nr})+'</span>';
+  $('#hotspots').appendChild(rb);
 }
 
 /* ==== 05c_socket.js ==== */
@@ -1634,8 +1657,35 @@ function gearSelHtml(){
   return '<div class="fx-col"><h3>'+title+'</h3>'+body+'</div>';
 }
 
+function ringSlotHtml(i){
+  const n=S.rings[i], info=n?RING_BY_EN[n]:null;
+  if(n){
+    return '<div class="ring-slot filled"><button type="button" class="bind-slot gear filled on" data-act="openRing" data-i="'+i+'">'
+      +'<span class="bs-no">'+t('ringSlotN',{n:i+1})+'</span>'
+      +'<span class="bs-name"><span>'+escHtml(itemZh(info))+'</span></span>'
+      +'<span class="bs-sub">'+escHtml(n)+(info.u?' <span class="pr-tag gold">'+t('ringUnique')+'</span>':'')+'</span>'
+      +'</button><button type="button" class="bs-x" data-act="rmRing" data-i="'+i+'" aria-label="remove">✕</button></div>';
+  }
+  return '<button type="button" class="bind-slot gear empty" data-act="openRing" data-i="'+i+'">'
+    +'<span class="bs-no">'+t('ringSlotN',{n:i+1})+'</span>'
+    +'<span class="bs-empty">＋ '+t('armorOpen')+'</span>'
+    +'</button>';
+}
+
 function renderForge(M){
-  const key=S.sel, sl=S.slots[key];
+  const key=S.sel;
+  if(key==='rings'){
+    const fl=S.flash; S.flash=null;
+    const nr=S.rings.filter(Boolean).length;
+    const out=[];
+    if(fl)out.push('<div class="banner"><span>'+fl+'</span><button type="button" class="linkbtn" data-act="closeFlash" aria-label="close">✕</button></div>');
+    out.push('<div class="item-head"><div class="item-title"><h2>'+t('ringsTitle')+'</h2><span class="pill">'+t('ringCount',{n:nr})+'</span></div></div>');
+    out.push('<div class="ring-grid">'+ringSlotHtml(0)+ringSlotHtml(1)+ringSlotHtml(2)+'</div>');
+    out.push('<p class="micro">'+t('ringNote')+'</p>');
+    $('#forge').innerHTML=out.join('');
+    return;
+  }
+  const sl=S.slots[key];
   const fl=S.flash; S.flash=null;
   const itemLines=M.lines.filter(function(l){return l.slot===key;});
   const singles=itemLines.filter(function(l){return l.kind==='single';});
@@ -1973,6 +2023,21 @@ document.addEventListener('click',function(ev){
     return;
   }
   else if(act==='clearOffItem'){S.gear.offhand=null;render();return;}
+  else if(act==='openRing'){
+    S.picker={type:'ring',idx:+el.dataset.i};S.pickQ='';
+    renderPicker();
+    var inpR=document.getElementById('pickSearch');
+    if(inpR&&inpR.focus)inpR.focus();
+    return;
+  }
+  else if(act==='pickRing'){
+    if(S.picker&&S.picker.type==='ring'){
+      S.rings[S.picker.idx]=el.dataset.n;
+      closePicker();render();
+    }
+    return;
+  }
+  else if(act==='rmRing'){S.rings[+el.dataset.i]=null;}
   else if(act==='pickWeaponCls'){
     const w=+el.dataset.w, ci=+el.dataset.c;
     if(WEAPON_CLASSES[w]&&WEAPON_CLASSES[w].indexOf(ci)>=0){
@@ -2998,6 +3063,39 @@ TRINKETS_DB.forEach(function(x){TRINKET_ITEM_BY_EN[x.n]=x;});
 const ARMOR_SLOT_CH={head:'h',chest:'c',hands:'g',legs:'l'};
 function itemZh(o){return o&&o.zh?o.zh:(o?o.n:"");}
 
+const RINGS_DB=[{"n":"Crow Ring","zh":"乌鸦指环","u":1},
+{"n":"Ring of Determination","zh":"决心指环","u":1},
+{"n":"Band of Calmness","zh":"冷静扳指","u":1},
+{"n":"Fierce Ring","zh":"凶猛指环","u":1},
+{"n":"Cerim Ring","zh":"塞利姆指环","u":0},
+{"n":"Solace Ring","zh":"慰藉指环","u":1},
+{"n":"Battlecry Ring","zh":"战吼指环","u":1},
+{"n":"Agility Ring","zh":"敏捷指环","u":1},
+{"n":"Common Ring","zh":"普通指环","u":1},
+{"n":"Serendipity Ring","zh":"机缘指环","u":1},
+{"n":"Willow Cap Ring","zh":"柳树冠指环","u":1},
+{"n":"Death Defiance Ring","zh":"死亡蔑视指环","u":0},
+{"n":"Stone Tusk Ring","zh":"獠牙石指环","u":1},
+{"n":"Jade Ring","zh":"玉石指环","u":1},
+{"n":"Plagued Ring","zh":"瘟疫指环","u":1},
+{"n":"Ring Of Truth","zh":"真实指环","u":0},
+{"n":"Rune Ring","zh":"符文指环","u":1},
+{"n":"Scarlet Ring","zh":"绯红指环","u":1},
+{"n":"Chloranthy Ring","zh":"绿花指环","u":0},
+{"n":"Woven Ring","zh":"编织指环","u":1},
+{"n":"Fragile Rebirth Medallion","zh":"脆弱徽章","u":0},
+{"n":"Thistle Ring","zh":"蓟花指环","u":1},
+{"n":"Snake Ring","zh":"蛇环","u":1},
+{"n":"Feather Ring","zh":"轻羽指环","u":1},
+{"n":"Permanent Rebirth Medallion","zh":"重生徽章","u":0},
+{"n":"Silver Ring","zh":"银戒","u":1},
+{"n":"Ring Of Broken Promises","zh":"食言指环","u":1},
+{"n":"Golden Band","zh":"黄金扳指","u":1},
+{"n":"Onyx Ring","zh":"黑玛瑙指环","u":0},
+];
+const RING_BY_EN={};
+RINGS_DB.forEach(function(r){RING_BY_EN[r.n]=r;});
+
 /* ==== 08g1_build_helpers.js ==== */
 const MAIN_MAX=4, OFF_MAX_R=2, T_OFF_MAX=2, T_DEF_MAX=2, T_UTL_MAX=1, T_ASC_MAX=1, TRAIT_TOTAL=6;
 const W_TWO={9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,20:1,21:1,24:1};
@@ -3264,6 +3362,7 @@ function renderPicker(){
   else if(pk.type==='armor')title=t('armorPickTitle')+' · '+slotName(S.sel);
   else if(pk.type==='weaponItem')title=t('armorPickTitle')+' · '+t('mainWeapon');
   else if(pk.type==='offhandItem')title=t('armorPickTitle')+' · '+t('offhandPick');
+  else if(pk.type==='ring')title=t('armorPickTitle')+' · '+t('ringSlotN',{n:pk.idx+1});
   else if(isF)title=pairStage?(t('frevTitlePair')+' · '+(E[pk.k]?E[pk.k].title:'')):(t('frevTitle')+' · '+slotName(pk.slot)+' '+t('frevPairN',{a:pk.pair+1,b:pk.pair+2}));
   else title=(pk.side==='main'?t('weaponPickMain'):t('offhandPick'));
   const out=[];
@@ -3478,6 +3577,23 @@ function updatePickerList(){
           +'<span class="pr-desc">'+escHtml(x.n+' · '+t('trkNote'))+'</span></button>');
       });
     }
+  }else if(pk.type==='ring'){
+    const pool=RINGS_DB.filter(function(r){
+      return hit((r.zh+' '+r.n).toLowerCase());
+    });
+    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    pool.forEach(function(r){
+      const worn=S.rings.indexOf(r.n);
+      const on=S.rings[pk.idx]===r.n;
+      const used=worn>=0&&worn!==pk.idx;
+      out.push('<button type="button" class="pick-row'+(on?' on':'')+(used?' used':'')+'" data-act="pickRing" data-n="'+escAttr(r.n)+'"'+(used?' disabled':'')+'>'
+        +'<span class="pr-top"><b><span>'+escHtml(itemZh(r))+'</span></b><span class="pr-tags">'
+        +(r.u?'<span class="pr-tag gold">'+t('ringUnique')+'</span>':'')
+        +(used?'<span class="pr-tag cur">'+t('ringWorn')+'</span>':'')
+        +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+        +'<span class="pr-desc">'+escHtml(r.n)+'</span></button>');
+    });
+    if(pool.length)out.push('<p class="rev-pick-note">'+t('ringNote')+'</p>');
   }else if(pk.type==='frev'){
     if(pk.stage==='pairs'&&pk.k!=null)frevPairList(out,pk);
     else frevEffectList(out,hit);
@@ -3608,7 +3724,7 @@ function snapshotState(){
   return {
     v:1,ts:Date.now(),
     gems:{slots:JSON.parse(JSON.stringify(S.slots))},
-    loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts)),gear:JSON.parse(JSON.stringify(S.gear||{}))}
+    loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts)),gear:JSON.parse(JSON.stringify(S.gear||{})),rings:S.rings.slice()}
   };
 }
 function openSaveDlg(){
@@ -3711,6 +3827,8 @@ function applyPresetObject(d){
         if(typeof l.gear[k]==='string')S.gear[k]=l.gear[k];
       });
     }
+    if(Array.isArray(l.rings))S.rings=l.rings.slice(0,3).map(function(x){return typeof x==='string'?x:null;});
+    while(S.rings.length<3)S.rings.push(null);
   }
   S.sel='chest';
 }
@@ -3856,6 +3974,9 @@ function buildAIPrompt(){
     }
   });
   if(gl.length)L.push('护甲装备：\n  - '+gl.join('\n  - '));
+  const rg=[];
+  S.rings.forEach(function(n,i){if(n)rg.push('戒指'+(i+1)+' '+itemZh(RING_BY_EN[n]||n));});
+  if(rg.length)L.push('戒指：\n  - '+rg.join('\n  - '));
   const rl=[];
   S.rm.forEach(function(id,i){if(id)rl.push('主手'+(i+1)+' '+abName(id)+'（'+abLabel(id)+'）：'+abDesc(id));});
   S.ro.forEach(function(id,i){if(id)rl.push('副手'+(i+1)+' '+abName(id)+'（'+abLabel(id)+'）：'+abDesc(id));});
