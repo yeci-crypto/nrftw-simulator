@@ -1108,11 +1108,11 @@ const ZH={
  presetSaved:'已收藏：{name}', presetLoaded:'已载入：{name}', presetRemoved:'已删除：{name}',
  presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已清空宝石与符文技能搭配',
  curPreset:'当前配装', pbDesc:'说明', pbNotes:'输出手法 / 注意事项',
- aiCfg:'配置', aiCfgTitle:'AI 配置（DeepSeek）',
- aiCfgIntro:'接入 DeepSeek 官方接口（deepseek-chat），只需填写 API Key（platform.deepseek.com 获取）。Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
+ aiCfg:'配置', aiCfgTitle:'AI 配置（DeepSeek Flash）',
+ aiCfgIntro:'接入 DeepSeek 官方接口，固定使用 deepseek-flash 模型（V4.1 Flash），只需填写 API Key（platform.deepseek.com 获取）。Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
  aiKey:'DeepSeek API Key', aiKeyShow:'显示 Key',
  aiCfgNeed:'请先填写 DeepSeek API Key。',
- aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（deepseek-chat）。',
+ aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（deepseek-flash）。',
  aiTest:'测试连接', aiTesting:'正在测试连接…', aiOk:'连接成功', aiFail:'连接失败', aiSave:'保存配置', aiClear:'清除配置',
  aiCfgSaved:'AI 配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 AI 配置。',
  aiReview:'AI 优化', aiReviewTip:'让 AI 分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好 AI 并测试连接',
@@ -1258,13 +1258,13 @@ const EN={
  presetSaved:'Saved: {name}', presetLoaded:'Loaded: {name}', presetRemoved:'Deleted: {name}',
  presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'Gems and rune loadout cleared',
  curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes',
- aiCfg:'Config', aiCfgTitle:'AI Config (DeepSeek)',
- aiCfgIntro:'Uses the official DeepSeek API (deepseek-chat); only the API key is needed (get it at platform.deepseek.com). The key is stored only in this browser\'s localStorage. Click Test Connection to enable the AI button in the tab bar.',
+ aiCfg:'Config', aiCfgTitle:'AI Config (DeepSeek Flash)',
+ aiCfgIntro:'Uses the official DeepSeek API with the deepseek-flash model (V4.1 Flash); only the API key is needed (get it at platform.deepseek.com). The key is stored only in this browser\'s localStorage. Click Test Connection to enable the AI button in the tab bar.',
  aiKey:'DeepSeek API Key', aiKeyShow:'Show key',
  aiCfgNeed:'Please fill in the DeepSeek API Key first.',
  aiTest:'Test connection', aiTesting:'Testing connection…', aiOk:'Connection OK', aiFail:'Connection failed', aiSave:'Save config', aiClear:'Clear config',
  aiCfgSaved:'AI config saved; click Test Connection to verify.', aiCfgCleared:'AI config cleared.',
- aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected (deepseek-chat).',
+ aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected (deepseek-flash).',
  aiReview:'AI Review', aiReviewTip:'Let the AI review the current loadout and suggest optimizations', aiReviewDisabled:'Configure the AI (top-right Config) and test the connection first',
  aiDlgTitle:'AI Suggestions', aiBusy:'Asking the model to review the current loadout…', aiClose:'Close', aiRegen:'Regenerate',
  saveDlgTitle:'Save Loadout', fieldName:'Loadout name', fieldDesc:'Description', fieldNotes:'Notes',
@@ -3980,10 +3980,10 @@ function toast(msg){
 }
 
 /* ==== 08k_ai.js ==== */
-/* AI advisor: DeepSeek official API (deepseek-chat), only the API key is configurable */
+/* AI advisor: DeepSeek official API (deepseek-flash), only the API key is configurable */
 const AI_KEY='wckd_ai_cfg_v1';
 const DS_URL='https://api.deepseek.com/chat/completions';
-const DS_MODEL='deepseek-chat';
+const DS_MODEL='deepseek-flash';
 let AI_CFG=null;
 function loadAICfg(){
   try{
