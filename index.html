@@ -856,6 +856,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
 #shareCv{width:100%;height:auto;display:block}
 .share-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .sum-gear-h{margin-top:22px}
+.trait-sum-wrap{margin-top:6px;border-top:2px solid rgba(255,255,255,.14);padding-top:14px}
+.trait-sum-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.trait-sum-wrap .sum-head{margin-bottom:8px}
+.trait-sum-wrap .micro{margin-top:10px}
 </style>
 </head>
 <body>
@@ -1120,6 +1124,7 @@ const ZH={
  aiTest:'测试连接', aiTesting:'正在测试连接…', aiOk:'连接成功', aiFail:'连接失败', aiSave:'保存配置', aiClear:'清除配置',
  aiCfgSaved:'AI 配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 AI 配置。',
  restored:'已恢复上次浏览的配装：{name}',
+ traitAggTitle:'特质效果叠加汇总', traitAggEmpty:'尚未激活特质。', traitAggNote:'按已激活特质描述中的数值直接叠加（未考虑触发条件与上限），仅供参考；词条悬停可看释义。',
  aiReview:'AI 优化', aiReviewTip:'让 AI 分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好 AI 并测试连接',
  aiDlgTitle:'AI 优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
  saveDlgTitle:'收藏配装', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
@@ -1272,6 +1277,7 @@ const EN={
  aiTest:'Test connection', aiTesting:'Testing connection…', aiOk:'Connection OK', aiFail:'Connection failed', aiSave:'Save config', aiClear:'Clear config',
  aiCfgSaved:'AI config saved; click Test Connection to verify.', aiCfgCleared:'AI config cleared.',
  restored:'Restored the last viewed build: {name}',
+ traitAggTitle:'Aggregated Trait Effects', traitAggEmpty:'No traits active.', traitAggNote:'Values from active trait descriptions are summed directly (conditions and caps not considered); hover a term for its tooltip.',
  aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected (deepseek-flash).',
  aiReview:'AI Review', aiReviewTip:'Let the AI review the current loadout and suggest optimizations', aiReviewDisabled:'Configure the AI (top-right Config) and test the connection first',
  aiDlgTitle:'AI Suggestions', aiBusy:'Asking the model to review the current loadout…', aiClose:'Close', aiRegen:'Regenerate',
@@ -3330,7 +3336,6 @@ function renderTraits(){
   const out=[];
   out.push('<div class="panel-head"><h2>'+t('traitsTitle')+'</h2>');
   out.push('<div class="sum-stats">'+t('loadoutStats2',{w:wName(S.mainW),cls:clsName(c),r:nR,rm:6,tr:nT,tm:TRAIT_TOTAL})+'</div></div>');
-  out.push('<div class="bind-grid"><div class="bind-left">');
 
   out.push('<h3>'+t('mainSlots')+' <span class="fx-hint">'+t('mainSlotsHint')+'</span></h3><div class="slots-row c4">');
   for(let i=0;i<MAIN_MAX;i++)out.push(runeSlotHtml('main',i));
@@ -3348,25 +3353,66 @@ function renderTraits(){
     out.push('</div></div>');
   });
 
-  out.push('</div><aside class="bind-summary" id="bindSummary" aria-live="polite">'+summaryHtml()+'</aside></div>');
+  out.push(summaryHtml());
   $('#build').innerHTML=out.join('');
 }
 
 /* ==== 08g3_summary.js ==== */
+/* traits page summary: lists on the left, aggregated trait effects on the right */
+function traitAggHtml(){
+  const map=new Map();
+  ['off','def','utl','asc'].forEach(function(g){
+    S.ts[g].forEach(function(id){
+      if(!id)return;
+      const p=parseTrait(id), ci=p[0], ti=p[1];
+      if(!(CLASSES[ci]&&CLASSES[ci].traits[ti]))return;
+      const d=traitDesc(ci,ti);
+      let m;
+      const re=/([\u4e00-\u9fff]{1,10})(增加|减少|提高)(\d+(?:\.\d+)?)(%?)/g;
+      while((m=re.exec(d))){
+        const key=m[1]+' '+m[2]+(m[4]||'');
+        let e=map.get(key);
+        if(!e){e={stat:m[1],dir:m[2],unit:m[4]||'',sum:0,n:0};map.set(key,e);}
+        e.sum+=parseFloat(m[3]);e.n++;
+      }
+    });
+  });
+  if(!map.size)return '<p class="empty">'+t('traitAggEmpty')+'</p>';
+  const rows=Array.from(map.values()).sort(function(a,b){
+    if(a.n!==b.n)return b.n-a.n;
+    return b.sum-a.sum;
+  });
+  const out=[];
+  rows.forEach(function(e){
+    const neg=(e.dir==='减少');
+    out.push('<div class="sum-row"><div class="sr-top">');
+    out.push('<span class="sr-title">'+escHtml(e.stat+' '+e.dir+(e.unit||''))+'</span>');
+    out.push('<span class="sr-src">'+t('srcCount',{n:e.n})+'</span></div>');
+    out.push('<div class="sr-val"><span class="v'+(neg?' neg':'')+'">'+(neg?'−':'+')+e.sum+(e.unit||'')+'</span></div>');
+    out.push('</div>');
+  });
+  return out.join('');
+}
 function summaryHtml(){
   const out=[];
-  out.push('<h3>'+t('summaryTitle2')+'</h3>');
+  out.push('<div class="trait-sum-wrap"><h3 class="sum-head">'+t('summaryTitle2')+'</h3>');
+  out.push('<div class="sum-grid trait-sum-grid"><div class="sum-col">');
+
   const descs=[];
   let nR=0;
   const runeRows=[];
-  function runeItem(id,tag){
+  S.rm.forEach(function(id,i){
+    if(!id)return;
     nR++;
     const d=abDesc(id);
-    descs.push(d);
-    runeRows.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+tag+'</span>'+abilityIconHtml(id)+'<b>'+escHtml(abName(id))+'</b><small>'+escHtml(abLabel(id))+'</small></div><p class="si-desc">'+hl(d)+'</p></div>');
-  }
-  S.rm.forEach(function(id,i){if(id)runeItem(id,t('mainTag')+' '+(i+1));});
-  S.ro.forEach(function(id,i){if(id)runeItem(id,t('offTag')+' '+(i+1));});
+    runeRows.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+t('mainTag')+' '+(i+1)+'</span>'+abilityIconHtml(id)+'<b>'+escHtml(abName(id))+'</b><small>'+escHtml(abLabel(id))+'</small></div><p class="si-desc">'+hl(d)+'</p></div>');
+  });
+  S.ro.forEach(function(id,i){
+    if(!id)return;
+    nR++;
+    const d=abDesc(id);
+    runeRows.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+t('offTag')+' '+(i+1)+'</span>'+abilityIconHtml(id)+'<b>'+escHtml(abName(id))+'</b><small>'+escHtml(abLabel(id))+'</small></div><p class="si-desc">'+hl(d)+'</p></div>');
+  });
   out.push('<div class="sum-block"><div class="sb-title">'+t('sumRunes')+' <span class="badge">'+nR+'/6</span></div>');
   out.push(runeRows.length?runeRows.join(''):'<p class="empty">'+t('sumRunesEmpty')+'</p>');
   out.push('</div>');
@@ -3376,23 +3422,23 @@ function summaryHtml(){
   ['off','def','utl','asc'].forEach(function(g){
     S.ts[g].forEach(function(id){
       if(!id)return;
-      nT++;
       const p=parseTrait(id), ci=p[0], ti=p[1], tr=CLASSES[ci]&&CLASSES[ci].traits[ti];
       if(!tr)return;
       const d=traitDesc(ci,ti);
-      descs.push(d);
       const gtag=(g==='utl'||g==='asc')?t('grp_uti'):t('grp_'+g);
       traitRows.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+gtag+'</span>'+clsIconHtml(ci)+'<b>'+escHtml(traitName(ci,ti))+'</b><small>'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</small></div><p class="si-desc">'+hl(d)+'</p></div>');
     });
   });
+  nT=traitRows.length;
   out.push('<div class="sum-block"><div class="sb-title">'+t('sumTraits')+' <span class="badge">'+nT+'/'+TRAIT_TOTAL+'</span></div>');
   out.push(traitRows.length?traitRows.join(''):'<p class="empty">'+t('sumTraitsEmpty')+'</p>');
   out.push('</div>');
 
-  out.push('<div class="sum-block glossary"><div class="sb-title">'+t('sumGlossary')+'</div>');
-  const box=descs.length?kwBox(descs.join(' ')):'';
-  out.push(box||'<p class="empty">'+t('glossaryEmpty')+'</p>');
-  out.push('</div>');
+  out.push('</div><div class="sum-col">');
+  out.push('<h3 class="sum-head">'+t('traitAggTitle')+'</h3>');
+  out.push(traitAggHtml());
+  out.push('<p class="micro">'+t('traitAggNote')+'</p>');
+  out.push('</div></div></div>');
   return out.join('');
 }
 
