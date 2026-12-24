@@ -1020,8 +1020,10 @@ const ZH={
  singles:'单颗效果', fusions:'融合效果',
  singlesHint:'基础值 × 升华倍率 × 全身同种保留', fusionsHint:'相邻两孔成对融合（1+2、3+4），等级平均向下取整；连线中间为融合效果',
  gearSelWeapon:'武器选择', gearSelOff:'副手选择', gearSelArmor:'装备选择',
- armorPickTitle:'选择装备', armorOpen:'选择装备', armorClear:'清除装备', armorTag:'装备', armorUnknown:'未收录详情',
- armorWikiNote:'装备数据来自 NRFTW Wiki：{n} 件护甲（布 / 皮 / 锁 / 板），名称暂无官方中文译名；装备选择不影响宝石数值。',
+ gearPickWeapon:'选择具体武器', gearPickOff:'选择副手装备',
+ armorPickTitle:'选择装备', armorOpen:'选择装备', armorClear:'清除记录', armorTag:'装备', armorUnknown:'未收录详情',
+ trkGroup:'其他副手（烟斗 / 箭袋 / 饰品）', trkTag:'无符文槽', trkNote:'公测新增副手，无符文槽，仅作配装记录',
+ gearWikiNote:'装备与中文名取自公开测试版（BUILD 27503322）官方中文数据：护甲 {a} 件 · 武器 {w} 把 · 盾牌 {s} 面 · 其他副手 {t} 件；装备选择不影响宝石数值。',
  matP:'板甲', matM:'锁甲', matL:'皮甲', matC:'布甲',
  pairEmpty:'两颗相邻宝石融合', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
  noGem:'本部位尚未镶嵌宝石，从上方选择一颗开始。',
@@ -1136,7 +1138,7 @@ const ZH={
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
   +'<li><b>配装收藏与清空</b>：点标签栏右侧「★ 收藏」会先弹出面板，填写配装名称、说明与注意事项后保存；保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、10 槽特质），存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入或删除已收藏配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响收藏。界面仅保留中文（已移除中英切换）。</li>'
-  +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可直接切换武器类型（职业随之变化，与符文技能页共用同一武器）；选中「副手」时可切换无副手 / 轻 / 中 / 重盾；选中头 / 胸 / 手 / 腿时可从护甲列表中挑选具体装备。护甲数据取自 NRFTW Wiki（418 件 · 122 套装，按布 / 皮 / 锁 / 板分类，英文名暂无官方中文译名），装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
+  +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
   +'</ul>'
 };
 
@@ -1150,8 +1152,10 @@ const EN={
  singles:'Single Effects', fusions:'Fusion Effects',
  singlesHint:'base × exalt multiplier × same-gem retention', fusionsHint:'adjacent pairs fuse (1+2, 3+4); level = floor(average); the effect sits on the connector line',
  gearSelWeapon:'Weapon', gearSelOff:'Offhand', gearSelArmor:'Equipment',
+ gearPickWeapon:'Choose a weapon', gearPickOff:'Choose offhand gear',
  armorPickTitle:'Choose Equipment', armorOpen:'Choose equipment', armorClear:'Clear', armorTag:'Gear', armorUnknown:'details unavailable',
- armorWikiNote:'Equipment data from the NRFTW Wiki: {n} armor pieces (cloth / leather / mesh / plate); gear choice does not affect gem math.',
+ trkGroup:'Other offhands (pipe / quiver / trinket)', trkTag:'No rune slots', trkNote:'new offhand series, no rune slots, recorded for the build only',
+ gearWikiNote:'Gear & Chinese names from the Open Beta build 27503322 official localization: {a} armor · {w} weapons · {s} shields · {t} other offhands; gear choice does not affect gem math.',
  matP:'Plate', matM:'Mesh', matL:'Leather', matC:'Cloth',
  pairEmpty:'two adjacent gems fuse here', pairSame:'same gem type does not fuse', pairNeed:'swap in a different gem to fuse',
  noGem:'No gems in this slot yet. Pick one from above to begin.',
@@ -1302,7 +1306,7 @@ function freshState(){
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
     picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)},
-    gear:{head:null,chest:null,hands:null,legs:null}};
+    gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null}};
 }
 let S=freshState();
 function activeKeys(){return ORDER_1H;}
@@ -1540,32 +1544,60 @@ function socketHtml(sl,M,key){
 
 /* ==== 05d_forge.js ==== */
 /* contextual equipment selection: follows the doll part selected on the left */
+
+function gearDispZh(en){
+  if(!en)return '';
+  const a=ARMOR_BY_NAME[en]; if(a)return itemZh(a);
+  const w=WEAPON_ITEM_BY_EN[en]; if(w)return itemZh(w);
+  const s=SHIELD_ITEM_BY_EN[en]; if(s)return itemZh(s);
+  const t=TRINKET_ITEM_BY_EN[en]; if(t)return itemZh(t);
+  return en;
+}
+
 function gearSelWeaponHtml(){
-  const ids=Object.keys(WEAPON_CLASSES).map(Number).sort(function(a,b){
-    return (isTwoH(a)?1:0)-(isTwoH(b)?1:0)||wName(a).localeCompare(wName(b),'zh');
-  });
-  const out=[];
-  let lastTwo=null;
-  ids.forEach(function(wid){
-    const two=isTwoH(wid);
-    if(two!==lastTwo){
-      out.push('<div class="pick-group">'+(two?t('h2h'):t('h1h'))+'</div>');
-      lastTwo=two;
-    }
-    out.push('<button type="button" class="cls-chip gear-chip'+(S.mainW===wid?' on':'')+'" data-act="pickWeapon" data-w="'+wid+'">'
-      +weaponIconHtml(wid)+'<span>'+escHtml(wName(wid))+'</span></button>');
-  });
-  return out.join('');
+  const cur=S.gear.weapon, on=!!cur;
+  if(on){
+    const w=WEAPON_ITEM_BY_EN[cur];
+    return '<div class="gear-cur">'
+      +'<button type="button" class="bind-slot gear filled on" data-act="openWeaponItem">'
+      +'<span class="bs-no">'+t('mainWeapon')+' · '+t('armorTag')+'</span>'
+      +'<span class="bs-name">'+weaponIconHtml(S.mainW)+'<span>'+escHtml(itemZh(w))+'</span></span>'
+      +'<span class="bs-sub">'+escHtml(wName(S.mainW)+' · '+(w.h?t('h2h'):t('h1h'))+' · '+w.n)+'</span>'
+      +'</button>'
+      +'<button type="button" class="btn sm ghost" data-act="clearWeaponItem">'+t('armorClear')+'</button>'
+      +'</div>';
+  }
+  return '<button type="button" class="bind-slot gear empty" data-act="openWeaponItem">'
+    +'<span class="bs-no">'+t('mainWeapon')+'</span>'
+    +'<span class="bs-name">'+weaponIconHtml(S.mainW)+'<span>'+escHtml(wName(S.mainW))+'</span></span>'
+    +'<span class="bs-empty">＋ '+t('gearPickWeapon')+'</span>'
+    +'</button>';
 }
 
 function gearSelOffHtml(){
-  const out=[];
-  out.push('<button type="button" class="cls-chip gear-chip'+(String(S.offW)===''?' on':'')+'" data-act="pickOff" data-ow="">'+IC_SHIELD+'<span>'+escHtml(t('offNone'))+'</span></button>');
-  W_SHIELDS.forEach(function(wid){
-    out.push('<button type="button" class="cls-chip gear-chip'+(String(S.offW)===String(wid)?' on':'')+'" data-act="pickOff" data-ow="'+wid+'">'
-      +weaponIconHtml(wid)+'<span>'+escHtml(wName(wid))+'</span></button>');
-  });
-  return out.join('');
+  if(isTwoH(S.mainW)){
+    return '<div class="bind-slot gear off-disabled"><span class="bs-no">'+t('offhandPick')+'</span><span class="bs-empty">'+t('offSharedShort')+'</span></div>';
+  }
+  const cur=S.gear.offhand;
+  if(cur){
+    const isTrk=!!TRINKET_ITEM_BY_EN[cur];
+    const it=SHIELD_ITEM_BY_EN[cur]||TRINKET_ITEM_BY_EN[cur];
+    const icon=isTrk?'':weaponIconHtml(+S.offW||0);
+    return '<div class="gear-cur">'
+      +'<button type="button" class="bind-slot gear filled on" data-act="openOffItem">'
+      +'<span class="bs-no">'+t('offhandPick')+' · '+t('armorTag')+'</span>'
+      +'<span class="bs-name">'+icon+'<span>'+escHtml(itemZh(it))+'</span></span>'
+      +'<span class="bs-sub">'+escHtml((isTrk?t('trkNote'):wName(+S.offW))+' · '+it.n)+'</span>'
+      +'</button>'
+      +'<button type="button" class="btn sm ghost" data-act="clearOffItem">'+t('armorClear')+'</button>'
+      +'</div>';
+  }
+  const ow=+S.offW;
+  return '<button type="button" class="bind-slot gear empty" data-act="openOffItem">'
+    +'<span class="bs-no">'+t('offhandPick')+'</span>'
+    +'<span class="bs-name">'+(ow?weaponIconHtml(ow)+'<span>'+escHtml(wName(ow))+'</span>':IC_SHIELD+'<span>'+escHtml(t('offNone'))+'</span>')+'</span>'
+    +'<span class="bs-empty">＋ '+t('gearPickOff')+'</span>'
+    +'</button>';
 }
 
 function gearSelArmorHtml(key){
@@ -1574,8 +1606,8 @@ function gearSelArmorHtml(key){
     return '<div class="gear-cur">'
       +'<button type="button" class="bind-slot gear filled on" data-act="openArmor" title="'+escAttr(t('armorOpen'))+'">'
       +'<span class="bs-no">'+slotName(key)+' · '+t('armorTag')+'</span>'
-      +'<span class="bs-name"><span>'+escHtml(cur)+'</span></span>'
-      +'<span class="bs-sub">'+escHtml(info?((info.set||'')+' · '+armorMatName(info.m)):t('armorUnknown'))+'</span>'
+      +'<span class="bs-name"><span>'+escHtml(itemZh(info))+'</span></span>'
+      +'<span class="bs-sub">'+escHtml((info?armorMatName(info.m):'')+' · '+cur)+'</span>'
       +'</button>'
       +'<button type="button" class="btn sm ghost" data-act="clearGear">'+t('armorClear')+'</button>'
       +'</div>';
@@ -1591,13 +1623,13 @@ function gearSelHtml(){
   let title='', body='';
   if(key==='weapon'){
     title=t('gearSelWeapon');
-    body='<div class="gear-sel">'+gearSelWeaponHtml()+'</div>';
+    body=gearSelWeaponHtml();
   }else if(key==='offhand'){
     title=t('gearSelOff');
-    body='<div class="gear-sel">'+gearSelOffHtml()+'</div>';
+    body=gearSelOffHtml();
   }else{
     title=t('gearSelArmor');
-    body=gearSelArmorHtml(key)+'<p class="micro">'+t('armorWikiNote',{n:ARMORS.length})+'</p>';
+    body=gearSelArmorHtml(key)+'<p class="micro">'+t('gearWikiNote',{a:ARMORS.length,w:WEAPONS_DB.length,s:SHIELDS_DB.length,t:TRINKETS_DB.length})+'</p>';
   }
   return '<div class="fx-col"><h3>'+title+'</h3>'+body+'</div>';
 }
@@ -1613,9 +1645,9 @@ function renderForge(M){
   sl.gems.forEach(function(g){if(g)distinct[g.gem]=1;});
   const dkeys=Object.keys(distinct);
 
-  const gearPill=(key==='weapon')?wName(S.mainW)
-    :(key==='offhand')?(+S.offW?wName(+S.offW):t('offNone'))
-    :(S.gear&&S.gear[key])?S.gear[key]:null;
+  const gearPill=(key==='weapon')?(S.gear.weapon?gearDispZh(S.gear.weapon):wName(S.mainW))
+    :(key==='offhand')?(S.gear.offhand?gearDispZh(S.gear.offhand):(+S.offW?wName(+S.offW):t('offNone')))
+    :(S.gear&&S.gear[key])?gearDispZh(S.gear[key]):null;
 
   const out=[];
   if(fl)out.push('<div class="banner"><span>'+fl+'</span><button type="button" class="linkbtn" data-act="closeFlash" aria-label="close">✕</button></div>');
@@ -1887,15 +1919,60 @@ document.addEventListener('click',function(ev){
     const w=+el.dataset.w;
     if(S.mainW!==w){
       S.mainW=w;
+      S.gear.weapon=null;
       const cs=WEAPON_CLASSES[w]||[];
       if(cs.indexOf(S.cls)<0&&cs.length)S.cls=cs[0];
       S.rm=[null,null,null,null];
       S.ro=[null,null];
-      if(isTwoH(w))S.offW='';
+      if(isTwoH(w)){S.offW='';S.gear.offhand=null;}
       else if(!S.offW||W_SHIELDS.indexOf(+S.offW)<0)S.offW='38';
     }
     S.picker=null;S.pickQ='';
   }
+  else if(act==='openWeaponItem'){
+    S.picker={type:'weaponItem'};S.pickQ='';
+    renderPicker();
+    var inpWI=document.getElementById('pickSearch');
+    if(inpWI&&inpWI.focus)inpWI.focus();
+    return;
+  }
+  else if(act==='pickWeaponItem'){
+    const w=WEAPON_ITEM_BY_EN[el.dataset.n];
+    if(w){
+      if(S.mainW!==w.c){
+        S.mainW=w.c;
+        const cs=WEAPON_CLASSES[w.c]||[];
+        if(cs.indexOf(S.cls)<0&&cs.length)S.cls=cs[0];
+        S.rm=[null,null,null,null];
+        S.ro=[null,null];
+        if(isTwoH(w.c)){S.offW='';S.gear.offhand=null;}
+        else if(!S.offW||W_SHIELDS.indexOf(+S.offW)<0)S.offW='38';
+      }
+      S.gear.weapon=w.n;
+    }
+    closePicker();render();
+    return;
+  }
+  else if(act==='clearWeaponItem'){S.gear.weapon=null;render();return;}
+  else if(act==='openOffItem'){
+    S.picker={type:'offhandItem'};S.pickQ='';
+    renderPicker();
+    var inpOI=document.getElementById('pickSearch');
+    if(inpOI&&inpOI.focus)inpOI.focus();
+    return;
+  }
+  else if(act==='pickOffItem'){
+    if(!isTwoH(S.mainW)){
+      const n=el.dataset.n, sh=SHIELD_ITEM_BY_EN[n], trk=TRINKET_ITEM_BY_EN[n];
+      if(sh){S.offW=sh.t;S.gear.offhand=n;}
+      else if(trk){S.offW='';S.gear.offhand=n;}
+      else {S.offW='';S.gear.offhand=null;}
+      S.ro=[null,null];
+    }
+    closePicker();render();
+    return;
+  }
+  else if(act==='clearOffItem'){S.gear.offhand=null;render();return;}
   else if(act==='pickWeaponCls'){
     const w=+el.dataset.w, ci=+el.dataset.c;
     if(WEAPON_CLASSES[w]&&WEAPON_CLASSES[w].indexOf(ci)>=0){
@@ -1999,6 +2076,8 @@ document.addEventListener('click',function(ev){
       else if(S.picker.type==='trait')S.ts[S.picker.group][S.picker.idx]=null;
       else if(S.picker.type==='gem')S.slots[S.sel].gems[S.picker.idx]=null;
       else if(S.picker.type==='armor')S.gear[S.sel]=null;
+      else if(S.picker.type==='weaponItem')S.gear.weapon=null;
+      else if(S.picker.type==='offhandItem')S.gear.offhand=null;
       closePicker();render();
     }
     return;
@@ -2175,431 +2254,749 @@ const ICONS={"i0":"data:image/webp;base64,UklGRjoTAABXRUJQVlA4WAoAAAAQAAAAfgAAeA
 const WTYPE_ICON={"23":"i299","12":"i323","18":"i357","8":"i380","21":"i399","0":"i403","16":"i432","13":"i456","7":"i480","5":"i503","1":"i528","14":"i565","10":"i588","6":"i610","2":"i636","4":"i668","15":"i183","22":"i715","9":"i735","17":"i194","3":"i778","25":"i792","24":"i790"};
 
 /* ==== 08f2_armor_data.js ==== */
-/* armor data generated from nrftw.wiki.gg cargo table "Armors" (BUILD data, 2026-12) */
+/* equipment data generated from nrfw-openbeta-trainer forge_rules.json (Open Beta build 27503322, official zh localization) */
 const ARMORS=[
-{"n":"Apprentice's Hat","s":"h","m":"c","set":"Apprentice"},
-{"n":"Apprentice's Coat","s":"c","m":"c","set":"Apprentice"},
-{"n":"Apprentice's Gloves","s":"g","m":"c","set":"Apprentice"},
-{"n":"Apprentice's Trousers","s":"l","m":"c","set":"Apprentice"},
-{"n":"Ashen Hood","s":"h","m":"c","set":"Ashen"},
-{"n":"Ashen Tunic","s":"c","m":"c","set":"Ashen"},
-{"n":"Ashen Trousers","s":"l","m":"c","set":"Ashen"},
-{"n":"Bastard's Cuirass","s":"c","m":"c","set":"Bastard"},
-{"n":"Bastard's Grip","s":"g","m":"c","set":"Bastard"},
-{"n":"Bastard's Legs","s":"l","m":"c","set":"Bastard"},
-{"n":"Blackhewn Mage's Robes","s":"c","m":"c","set":"Blackhewn Mage"},
-{"n":"Blackhewn Mage's Gloves","s":"g","m":"c","set":"Blackhewn Mage"},
-{"n":"Blackhewn Mage's Breeches","s":"l","m":"c","set":"Blackhewn Mage"},
-{"n":"Bone Hawk Crest","s":"h","m":"c","set":"Bone Hawk"},
-{"n":"Bone Hawk Feathers","s":"c","m":"c","set":"Bone Hawk"},
-{"n":"Bone Hawk Gloves","s":"g","m":"c","set":"Bone Hawk"},
-{"n":"Bone Hawk Pants","s":"l","m":"c","set":"Bone Hawk"},
-{"n":"Carpenter's Tunic","s":"c","m":"c","set":"Carpenter"},
-{"n":"Carpenter Pants","s":"l","m":"c","set":"Carpenter"},
-{"n":"Cavern Wretch Gloves","s":"g","m":"c","set":"Cavern Wretch"},
-{"n":"Cavern Wretch Legs","s":"l","m":"c","set":"Cavern Wretch"},
-{"n":"Caylen Scholar Hood","s":"h","m":"c","set":"Caylen Scholar"},
-{"n":"Caylen Scholar Robes","s":"c","m":"c","set":"Caylen Scholar"},
-{"n":"Caylen Scholar Manchettes","s":"g","m":"c","set":"Caylen Scholar"},
-{"n":"Caylen Scholar Britches","s":"l","m":"c","set":"Caylen Scholar"},
-{"n":"Cleric Bonnet","s":"h","m":"c","set":"Cleric"},
-{"n":"Cleric Vestments","s":"c","m":"c","set":"Cleric"},
-{"n":"Cleric Gloves","s":"g","m":"c","set":"Cleric"},
-{"n":"Cleric Leggings","s":"l","m":"c","set":"Cleric"},
-{"n":"Dasha Mender Cloak","s":"c","m":"c","set":"Dasha Mender"},
-{"n":"Dasha Mender Leggings","s":"l","m":"c","set":"Dasha Mender"},
-{"n":"Druid's Eye","s":"h","m":"c","set":"Druid"},
-{"n":"Druid's Cloak","s":"c","m":"c","set":"Druid"},
-{"n":"Druid's Touch","s":"g","m":"c","set":"Druid"},
-{"n":"Druid's Roots","s":"l","m":"c","set":"Druid"},
-{"n":"Dusk Child's Cloak","s":"c","m":"c","set":"Dusk Child"},
-{"n":"Dusk Child's Trick","s":"g","m":"c","set":"Dusk Child"},
-{"n":"Dusk Child's Flight","s":"l","m":"c","set":"Dusk Child"},
-{"n":"Farmer's Cap","s":"h","m":"c","set":"Farmer"},
-{"n":"Farmer's Rags","s":"c","m":"c","set":"Farmer"},
-{"n":"Farmer's Thumb","s":"g","m":"c","set":"Farmer"},
-{"n":"Farmer's Cords","s":"l","m":"c","set":"Farmer"},
-{"n":"Hive Slinger Plume","s":"h","m":"c","set":"Hive Slinger"},
-{"n":"Hive Slinger Tunic","s":"c","m":"c","set":"Hive Slinger"},
-{"n":"Hive Slinger Mitts","s":"g","m":"c","set":"Hive Slinger"},
-{"n":"Hive Slinger Legs","s":"l","m":"c","set":"Hive Slinger"},
-{"n":"Holy Prisoner Rags","s":"c","m":"c","set":"Holy Prisoner"},
-{"n":"Holy Prisoner Leggings","s":"l","m":"c","set":"Holy Prisoner"},
-{"n":"Mad Brambler Drapings","s":"c","m":"c","set":"Mad Brambler"},
-{"n":"Mad Brambler Claws","s":"g","m":"c","set":"Mad Brambler"},
-{"n":"Mad Brambler's Legs","s":"l","m":"c","set":"Mad Brambler"},
-{"n":"Mariner's Salt Wick","s":"h","m":"c","set":"Mariner"},
-{"n":"Mariner's Rig","s":"c","m":"c","set":"Mariner"},
-{"n":"Mariner's Sea Legs","s":"l","m":"c","set":"Mariner"},
-{"n":"Mariner's Land Legs","s":"l","m":"c","set":"Mariner (Land)"},
-{"n":"Molding Nith Skullcap","s":"h","m":"c","set":"Molding Nith"},
-{"n":"Molding Nith Cloak","s":"c","m":"c","set":"Molding Nith"},
-{"n":"Molding Nith Gloves","s":"g","m":"c","set":"Molding Nith"},
-{"n":"Molding Nith Trousers","s":"l","m":"c","set":"Molding Nith"},
-{"n":"Cowl of Rags","s":"h","m":"c","set":"Of Rags"},
-{"n":"Cloak of Rags","s":"c","m":"c","set":"Of Rags"},
-{"n":"Eyes of the Cleanse","s":"h","m":"c","set":"Of the Cleanse"},
-{"n":"Armor of the Cleanse","s":"c","m":"c","set":"Of the Cleanse"},
-{"n":"Hands of the Cleanse","s":"g","m":"c","set":"Of the Cleanse"},
-{"n":"Path of the Cleanse","s":"l","m":"c","set":"Of the Cleanse"},
-{"n":"Pantler's Cap","s":"h","m":"c","set":"Pantler"},
-{"n":"Pantler's Apron","s":"c","m":"c","set":"Pantler"},
-{"n":"Pantler's Trousers","s":"l","m":"c","set":"Pantler"},
-{"n":"Planeswalker Robes","s":"c","m":"c","set":"Planeswalker"},
-{"n":"Planeswalker Knuckles","s":"g","m":"c","set":"Planeswalker"},
-{"n":"Planeswalker Breeches","s":"l","m":"c","set":"Planeswalker"},
-{"n":"Preacher's Rags","s":"c","m":"c","set":"Preacher"},
-{"n":"Preacher's Gloves","s":"g","m":"c","set":"Preacher"},
-{"n":"Preacher's Walk","s":"l","m":"c","set":"Preacher"},
-{"n":"Rebel's Voice","s":"c","m":"c","set":"Rebel"},
-{"n":"Risen Brightburn Helmet","s":"h","m":"c","set":"Risen Brightburn"},
-{"n":"Risen Brightburn Vest","s":"c","m":"c","set":"Risen Brightburn"},
-{"n":"Risen Brightburn Gloves","s":"g","m":"c","set":"Risen Brightburn"},
-{"n":"Risen Brightburn Bones","s":"l","m":"c","set":"Risen Brightburn"},
-{"n":"Rootspeaker Mantle","s":"h","m":"c","set":"Rootspeaker"},
-{"n":"Rootspeaker Vestments","s":"c","m":"c","set":"Rootspeaker"},
-{"n":"Rootspeaker Tendrils","s":"g","m":"c","set":"Rootspeaker"},
-{"n":"Rootspeaker Stalks","s":"l","m":"c","set":"Rootspeaker"},
-{"n":"Royal Cloak","s":"c","m":"c","set":"Royal"},
-{"n":"Royal Gloves","s":"g","m":"c","set":"Royal"},
-{"n":"Royal Leggings","s":"l","m":"c","set":"Royal"},
-{"n":"Sailor's Bandana","s":"h","m":"c","set":"Sailor"},
-{"n":"Sailor's Slops","s":"c","m":"c","set":"Sailor"},
-{"n":"Striped Sailor's Braies","s":"l","m":"c","set":"Sailor"},
-{"n":"Seer's Cap","s":"h","m":"c","set":"Seer"},
-{"n":"Seer's Robes","s":"c","m":"c","set":"Seer"},
-{"n":"Seer's Hands","s":"g","m":"c","set":"Seer"},
-{"n":"Seer's Breeches","s":"l","m":"c","set":"Seer"},
-{"n":"Tattered Cerim Cloak","s":"c","m":"c","set":"Tattered Cerim"},
-{"n":"Tattered Cerim Leggings","s":"l","m":"c","set":"Tattered Cerim"},
-{"n":"Tattered Jute Tunic","s":"c","m":"c","set":"Tattered Jute"},
-{"n":"Tattered Jute Trousers","s":"l","m":"c","set":"Tattered Jute"},
-{"n":"The Caretaker's Habit","s":"c","m":"c","set":"The Caretaker"},
-{"n":"The Caretaker's Tatters","s":"l","m":"c","set":"The Caretaker"},
-{"n":"The Empty Mind","s":"h","m":"c","set":"The Empty"},
-{"n":"The Empty Fist","s":"c","m":"c","set":"The Empty"},
-{"n":"The Empty Step","s":"l","m":"c","set":"The Empty"},
-{"n":"Thieving Drifter Hood","s":"h","m":"c","set":"Thieving Drifter"},
-{"n":"Thieving Drifter Garb","s":"c","m":"c","set":"Thieving Drifter"},
-{"n":"Thieving Drifter Mitts","s":"g","m":"c","set":"Thieving Drifter"},
-{"n":"Thieving Drifter Trousers","s":"l","m":"c","set":"Thieving Drifter"},
-{"n":"Umbral Knight's Hollow","s":"h","m":"c","set":"Umbral Knight"},
-{"n":"Umbral Knight's Cloak","s":"c","m":"c","set":"Umbral Knight"},
-{"n":"Umbral Knight's Clutch","s":"g","m":"c","set":"Umbral Knight"},
-{"n":"Umbral Knight's Poise","s":"l","m":"c","set":"Umbral Knight"},
-{"n":"Wayfinder's Cap","s":"h","m":"c","set":"Wayfinder"},
-{"n":"Wayfinder's Shawl","s":"c","m":"c","set":"Wayfinder"},
-{"n":"Wayfinder's Touch","s":"g","m":"c","set":"Wayfinder"},
-{"n":"Wayfinder's Path","s":"l","m":"c","set":"Wayfinder"},
-{"n":"Bastard's Boar Helm","s":"h","m":"l","set":"Bastard"},
-{"n":"Boarskin Leather Hat","s":"h","m":"l","set":"Boarskin Leather"},
-{"n":"Boarskin Leather Tunic","s":"c","m":"l","set":"Boarskin Leather"},
-{"n":"Boarskin Leather Gloves","s":"g","m":"l","set":"Boarskin Leather"},
-{"n":"Boarskin Leather Pants","s":"l","m":"l","set":"Boarskin Leather"},
-{"n":"Bolein Cloak","s":"c","m":"l","set":"Bolein"},
-{"n":"Bolein Trousers","s":"l","m":"l","set":"Bolein"},
-{"n":"Ceremonial Nith Mask","s":"h","m":"l","set":"Ceremonial Nith"},
-{"n":"Ceremonial Nith Tunic","s":"c","m":"l","set":"Ceremonial Nith"},
-{"n":"Ceremonial Nith Leg Guards","s":"l","m":"l","set":"Ceremonial Nith"},
-{"n":"Conjurer's Head Wrap","s":"h","m":"l","set":"Conjurer"},
-{"n":"Conjurer's Tunic","s":"c","m":"l","set":"Conjurer"},
-{"n":"Conjurer's Leather Gloves","s":"g","m":"l","set":"Conjurer"},
-{"n":"Conjurer's Trousers","s":"l","m":"l","set":"Conjurer"},
-{"n":"Crestfallen Archer Cap","s":"h","m":"l","set":"Crestfallen Archer"},
-{"n":"Crestfallen Archer Tunic","s":"c","m":"l","set":"Crestfallen Archer"},
-{"n":"Crestfallen Archer Gloves","s":"g","m":"l","set":"Crestfallen Archer"},
-{"n":"Crestfallen Archer Pants","s":"l","m":"l","set":"Crestfallen Archer"},
-{"n":"Dark Leather Hood","s":"h","m":"l","set":"Dark Leather"},
-{"n":"Dark Leather Jerkin","s":"c","m":"l","set":"Dark Leather"},
-{"n":"Dark Leather Gloves","s":"g","m":"l","set":"Dark Leather"},
-{"n":"Dark Leather Breeches","s":"l","m":"l","set":"Dark Leather"},
-{"n":"Duelist Helmet","s":"h","m":"l","set":"Duelist"},
-{"n":"Duelist Tunic","s":"c","m":"l","set":"Duelist"},
-{"n":"Duelist Palms","s":"g","m":"l","set":"Duelist"},
-{"n":"Duelist Trousers","s":"l","m":"l","set":"Duelist"},
-{"n":"False Guardian's Helm","s":"h","m":"l","set":"False Guardian"},
-{"n":"False Guardian's Robe","s":"c","m":"l","set":"False Guardian"},
-{"n":"False Guardian's Palms","s":"g","m":"l","set":"False Guardian"},
-{"n":"False Guardian's Greaves","s":"l","m":"l","set":"False Guardian"},
-{"n":"False Oathkeeper's Visage","s":"h","m":"l","set":"False Oathkeeper"},
-{"n":"False Shrinebreaker Cloak","s":"c","m":"l","set":"False Shrinebreaker"},
-{"n":"False Shrinebreaker Hands","s":"g","m":"l","set":"False Shrinebreaker"},
-{"n":"Gladesman's Tunic","s":"c","m":"l","set":"Gladesman"},
-{"n":"Gladesman's Gloves","s":"g","m":"l","set":"Gladesman"},
-{"n":"Gladesman's Trousers","s":"l","m":"l","set":"Gladesman"},
-{"n":"Glintfiend Armor","s":"c","m":"l","set":"Glintfiend"},
-{"n":"Glintfiend Rags","s":"l","m":"l","set":"Glintfiend"},
-{"n":"Gloamking Armor","s":"c","m":"l","set":"Gloamking"},
-{"n":"Gloamking Greaves","s":"l","m":"l","set":"Gloamking"},
-{"n":"Grifkin's Horns","s":"h","m":"l","set":"Grifkin"},
-{"n":"Grifkin's Coat","s":"c","m":"l","set":"Grifkin"},
-{"n":"Grifkin's Mitts","s":"g","m":"l","set":"Grifkin"},
-{"n":"Grifkin's Legs","s":"l","m":"l","set":"Grifkin"},
-{"n":"Helmsman's Jacket","s":"c","m":"l","set":"Helmsman"},
-{"n":"Helmsman's Pantaloons","s":"l","m":"l","set":"Helmsman"},
-{"n":"Kindler's Broadcap","s":"h","m":"l","set":"Kindler"},
-{"n":"Kindler's Mantle","s":"c","m":"l","set":"Kindler"},
-{"n":"Kindler's Braes","s":"l","m":"l","set":"Kindler"},
-{"n":"Knave's Tunic","s":"c","m":"l","set":"Knave"},
-{"n":"Knave's Gloves","s":"g","m":"l","set":"Knave"},
-{"n":"Knave's Breeches","s":"l","m":"l","set":"Knave"},
-{"n":"Mangler's Tusk Helm","s":"h","m":"l","set":"Mangler"},
-{"n":"Mangler's Harness","s":"c","m":"l","set":"Mangler"},
-{"n":"Mangler's Grasp","s":"g","m":"l","set":"Mangler"},
-{"n":"Mangler's Leggings","s":"l","m":"l","set":"Mangler"},
-{"n":"Mudstalker's Hood","s":"h","m":"l","set":"Mudstalker"},
-{"n":"Mudstalker's Jerkin","s":"c","m":"l","set":"Mudstalker"},
-{"n":"Mudstalker's Gloves","s":"g","m":"l","set":"Mudstalker"},
-{"n":"Mudstalker's Pants","s":"l","m":"l","set":"Mudstalker"},
-{"n":"Nith Leviathan Skull","s":"h","m":"l","set":"Nith Leviathan"},
-{"n":"Nith Leviathan Cloak","s":"c","m":"l","set":"Nith Leviathan"},
-{"n":"Nith Leviathan Leggings","s":"l","m":"l","set":"Nith Leviathan"},
-{"n":"Preacher's Helm","s":"h","m":"l","set":"Preacher"},
-{"n":"Ranger Helmet","s":"h","m":"l","set":"Ranger"},
-{"n":"Ranger Tunic","s":"c","m":"l","set":"Ranger"},
-{"n":"Ranger Gloves","s":"g","m":"l","set":"Ranger"},
-{"n":"Ranger Breeches","s":"l","m":"l","set":"Ranger"},
-{"n":"Reaper's Grimace","s":"h","m":"l","set":"Reaper"},
-{"n":"Reaper's Shroud","s":"c","m":"l","set":"Reaper"},
-{"n":"Reaper's Clutch","s":"g","m":"l","set":"Reaper"},
-{"n":"Reaper's Footfalls","s":"l","m":"l","set":"Reaper"},
-{"n":"Rebel's Grip","s":"g","m":"l","set":"Rebel"},
-{"n":"Rebel's Run","s":"l","m":"l","set":"Rebel"},
-{"n":"Screamer's Bone Helm","s":"h","m":"l","set":"Screamer"},
-{"n":"Screamer's Tatters","s":"c","m":"l","set":"Screamer"},
-{"n":"Screamer's Gloves","s":"g","m":"l","set":"Screamer"},
-{"n":"Screamer's Stalks","s":"l","m":"l","set":"Screamer"},
-{"n":"Scuttler's Breath","s":"h","m":"l","set":"Scuttler"},
-{"n":"Scuttler's Scales","s":"c","m":"l","set":"Scuttler"},
-{"n":"Scuttler's Claws","s":"g","m":"l","set":"Scuttler"},
-{"n":"Scuttler's Treaders","s":"l","m":"l","set":"Scuttler"},
-{"n":"Smithy's Smock","s":"c","m":"l","set":"Smithy"},
-{"n":"Smithy's Mitts","s":"g","m":"l","set":"Smithy"},
-{"n":"Smithy's Bottoms","s":"l","m":"l","set":"Smithy"},
-{"n":"Snout Master's Hood","s":"h","m":"l","set":"Snout Master"},
-{"n":"Snout Master's Cloak","s":"c","m":"l","set":"Snout Master"},
-{"n":"Snout Master's Gloves","s":"g","m":"l","set":"Snout Master"},
-{"n":"Snout Master's Feet","s":"l","m":"l","set":"Snout Master"},
-{"n":"Stalking Jay's Crest","s":"h","m":"l","set":"Stalking Jay"},
-{"n":"Stalking Jay's Coat","s":"c","m":"l","set":"Stalking Jay"},
-{"n":"Stalking Jay's Hands","s":"g","m":"l","set":"Stalking Jay"},
-{"n":"Stalking Jay's Stride","s":"l","m":"l","set":"Stalking Jay"},
-{"n":"Taleweaver's Cape","s":"c","m":"l","set":"Taleweaver"},
-{"n":"Taleweaver's Gloves","s":"g","m":"l","set":"Taleweaver"},
-{"n":"Taleweaver's Legs","s":"l","m":"l","set":"Taleweaver"},
-{"n":"Tanth Harvester Helmet","s":"h","m":"l","set":"Tanth Harvester"},
-{"n":"Tanth Harvester Armor","s":"c","m":"l","set":"Tanth Harvester"},
-{"n":"Tanth Harvester Gloves","s":"g","m":"l","set":"Tanth Harvester"},
-{"n":"Tanth Harvester Greaves","s":"l","m":"l","set":"Tanth Harvester"},
-{"n":"Torchborne Crest","s":"h","m":"l","set":"Torchborne"},
-{"n":"Torchborne Tunic","s":"c","m":"l","set":"Torchborne"},
-{"n":"Torchborne Grip","s":"g","m":"l","set":"Torchborne"},
-{"n":"Torchborne Breeches","s":"l","m":"l","set":"Torchborne"},
-{"n":"Twine King's Crown","s":"h","m":"l","set":"Twine King"},
-{"n":"Twine King's Armor","s":"c","m":"l","set":"Twine King"},
-{"n":"Twine King's Fingers","s":"g","m":"l","set":"Twine King"},
-{"n":"Twine King's Stance","s":"l","m":"l","set":"Twine King"},
-{"n":"Vagabond Skullcap","s":"h","m":"l","set":"Vagabond"},
-{"n":"Vagabond Coat","s":"c","m":"l","set":"Vagabond"},
-{"n":"Vagabond Gloves","s":"g","m":"l","set":"Vagabond"},
-{"n":"Vagabond Leg Guards","s":"l","m":"l","set":"Vagabond"},
-{"n":"Vile Conjurer's Tunic","s":"c","m":"l","set":"Vile Conjurer"},
-{"n":"Wretched Archer Cap","s":"h","m":"l","set":"Wretched Archer"},
-{"n":"Wretched Archer Tunic","s":"c","m":"l","set":"Wretched Archer"},
-{"n":"Wretched Archer Gloves","s":"g","m":"l","set":"Wretched Archer"},
-{"n":"Wretched Archer Pants","s":"l","m":"l","set":"Wretched Archer"},
-{"n":"Black Spark Helmet","s":"h","m":"m","set":"Black Spark"},
-{"n":"Black Spark Tunic","s":"c","m":"m","set":"Black Spark"},
-{"n":"Black Spark Mitts","s":"g","m":"m","set":"Black Spark"},
-{"n":"Black Spark Runners","s":"l","m":"m","set":"Black Spark"},
-{"n":"Bolein Rebel's Armor","s":"c","m":"m","set":"Bolein Rebel"},
-{"n":"Bolein Rebel's Fists","s":"g","m":"m","set":"Bolein Rebel"},
-{"n":"Bolein Rebel's Stance","s":"l","m":"m","set":"Bolein Rebel"},
-{"n":"Cerim Hood","s":"h","m":"m","set":"Cerim"},
-{"n":"Cerim Cloak","s":"c","m":"m","set":"Cerim"},
-{"n":"Cerim Gloves","s":"g","m":"m","set":"Cerim"},
-{"n":"Cerim Leggings","s":"l","m":"m","set":"Cerim"},
-{"n":"Conqueror of the Arena","s":"c","m":"m","set":"Conqueror"},
-{"n":"Conqueror's Trousers","s":"l","m":"m","set":"Conqueror"},
-{"n":"Covenant Knight Sallet","s":"h","m":"m","set":"Covenant Knight"},
-{"n":"Covenant Knight Armor","s":"c","m":"m","set":"Covenant Knight"},
-{"n":"Covenant Knight Gloves","s":"g","m":"m","set":"Covenant Knight"},
-{"n":"Covenant Knight Greaves","s":"l","m":"m","set":"Covenant Knight"},
-{"n":"Dredge Knight Hood","s":"h","m":"m","set":"Dredge Knight"},
-{"n":"Dredge Knight Armor","s":"c","m":"m","set":"Dredge Knight"},
-{"n":"Dredge Knight Gauntlets","s":"g","m":"m","set":"Dredge Knight"},
-{"n":"Dredge Knight Bottoms","s":"l","m":"m","set":"Dredge Knight"},
-{"n":"False Harbinger's Visage","s":"h","m":"m","set":"False Harbinger"},
-{"n":"False Harbinger's Raiment","s":"c","m":"m","set":"False Harbinger"},
-{"n":"False Harbinger's Gauntlets","s":"g","m":"m","set":"False Harbinger"},
-{"n":"False Harbinger's Greaves","s":"l","m":"m","set":"False Harbinger"},
-{"n":"Fellhorn's Hollow","s":"h","m":"m","set":"Fellhorn"},
-{"n":"Fellhorn's Tunic","s":"c","m":"m","set":"Fellhorn"},
-{"n":"Fellhorn's Fist","s":"g","m":"m","set":"Fellhorn"},
-{"n":"Fellhorn's Stride","s":"l","m":"m","set":"Fellhorn"},
-{"n":"Gloamking Gauntlets","s":"g","m":"m","set":"Gloamking"},
-{"n":"Groveguard Helm","s":"h","m":"m","set":"Groveguard"},
-{"n":"Groveguard Armor","s":"c","m":"m","set":"Groveguard"},
-{"n":"Groveguard Gauntlets","s":"g","m":"m","set":"Groveguard"},
-{"n":"Groveguard Trousers","s":"l","m":"m","set":"Groveguard"},
-{"n":"Hearthguard Cowl","s":"h","m":"m","set":"Hearthguard"},
-{"n":"Hearthguard Coat","s":"c","m":"m","set":"Hearthguard"},
-{"n":"Hearthguard Gauntlets","s":"g","m":"m","set":"Hearthguard"},
-{"n":"Hearthguard Greaves","s":"l","m":"m","set":"Hearthguard"},
-{"n":"Holy Prisoner Pillory","s":"h","m":"m","set":"Holy Prisoner"},
-{"n":"Ironfur Mantle","s":"h","m":"m","set":"Ironfur"},
-{"n":"Ironfur Hide","s":"c","m":"m","set":"Ironfur"},
-{"n":"Ironfur Claws","s":"g","m":"m","set":"Ironfur"},
-{"n":"Ironfur Steps","s":"l","m":"m","set":"Ironfur"},
-{"n":"Ironhand Hood","s":"h","m":"m","set":"Ironhand"},
-{"n":"Ironhand Tunic","s":"c","m":"m","set":"Ironhand"},
-{"n":"Ironhand Grips","s":"g","m":"m","set":"Ironhand"},
-{"n":"Ironhand Leggings","s":"l","m":"m","set":"Ironhand"},
-{"n":"Prince of Lies","s":"c","m":"m","set":"Liar"},
-{"n":"Liar's Gauntlets","s":"g","m":"m","set":"Liar"},
-{"n":"Liar's Trousers","s":"l","m":"m","set":"Liar"},
-{"n":"Master of Trades","s":"c","m":"m","set":"Master"},
-{"n":"Master's Cuffs","s":"g","m":"m","set":"Master"},
-{"n":"Master's Greaves","s":"l","m":"m","set":"Master"},
-{"n":"Noble Leather Cloak","s":"c","m":"m","set":"Noble Leather"},
-{"n":"Noble Iron Gloves","s":"g","m":"m","set":"Noble Leather"},
-{"n":"Noble Leather Breeches","s":"l","m":"m","set":"Noble Leather"},
-{"n":"Crest of the Beak","s":"h","m":"m","set":"Of the Beak"},
-{"n":"Plume of the Beak","s":"c","m":"m","set":"Of the Beak"},
-{"n":"Claws of the Beak","s":"g","m":"m","set":"Of the Beak"},
-{"n":"Tail of the Beak","s":"l","m":"m","set":"Of the Beak"},
-{"n":"Helm of the Primus","s":"h","m":"m","set":"Of the Primus"},
-{"n":"Cloak of the Primus","s":"c","m":"m","set":"Of the Primus"},
-{"n":"Grip of the Primus","s":"g","m":"m","set":"Of the Primus"},
-{"n":"Fealty of the Primus","s":"l","m":"m","set":"Of the Primus"},
-{"n":"Planeswalker Crown","s":"h","m":"m","set":"Planeswalker"},
-{"n":"Reckless Tallbear Helmet","s":"h","m":"m","set":"Reckless Tallbear"},
-{"n":"Reckless Tallbear Garb","s":"c","m":"m","set":"Reckless Tallbear"},
-{"n":"Reckless Tallbear Gloves","s":"g","m":"m","set":"Reckless Tallbear"},
-{"n":"Reckless Tallbear Pants","s":"l","m":"m","set":"Reckless Tallbear"},
-{"n":"Sacrament Guardian Helm","s":"h","m":"m","set":"Sacrament Guardian"},
-{"n":"Sacrament Guardian Armor","s":"c","m":"m","set":"Sacrament Guardian"},
-{"n":"Sacrament Guardian Gloves","s":"g","m":"m","set":"Sacrament Guardian"},
-{"n":"Sacrament Guardian Pants","s":"l","m":"m","set":"Sacrament Guardian"},
-{"n":"Scarlet Warplate","s":"c","m":"m","set":"Scarlet"},
-{"n":"Scarlet Grasp","s":"g","m":"m","set":"Scarlet"},
-{"n":"Scarlet Breeches","s":"l","m":"m","set":"Scarlet"},
-{"n":"Squire's Helm","s":"h","m":"m","set":"Squire"},
-{"n":"Squire's Attire","s":"c","m":"m","set":"Squire"},
-{"n":"Squire's Hands","s":"g","m":"m","set":"Squire"},
-{"n":"Squire's Breeches","s":"l","m":"m","set":"Squire"},
-{"n":"Tanth Captain Cask","s":"h","m":"m","set":"Tanth Captain"},
-{"n":"Tanth Captain Armor","s":"c","m":"m","set":"Tanth Captain"},
-{"n":"Tanth Captain Gloves","s":"g","m":"m","set":"Tanth Captain"},
-{"n":"Tanth Captain Stalkers","s":"l","m":"m","set":"Tanth Captain"},
-{"n":"Tanth Cleaver Helmet","s":"h","m":"m","set":"Tanth Cleaver"},
-{"n":"Tanth Outrider Cap","s":"h","m":"m","set":"Tanth Outrider"},
-{"n":"Tanth Outrider Armor","s":"c","m":"m","set":"Tanth Outrider"},
-{"n":"Tanth Outrider Gloves","s":"g","m":"m","set":"Tanth Outrider"},
-{"n":"Tanth Outrider Leg Guards","s":"l","m":"m","set":"Tanth Outrider"},
-{"n":"Tanth Scout Helmet","s":"h","m":"m","set":"Tanth Scout"},
-{"n":"Tanth Scout Armor","s":"c","m":"m","set":"Tanth Scout"},
-{"n":"Tanth Scout Fingers","s":"g","m":"m","set":"Tanth Scout"},
-{"n":"Tanth Scout Legs","s":"l","m":"m","set":"Tanth Scout"},
-{"n":"Tanth Vanguard Cap","s":"h","m":"m","set":"Tanth Vanguard"},
-{"n":"Wild Finch Crown","s":"h","m":"m","set":"Wild Finch"},
-{"n":"Wild Finch Plumage","s":"c","m":"m","set":"Wild Finch"},
-{"n":"Wild Finch Talons","s":"g","m":"m","set":"Wild Finch"},
-{"n":"Wild Finch Greaves","s":"l","m":"m","set":"Wild Finch"},
-{"n":"Wildling Helmet","s":"h","m":"m","set":"Wildling"},
-{"n":"Wildling Coat","s":"c","m":"m","set":"Wildling"},
-{"n":"Wildling Fingers","s":"g","m":"m","set":"Wildling"},
-{"n":"Wildling Pants","s":"l","m":"m","set":"Wildling"},
-{"n":"Ashen Knight Mask","s":"h","m":"p","set":"Ashen Knight"},
-{"n":"Ashen Knight Armor","s":"c","m":"p","set":"Ashen Knight"},
-{"n":"Ashen Knight Claws","s":"g","m":"p","set":"Ashen Knight"},
-{"n":"Ashen Knight Greaves","s":"l","m":"p","set":"Ashen Knight"},
-{"n":"Bane's Skull Helm","s":"h","m":"p","set":"Bane"},
-{"n":"Bane's Crested Armor","s":"c","m":"p","set":"Bane"},
-{"n":"Bane's Spiked Gloves","s":"g","m":"p","set":"Bane"},
-{"n":"Bane's Coarse Legs","s":"l","m":"p","set":"Bane"},
-{"n":"Bastion's Glare","s":"h","m":"p","set":"Bastion"},
-{"n":"Bastion's Bulwark","s":"c","m":"p","set":"Bastion"},
-{"n":"Bastion's Vise","s":"g","m":"p","set":"Bastion"},
-{"n":"Bastion's Stance","s":"l","m":"p","set":"Bastion"},
-{"n":"Bolein Knight Helmet","s":"h","m":"p","set":"Bolein Knight"},
-{"n":"Bolein Knight Armor","s":"c","m":"p","set":"Bolein Knight"},
-{"n":"Bolein Knight Gauntlets","s":"g","m":"p","set":"Bolein Knight"},
-{"n":"Bolein Knight Greaves","s":"l","m":"p","set":"Bolein Knight"},
-{"n":"Bright Walker's Barrier","s":"c","m":"p","set":"Bright Walker"},
-{"n":"Bright Walker's Fist","s":"g","m":"p","set":"Bright Walker"},
-{"n":"Bright Walker's Greaves","s":"l","m":"p","set":"Bright Walker"},
-{"n":"Broken Vow's Helm","s":"h","m":"p","set":"Broken Vow"},
-{"n":"Broken Vow's Mantle","s":"c","m":"p","set":"Broken Vow"},
-{"n":"Broken Vow's Grasp","s":"g","m":"p","set":"Broken Vow"},
-{"n":"Broken Vow's Greaves","s":"l","m":"p","set":"Broken Vow"},
-{"n":"Captain's Helm","s":"h","m":"p","set":"Captain"},
-{"n":"Captain's Sigil","s":"c","m":"p","set":"Captain"},
-{"n":"Captain's Fists","s":"g","m":"p","set":"Captain"},
-{"n":"Captain's Stride","s":"l","m":"p","set":"Captain"},
-{"n":"Crestfallen Knight Helm","s":"h","m":"p","set":"Crestfallen Knight"},
-{"n":"Crestfallen Knight Body Armor","s":"c","m":"p","set":"Crestfallen Knight"},
-{"n":"Crestfallen Knight Gloves","s":"g","m":"p","set":"Crestfallen Knight"},
-{"n":"Crestfallen Knight Greaves","s":"l","m":"p","set":"Crestfallen Knight"},
-{"n":"Eversol Knight Helmet","s":"h","m":"p","set":"Eversol Knight"},
-{"n":"Eversol Knight Armor","s":"c","m":"p","set":"Eversol Knight"},
-{"n":"Eversol Knight Gauntlets","s":"g","m":"p","set":"Eversol Knight"},
-{"n":"Eversol Knight Greaves","s":"l","m":"p","set":"Eversol Knight"},
-{"n":"False Noble Cloak","s":"c","m":"p","set":"False Noble"},
-{"n":"False Noble Gauntlets","s":"g","m":"p","set":"False Noble"},
-{"n":"False Remnant's Helmet","s":"h","m":"p","set":"False Remnant"},
-{"n":"Falstead's Burden","s":"h","m":"p","set":"Falstead"},
-{"n":"Falstead's Wrath","s":"c","m":"p","set":"Falstead"},
-{"n":"Falstead's Reach","s":"g","m":"p","set":"Falstead"},
-{"n":"Falstead's Relief","s":"l","m":"p","set":"Falstead"},
-{"n":"Gilded Spearman's Helm","s":"h","m":"p","set":"Gilded Spearman"},
-{"n":"Gilded Spearman's Brace","s":"c","m":"p","set":"Gilded Spearman"},
-{"n":"Gilded Spearman's Gauntlets","s":"g","m":"p","set":"Gilded Spearman"},
-{"n":"Gilded Spearman's Greaves","s":"l","m":"p","set":"Gilded Spearman"},
-{"n":"Heavy Feather's Nest","s":"h","m":"p","set":"Heavy Feather"},
-{"n":"Heavy Feather Armor","s":"c","m":"p","set":"Heavy Feather"},
-{"n":"Heavy Feather Mitts","s":"g","m":"p","set":"Heavy Feather"},
-{"n":"Heavy Feather Leg Guards","s":"l","m":"p","set":"Heavy Feather"},
-{"n":"Knellap's Comb","s":"h","m":"p","set":"Knellap"},
-{"n":"Knellap's Puffery","s":"c","m":"p","set":"Knellap"},
-{"n":"Knellap's Talons","s":"g","m":"p","set":"Knellap"},
-{"n":"Knellap's March","s":"l","m":"p","set":"Knellap"},
-{"n":"Lieutenant's Helm","s":"h","m":"p","set":"Lieutenant"},
-{"n":"Ragged Gauntlets","s":"g","m":"p","set":"Of Rags"},
-{"n":"Ragged Greaves","s":"l","m":"p","set":"Of Rags"},
-{"n":"Helm of Silence","s":"h","m":"p","set":"Of Silence"},
-{"n":"Armor of Silence","s":"c","m":"p","set":"Of Silence"},
-{"n":"Gauntlets of Silence","s":"g","m":"p","set":"Of Silence"},
-{"n":"Greaves of Silence","s":"l","m":"p","set":"Of Silence"},
-{"n":"Crown of the Egg","s":"h","m":"p","set":"Of the Egg"},
-{"n":"Champion of the Egg","s":"c","m":"p","set":"Of the Egg"},
-{"n":"Clutch of the Egg","s":"g","m":"p","set":"Of the Egg"},
-{"n":"Legs of the Egg","s":"l","m":"p","set":"Of the Egg"},
-{"n":"Stare of the Talon","s":"h","m":"p","set":"Of the Talon"},
-{"n":"Shriek of the Talon","s":"c","m":"p","set":"Of the Talon"},
-{"n":"Grip of the Talon","s":"g","m":"p","set":"Of the Talon"},
-{"n":"Leap of the Talon","s":"l","m":"p","set":"Of the Talon"},
-{"n":"Risen Breaker Crest","s":"h","m":"p","set":"Risen Breaker"},
-{"n":"Risen Breaker Warplate","s":"c","m":"p","set":"Risen Breaker"},
-{"n":"Risen Breaker Gauntlets","s":"g","m":"p","set":"Risen Breaker"},
-{"n":"Risen Breaker Legs","s":"l","m":"p","set":"Risen Breaker"},
-{"n":"Spearman's Helmet","s":"h","m":"p","set":"Spearman"},
-{"n":"Spearman's Brace","s":"c","m":"p","set":"Spearman"},
-{"n":"Spearman's Gauntlets","s":"g","m":"p","set":"Spearman"},
-{"n":"Spearman's Leg Guards","s":"l","m":"p","set":"Spearman"},
-{"n":"Stormwall Casque","s":"h","m":"p","set":"Stormwall"},
-{"n":"Stormwall Breastplate","s":"c","m":"p","set":"Stormwall"},
-{"n":"Stormwall Gauntlets","s":"g","m":"p","set":"Stormwall"},
-{"n":"Stormwall Chausses","s":"l","m":"p","set":"Stormwall"},
-{"n":"Verdant Warrior Helm","s":"h","m":"p","set":"Verdant Warrior"},
-{"n":"Verdant Warrior Armor","s":"c","m":"p","set":"Verdant Warrior"},
-{"n":"Verdant Warrior Gauntlets","s":"g","m":"p","set":"Verdant Warrior"},
-{"n":"Verdant Warrior Greaves","s":"l","m":"p","set":"Verdant Warrior"},
+{"n":"Inquisitor B Body Armor","zh":"Inquisitor B Body Armor","s":"c","m":"c"},
+{"n":"Inquisitor B Gloves","zh":"Inquisitor B Gloves","s":"g","m":"c"},
+{"n":"Inquisitor B Helmet","zh":"Inquisitor B Helmet","s":"h","m":"c"},
+{"n":"Inquisitor B Pants","zh":"Inquisitor B Pants","s":"l","m":"c"},
+{"n":"Inquisitor C Body Armor","zh":"Inquisitor C Body Armor","s":"c","m":"c"},
+{"n":"Inquisitor C Gloves","zh":"Inquisitor C Gloves","s":"g","m":"c"},
+{"n":"Inquisitor C Helmet","zh":"Inquisitor C Helmet","s":"h","m":"c"},
+{"n":"Inquisitor C Pants","zh":"Inquisitor C Pants","s":"l","m":"c"},
+{"n":"Shackles Body Armor","zh":"Shackles Body Armor","s":"c","m":"c"},
+{"n":"Shackles Gloves","zh":"Shackles Gloves","s":"g","m":"c"},
+{"n":"Shackles Helmet","zh":"Shackles Helmet","s":"h","m":"c"},
+{"n":"Shackles Pants","zh":"Shackles Pants","s":"l","m":"c"},
+{"n":"Planeswalker Knuckles","zh":"位面行者护指手套","s":"g","m":"c"},
+{"n":"Planeswalker Breeches","zh":"位面行者束裤","s":"l","m":"c"},
+{"n":"Planeswalker Crown","zh":"位面行者王冠","s":"h","m":"c"},
+{"n":"Planeswalker Robes","zh":"位面行者长袍","s":"c","m":"c"},
+{"n":"Seer's Cap","zh":"先知的帽子","s":"h","m":"c"},
+{"n":"Seer's Hands","zh":"先知的手套","s":"g","m":"c"},
+{"n":"Seer's Breeches","zh":"先知的束裤","s":"l","m":"c"},
+{"n":"Seer's Robes","zh":"先知的长袍","s":"c","m":"c"},
+{"n":"Farmer's Cap","zh":"农夫的便帽","s":"h","m":"c"},
+{"n":"Farmer's Rags","zh":"农夫的布衣","s":"c","m":"c"},
+{"n":"Farmer's Cords","zh":"农夫的皮裤","s":"l","m":"c"},
+{"n":"Farmer's Thumb","zh":"农夫的裹手","s":"g","m":"c"},
+{"n":"Hands Of The Cleanse","zh":"净化之手","s":"g","m":"c"},
+{"n":"Armor Of The Cleanse","zh":"净化之甲","s":"c","m":"c"},
+{"n":"Eyes Of The Cleanse","zh":"净化之眼","s":"h","m":"c"},
+{"n":"Path Of The Cleanse","zh":"净化之路","s":"l","m":"c"},
+{"n":"Caylen Scholar Hood","zh":"凯伦学者兜帽","s":"h","m":"c"},
+{"n":"Caylen Scholar Manchettes","zh":"凯伦学者手套","s":"g","m":"c"},
+{"n":"Caylen Scholar Robes","zh":"凯伦学者长袍","s":"c","m":"c"},
+{"n":"Caylen Scholar Britches","zh":"凯伦学者长裤","s":"l","m":"c"},
+{"n":"Risen Brightburn Bones","zh":"反抗军亮焰者之骨","s":"l","m":"c"},
+{"n":"Risen Brightburn Helmet","zh":"反抗军亮焰者头盔","s":"h","m":"c"},
+{"n":"Risen Brightburn Gloves","zh":"反抗军亮焰者手套","s":"g","m":"c"},
+{"n":"Risen Brightburn Vest","zh":"反抗军亮焰者背心","s":"c","m":"c"},
+{"n":"Molding Nith Gloves","zh":"发霉的尼斯手套","s":"g","m":"c"},
+{"n":"Molding Nith Cloak","zh":"发霉的尼斯披风","s":"c","m":"c"},
+{"n":"Molding Nith Trousers","zh":"发霉的尼斯裤子","s":"l","m":"c"},
+{"n":"Molding Nith Skullcap","zh":"发霉的尼斯颅帽","s":"h","m":"c"},
+{"n":"Apprentice's Coat","zh":"学徒外套","s":"c","m":"c"},
+{"n":"Apprentice's Hat","zh":"学徒帽子","s":"h","m":"c"},
+{"n":"Apprentice's Gloves","zh":"学徒手套","s":"g","m":"c"},
+{"n":"Apprentice's Trousers","zh":"学徒裤子","s":"l","m":"c"},
+{"n":"Wayfinders Touch","zh":"寻路者之触","s":"g","m":"c"},
+{"n":"Wayfinders Path","zh":"寻路者之路","s":"l","m":"c"},
+{"n":"Wayfinders Cap","zh":"寻路者便帽","s":"h","m":"c"},
+{"n":"Wayfinders Shawl","zh":"寻路者披肩","s":"c","m":"c"},
+{"n":"Dusk Childs Trick","zh":"幽暗之子戏法","s":"g","m":"c"},
+{"n":"Dusk Childs Cloak","zh":"幽暗之子斗篷","s":"c","m":"c"},
+{"n":"Dusk Childs Flight","zh":"幽暗之子飞窜","s":"l","m":"c"},
+{"n":"Umbral Knight's Poise","zh":"幽暗骑士之姿","s":"l","m":"c"},
+{"n":"Umbral Knight's Clutch","zh":"幽暗骑士夺魂手","s":"g","m":"c"},
+{"n":"Umbral Knight's Cloak","zh":"幽暗骑士斗篷","s":"c","m":"c"},
+{"n":"Umbral Knight's Hollow","zh":"幽暗骑士空冥盔","s":"h","m":"c"},
+{"n":"Druid's Touch","zh":"德鲁伊之掌","s":"g","m":"c"},
+{"n":"Druid's Roots","zh":"德鲁伊之根","s":"l","m":"c"},
+{"n":"Druid's Eye","zh":"德鲁伊之眼","s":"h","m":"c"},
+{"n":"Druid's Cloak","zh":"德鲁伊斗篷","s":"c","m":"c"},
+{"n":"Bastard's Grip","zh":"恶种的手套","s":"g","m":"c"},
+{"n":"Bastard's Cuirass","zh":"恶种的胸甲","s":"c","m":"c"},
+{"n":"Bastard's Legs","zh":"恶种的裤子","s":"l","m":"c"},
+{"n":"Bastard's Boar Helm","zh":"恶种的野猪头盔","s":"h","m":"c"},
+{"n":"Cleric Gloves","zh":"教士手套","s":"g","m":"c"},
+{"n":"Cleric Leggings","zh":"教士护腿","s":"l","m":"c"},
+{"n":"Cleric Vestments","zh":"教士祭服","s":"c","m":"c"},
+{"n":"Cleric Bonnet","zh":"教士软帽","s":"h","m":"c"},
+{"n":"Carpenter's Tunic","zh":"木匠罩衫","s":"c","m":"c"},
+{"n":"Carpenter Pants","zh":"木匠裤子","s":"l","m":"c"},
+{"n":"Rootspeaker Tendrils","zh":"根语者卷须","s":"g","m":"c"},
+{"n":"Rootspeaker Stalks","zh":"根语者根茎","s":"l","m":"c"},
+{"n":"Rootspeaker Vestments","zh":"根语者祭服","s":"c","m":"c"},
+{"n":"Rootspeaker Mantle","zh":"根语者风帽","s":"h","m":"c"},
+{"n":"Tattered Cerim Cloak","zh":"残破塞利姆斗篷","s":"c","m":"c"},
+{"n":"Tattered Cerim Cloak","zh":"残破塞利姆斗篷","s":"c","m":"c"},
+{"n":"Tattered Cerim Cloak","zh":"残破塞利姆斗篷","s":"c","m":"c"},
+{"n":"Tattered Cerim Cloak","zh":"残破塞利姆斗篷","s":"c","m":"c"},
+{"n":"Tattered Cerim Leggings","zh":"残破塞利姆绑腿","s":"l","m":"c"},
+{"n":"Tattered Cerim Leggings","zh":"残破塞利姆绑腿","s":"l","m":"c"},
+{"n":"Tattered Cerim Leggings","zh":"残破塞利姆绑腿","s":"l","m":"c"},
+{"n":"Tattered Cerim Leggings","zh":"残破塞利姆绑腿","s":"l","m":"c"},
+{"n":"Tattered Jute Tunic","zh":"残破黄麻罩衣","s":"c","m":"c"},
+{"n":"Tattered Jute Trousers","zh":"残破黄麻长裤","s":"l","m":"c"},
+{"n":"Mariner's Rig","zh":"水手的装束","s":"c","m":"c"},
+{"n":"Mariner's Sea Legs","zh":"水手的防水裤","s":"l","m":"c"},
+{"n":"Mariner's Land Legs","zh":"水手的陆地裤","s":"l","m":"c"},
+{"n":"Mariner's Salt Wick","zh":"水手的风巾","s":"h","m":"c"},
+{"n":"Cavern Wretch Gloves","zh":"洞穴凄厉手套","s":"g","m":"c"},
+{"n":"Cavern Wretch Legs","zh":"洞穴凄厉裤子","s":"l","m":"c"},
+{"n":"Sailor's Bandana","zh":"海员的头巾","s":"h","m":"c"},
+{"n":"Sailor's Slops","zh":"海员的棉衫","s":"c","m":"c"},
+{"n":"Striped Sailor's Braies","zh":"海员的竖条纹宽腿裤","s":"l","m":"c"},
+{"n":"Thieving Drifter Hood","zh":"漂泊流寇兜帽","s":"h","m":"c"},
+{"n":"Thieving Drifter Mitts","zh":"漂泊流寇手套","s":"g","m":"c"},
+{"n":"Thieving Drifter Garb","zh":"漂泊流寇短衣","s":"c","m":"c"},
+{"n":"Thieving Drifter Trousers","zh":"漂泊流寇长裤","s":"l","m":"c"},
+{"n":"Ashen Hood","zh":"灰白兜帽","s":"h","m":"c"},
+{"n":"Ashen Tunic","zh":"灰白罩衣","s":"c","m":"c"},
+{"n":"Ashen Trousers","zh":"灰白长裤","s":"l","m":"c"},
+{"n":"Royal Gloves","zh":"王室手套","s":"g","m":"c"},
+{"n":"Royal Cloak","zh":"王室斗篷","s":"c","m":"c"},
+{"n":"Royal Leggings","zh":"王室马裤","s":"l","m":"c"},
+{"n":"Mad Brambler Claws","zh":"疯狂班布洛爪套","s":"g","m":"c"},
+{"n":"Mad Brambler's Legs","zh":"疯狂班布洛裤子","s":"l","m":"c"},
+{"n":"Mad Brambler Drapings","zh":"疯狂班布洛长袍","s":"c","m":"c"},
+{"n":"Mad Brambler's Tuft","zh":"疯狂班布洛面盔","s":"h","m":"c"},
+{"n":"Bone Hawk Gloves","zh":"白骨飞鹰手套","s":"g","m":"c"},
+{"n":"Bone Hawk Feathers","zh":"白骨飞鹰羽袍","s":"c","m":"c"},
+{"n":"Bone Hawk Pants","zh":"白骨飞鹰裤子","s":"l","m":"c"},
+{"n":"Bone Hawk Crest","zh":"白骨飞鹰顶冠","s":"h","m":"c"},
+{"n":"The Caretaker's Tatters","zh":"看守人的布裤","s":"l","m":"c"},
+{"n":"The Caretaker's Habit","zh":"看守人的法袍","s":"c","m":"c"},
+{"n":"Holy Prisoner Rags","zh":"神圣囚犯布衣","s":"c","m":"c"},
+{"n":"Holy Prisoner Pillory","zh":"神圣囚犯木枷","s":"h","m":"c"},
+{"n":"Holy Prisoner Leggings","zh":"神圣囚犯裤子","s":"l","m":"c"},
+{"n":"The Empty Mind","zh":"空无之念","s":"h","m":"c"},
+{"n":"The Empty Fist","zh":"空无之拳","s":"c","m":"c"},
+{"n":"The Empty Step","zh":"空无之步","s":"l","m":"c"},
+{"n":"Hive Slinger Mitts","zh":"蜂巢投手手套","s":"g","m":"c"},
+{"n":"Hive Slinger Legs","zh":"蜂巢投手护腿","s":"l","m":"c"},
+{"n":"Hive Slinger Tunic","zh":"蜂巢投手罩衣","s":"c","m":"c"},
+{"n":"Hive Slinger Plume","zh":"蜂巢投手羽冠","s":"h","m":"c"},
+{"n":"Dasha Mender Leggings","zh":"达沙修补匠护腿","s":"l","m":"c"},
+{"n":"Dasha Mender Cloak","zh":"达沙修补匠斗篷","s":"c","m":"c"},
+{"n":"Preacher's Helm","zh":"野猪皮传教士头盔","s":"h","m":"c"},
+{"n":"Preacher's Rags","zh":"野猪皮传教士布衣","s":"c","m":"c"},
+{"n":"Preacher's Gloves","zh":"野猪皮传教士手套","s":"g","m":"c"},
+{"n":"Preacher's Walk","zh":"野猪皮传教士裤子","s":"l","m":"c"},
+{"n":"Pantler's Cap","zh":"随军伙夫的便帽","s":"h","m":"c"},
+{"n":"Pantler's Apron","zh":"随军伙夫的围裙","s":"c","m":"c"},
+{"n":"Pantler's Trousers","zh":"随军伙夫的裤子","s":"l","m":"c"},
+{"n":"Blackhewn Mage's Breeches","zh":"黑岩法师束裤","s":"l","m":"c"},
+{"n":"Blackhewn Mage's Gloves","zh":"黑岩法师缠手","s":"g","m":"c"},
+{"n":"Blackhewn Mage's Robes","zh":"黑岩法师长袍","s":"c","m":"c"},
+{"n":"Kelp Lord Body Armor","zh":"Kelp Lord Body Armor","s":"c","m":"l"},
+{"n":"Kelp Lord Gloves","zh":"Kelp Lord Gloves","s":"g","m":"l"},
+{"n":"Kelp Lord Helmet","zh":"Kelp Lord Helmet","s":"h","m":"l"},
+{"n":"Kelp Lord Pants","zh":"Kelp Lord Pants","s":"l","m":"l"},
+{"n":"Crestfallen Archer Cap","zh":"丧志弓箭手帽子","s":"h","m":"l"},
+{"n":"Crestfallen Archer Gloves","zh":"丧志弓箭手手套","s":"g","m":"l"},
+{"n":"Crestfallen Archer Tunic","zh":"丧志弓箭手罩衣","s":"c","m":"l"},
+{"n":"Crestfallen Archer Pants","zh":"丧志弓箭手裤子","s":"l","m":"l"},
+{"n":"False Guardians Helm","zh":"伪装守卫者头盔","s":"h","m":"l"},
+{"n":"False Guardians Palms","zh":"伪装守卫者手甲","s":"g","m":"l"},
+{"n":"False Guardians Greaves","zh":"伪装守卫者腿甲","s":"l","m":"l"},
+{"n":"False Guardians Robe","zh":"伪装守卫者长袍","s":"c","m":"l"},
+{"n":"False Oathkeepers Visage","zh":"伪装守誓者面具","s":"h","m":"l"},
+{"n":"False Shrinebreaker Hands","zh":"伪装神殿破坏者手套","s":"g","m":"l"},
+{"n":"False Shrinebreaker Cloak","zh":"伪装神殿破坏者斗篷","s":"c","m":"l"},
+{"n":"Reapers Clutch","zh":"冥使的夺魂手","s":"g","m":"l"},
+{"n":"Reapers Footfalls","zh":"冥使的无影步","s":"l","m":"l"},
+{"n":"Reapers Shroud","zh":"冥使的裹尸布","s":"c","m":"l"},
+{"n":"Reapers Grimace","zh":"冥使的邪魅笑","s":"h","m":"l"},
+{"n":"Duelist Helmet","zh":"决斗士头盔","s":"h","m":"l"},
+{"n":"Duelist Helmet","zh":"决斗士头盔","s":"h","m":"l"},
+{"n":"Duelist Palms","zh":"决斗士护手","s":"g","m":"l"},
+{"n":"Duelist Tunic","zh":"决斗士罩衣","s":"c","m":"l"},
+{"n":"Duelist Trousers","zh":"决斗士长裤","s":"l","m":"l"},
+{"n":"Taleweavers Gloves","zh":"叙史者手套","s":"g","m":"l"},
+{"n":"Taleweavers Cape","zh":"叙史者披风","s":"c","m":"l"},
+{"n":"Taleweavers Legs","zh":"叙史者裤子","s":"l","m":"l"},
+{"n":"Rebel's Voice","zh":"叛军之声","s":"c","m":"l"},
+{"n":"Rebel's Run","zh":"叛军之履","s":"l","m":"l"},
+{"n":"Rebel's Grip","zh":"叛军之握","s":"g","m":"l"},
+{"n":"Screamer's Gloves","zh":"啸叫者的手套","s":"g","m":"l"},
+{"n":"Screamer's Tatters","zh":"啸叫者的旧衣","s":"c","m":"l"},
+{"n":"Screamer's Stalks","zh":"啸叫者的腿骨","s":"l","m":"l"},
+{"n":"Screamer's Bone Helm","zh":"啸叫者的骸骨头盔","s":"h","m":"l"},
+{"n":"Tanth Harvester Helmet","zh":"坦斯收割者头盔","s":"h","m":"l"},
+{"n":"Tanth Harvester Gloves","zh":"坦斯收割者手套","s":"g","m":"l"},
+{"n":"Tanth Harvester Greaves","zh":"坦斯收割者胫甲","s":"l","m":"l"},
+{"n":"Tanth Harvester Armor","zh":"坦斯收割者铠甲","s":"c","m":"l"},
+{"n":"Tidewarden Coat","zh":"守潮者外套","s":"c","m":"l"},
+{"n":"Tidewarden Gloves","zh":"守潮者手套","s":"g","m":"l"},
+{"n":"Tidewarden Trousers","zh":"守潮者长裤","s":"l","m":"l"},
+{"n":"Tidewarden Mask","zh":"守潮者面具","s":"h","m":"l"},
+{"n":"Ceremonial Nith Leg Guards","zh":"尼斯仪式护腿","s":"l","m":"l"},
+{"n":"Ceremonial Nith Tunic","zh":"尼斯仪式罩衣","s":"c","m":"l"},
+{"n":"Ceremonial Nith Mask","zh":"尼斯仪式面罩","s":"h","m":"l"},
+{"n":"Nith Leviathan Skull","zh":"尼斯巨魔头颅","s":"h","m":"l"},
+{"n":"Nith Leviathan Leggings","zh":"尼斯巨魔护腿","s":"l","m":"l"},
+{"n":"Nith Leviathan Cloak","zh":"尼斯巨魔斗篷","s":"c","m":"l"},
+{"n":"Wretched Archer Cap","zh":"恶毒弓箭手便帽","s":"h","m":"l"},
+{"n":"Wretched Archer Gloves","zh":"恶毒弓箭手手套","s":"g","m":"l"},
+{"n":"Wretched Archer Tunic","zh":"恶毒弓箭手罩衣","s":"c","m":"l"},
+{"n":"Wretched Archer Pants","zh":"恶毒弓箭手裤子","s":"l","m":"l"},
+{"n":"Knave's Gloves","zh":"恶汉的手套","s":"g","m":"l"},
+{"n":"Knave's Breeches","zh":"恶汉的束裤","s":"l","m":"l"},
+{"n":"Knave's Tunic","zh":"恶汉的罩衣","s":"c","m":"l"},
+{"n":"Torchborne Crest","zh":"承火之冠","s":"h","m":"l"},
+{"n":"Torchborne Grip","zh":"承火手套","s":"g","m":"l"},
+{"n":"Torchborne Breeches","zh":"承火束裤","s":"l","m":"l"},
+{"n":"Torchborne Tunic","zh":"承火罩衣","s":"c","m":"l"},
+{"n":"Conjurers Head Wrap","zh":"施术者的头巾","s":"h","m":"l"},
+{"n":"Conjurers Leather Gloves","zh":"施术者的皮手套","s":"g","m":"l"},
+{"n":"Conjurers Tunic","zh":"施术者的罩衣","s":"c","m":"l"},
+{"n":"Conjurers Trousers","zh":"施术者的裤子","s":"l","m":"l"},
+{"n":"Gladesmans Gloves","zh":"林地人的手套","s":"g","m":"l"},
+{"n":"Gladesmans Tunic","zh":"林地人的罩衣","s":"c","m":"l"},
+{"n":"Gladesmans Trousers","zh":"林地人的裤子","s":"l","m":"l"},
+{"n":"Grifkins Horns","zh":"格里夫族之角","s":"h","m":"l"},
+{"n":"Grifkins Coat","zh":"格里夫族的外套","s":"c","m":"l"},
+{"n":"Grifkins Legs","zh":"格里夫族的护腿","s":"l","m":"l"},
+{"n":"Grifkins Mitts","zh":"格里夫族的毛皮手套","s":"g","m":"l"},
+{"n":"Bolein Cloak","zh":"波林斗篷","s":"c","m":"l"},
+{"n":"Bolein Trousers","zh":"波林长裤","s":"l","m":"l"},
+{"n":"Mudstalker's Hood","zh":"泥行者兜帽","s":"h","m":"l"},
+{"n":"Mudstalker's Jerkin","zh":"泥行者外套","s":"c","m":"l"},
+{"n":"Mudstalker's Gloves","zh":"泥行者手套","s":"g","m":"l"},
+{"n":"Mudstalker's Pants","zh":"泥行者裤子","s":"l","m":"l"},
+{"n":"Vagabond Coat","zh":"流民外套","s":"c","m":"l"},
+{"n":"Vagabond Gloves","zh":"流民手套","s":"g","m":"l"},
+{"n":"Vagabond Leg Guards","zh":"流民护腿","s":"l","m":"l"},
+{"n":"Vagabond Skullcap","zh":"流民颅帽","s":"h","m":"l"},
+{"n":"Dark Leather Hood","zh":"深色皮革兜帽","s":"h","m":"l"},
+{"n":"Dark Leather Jerkin","zh":"深色皮革外套","s":"c","m":"l"},
+{"n":"Dark Leather Gloves","zh":"深色皮革手套","s":"g","m":"l"},
+{"n":"Dark Leather Breeches","zh":"深色皮革束裤","s":"l","m":"l"},
+{"n":"Ranger Helmet","zh":"游侠头盔","s":"h","m":"l"},
+{"n":"Ranger Gloves","zh":"游侠手套","s":"g","m":"l"},
+{"n":"Ranger Breeches","zh":"游侠束裤","s":"l","m":"l"},
+{"n":"Ranger Tunic","zh":"游侠罩衣","s":"c","m":"l"},
+{"n":"Stalking Jay's Crest","zh":"潜行杰头冠","s":"h","m":"l"},
+{"n":"Stalking Jay's Hands","zh":"潜行杰手套","s":"g","m":"l"},
+{"n":"Stalking Jay's Coat","zh":"潜行杰披甲","s":"c","m":"l"},
+{"n":"Stalking Jay's Stride","zh":"潜行杰绑腿","s":"l","m":"l"},
+{"n":"Snout Master's Gloves","zh":"猪鼻子大师的手套","s":"g","m":"l"},
+{"n":"Snout Master's Cloak","zh":"猪鼻子大师的斗篷","s":"c","m":"l"},
+{"n":"Snout Master's Hood","zh":"猪鼻子大师的罩帽","s":"h","m":"l"},
+{"n":"Snout Master's Feet","zh":"猪鼻子大师腿甲","s":"l","m":"l"},
+{"n":"Ragged Gauntlets","zh":"破旧手甲","s":"g","m":"l"},
+{"n":"Cloak Of Rags","zh":"破旧斗篷","s":"c","m":"l"},
+{"n":"Cowl Of Rags","zh":"破旧罩帽","s":"h","m":"l"},
+{"n":"Ragged Greaves","zh":"破旧腿甲","s":"l","m":"l"},
+{"n":"Kindler's Mantle","zh":"纵火兵坎肩","s":"c","m":"l"},
+{"n":"Kindler's Broadcap","zh":"纵火兵宽皮帽","s":"h","m":"l"},
+{"n":"Kindler's Braes","zh":"纵火兵护腿","s":"l","m":"l"},
+{"n":"Mangler's Grasp","zh":"绞肉者护手","s":"g","m":"l"},
+{"n":"Mangler's Leggings","zh":"绞肉者护腿","s":"l","m":"l"},
+{"n":"Mangler's Tusk Helm","zh":"绞肉者獠牙盔","s":"h","m":"l"},
+{"n":"Mangler's Harness","zh":"绞肉者装束","s":"c","m":"l"},
+{"n":"Helmsman's Jacket","zh":"舵手的外套","s":"c","m":"l"},
+{"n":"Helmsman's Pantaloons","zh":"舵手的灯笼裤","s":"l","m":"l"},
+{"n":"Scuttlers Claws","zh":"赶海人的利爪","s":"g","m":"l"},
+{"n":"Scuttlers Treaders","zh":"赶海人的步履","s":"l","m":"l"},
+{"n":"Scuttlers Breath","zh":"赶海人的气息","s":"h","m":"l"},
+{"n":"Scuttlers Scales","zh":"赶海人的鳞衣","s":"c","m":"l"},
+{"n":"Glintfiend Rags","zh":"邪异闪烁布衣","s":"l","m":"l"},
+{"n":"Glintfiend Armor","zh":"邪异闪烁铠甲","s":"c","m":"l"},
+{"n":"Vile Conjurer's Tunic","zh":"邪恶施术者的罩衣","s":"c","m":"l"},
+{"n":"Boarskin Leather Hat","zh":"野猪皮头套","s":"h","m":"l"},
+{"n":"Boarskin Leather Gloves","zh":"野猪皮皮革手套","s":"g","m":"l"},
+{"n":"Boarskin Leather Tunic","zh":"野猪皮皮革罩衣","s":"c","m":"l"},
+{"n":"Boarskin Leather Pants","zh":"野猪皮皮革裤子","s":"l","m":"l"},
+{"n":"Smithy's Smock","zh":"铁匠工装","s":"c","m":"l"},
+{"n":"Smithy's Mitts","zh":"铁匠手套","s":"g","m":"l"},
+{"n":"Smithy's Bottoms","zh":"铁匠长裤","s":"l","m":"l"},
+{"n":"Twine Kings Crown","zh":"麻绳王之冠","s":"h","m":"l"},
+{"n":"Twine Kings Stance","zh":"麻绳王之姿","s":"l","m":"l"},
+{"n":"Twine Kings Fingers","zh":"麻绳王护手","s":"g","m":"l"},
+{"n":"Twine Kings Armor","zh":"麻绳王铠甲","s":"c","m":"l"},
+{"n":"Cidolfus Body Armor","zh":"Cidolfus Body Armor","s":"c","m":"m"},
+{"n":"Cidolfus Gloves","zh":"Cidolfus Gloves","s":"g","m":"m"},
+{"n":"Cidolfus Helmet","zh":"Cidolfus Helmet","s":"h","m":"m"},
+{"n":"Cidolfus Pants","zh":"Cidolfus Pants","s":"l","m":"m"},
+{"n":"Plague Bearer Body Armor","zh":"Plague Bearer Body Armor","s":"c","m":"m"},
+{"n":"Plague Bearer Gloves","zh":"Plague Bearer Gloves","s":"g","m":"m"},
+{"n":"Plague Bearer Helmet","zh":"Plague Bearer Helmet","s":"h","m":"m"},
+{"n":"Plague Bearer Pants","zh":"Plague Bearer Pants","s":"l","m":"m"},
+{"n":"Groveguard Helm","zh":"丛林守卫头盔","s":"h","m":"m"},
+{"n":"Groveguard Gauntlets","zh":"丛林守卫护手","s":"g","m":"m"},
+{"n":"Groveguard Trousers","zh":"丛林守卫裤子","s":"l","m":"m"},
+{"n":"Groveguard Armor","zh":"丛林守卫铠甲","s":"c","m":"m"},
+{"n":"False Harbingers Gauntlets","zh":"伪装预言者手甲","s":"g","m":"m"},
+{"n":"False Harbingers Raiment","zh":"伪装预言者法衣","s":"c","m":"m"},
+{"n":"False Harbingers Greaves","zh":"伪装预言者腿甲","s":"l","m":"m"},
+{"n":"False Harbingers Visage","zh":"伪装预言者面具","s":"h","m":"m"},
+{"n":"Squire's Helm","zh":"侍卫骑士的头盔","s":"h","m":"m"},
+{"n":"Squire's Hands","zh":"侍卫骑士的手套","s":"g","m":"m"},
+{"n":"Squire's Breeches","zh":"侍卫骑士的束裤","s":"l","m":"m"},
+{"n":"Squire's Attire","zh":"侍卫骑士的甲胄","s":"c","m":"m"},
+{"n":"Fellhorn's Stride","zh":"厄角之履","s":"l","m":"m"},
+{"n":"Fellhorn's Hollow","zh":"厄角的空腔","s":"h","m":"m"},
+{"n":"Fellhorn's Tunic","zh":"厄角的罩衣","s":"c","m":"m"},
+{"n":"Fellhorn's Fist","zh":"厄角的铁拳","s":"g","m":"m"},
+{"n":"Sacrament Guardian Helm","zh":"圣城卫士头盔","s":"h","m":"m"},
+{"n":"Sacrament Guardian Gloves","zh":"圣城卫士手套","s":"g","m":"m"},
+{"n":"Sacrament Guardian Pants","zh":"圣城卫士裤子","s":"l","m":"m"},
+{"n":"Sacrament Guardian Armor","zh":"圣城卫士铠甲","s":"c","m":"m"},
+{"n":"Covenant Knight Sallet","zh":"圣约骑士头盔","s":"h","m":"m"},
+{"n":"Covenant Knight Gloves","zh":"圣约骑士手套","s":"g","m":"m"},
+{"n":"Covenant Knight Greaves","zh":"圣约骑士胫甲","s":"l","m":"m"},
+{"n":"Covenant Knight Armor","zh":"圣约骑士铠甲","s":"c","m":"m"},
+{"n":"Tanth Vanguard Cap","zh":"坦斯先锋军圆盔","s":"h","m":"m"},
+{"n":"Tanth Outrider Cap","zh":"坦斯先驱者头盔","s":"h","m":"m"},
+{"n":"Tanth Outrider Gloves","zh":"坦斯先驱者手套","s":"g","m":"m"},
+{"n":"Tanth Outrider Leg Guards","zh":"坦斯先驱者护腿","s":"l","m":"m"},
+{"n":"Tanth Outrider Armor","zh":"坦斯先驱者铠甲","s":"c","m":"m"},
+{"n":"Tanth Cleaver Helmet","zh":"坦斯刀斧手头盔","s":"h","m":"m"},
+{"n":"Tanth Scout Helmet","zh":"坦斯斥候头盔","s":"h","m":"m"},
+{"n":"Tanth Scout Fingers","zh":"坦斯斥候手套","s":"g","m":"m"},
+{"n":"Tanth Scout Legs","zh":"坦斯斥候护腿","s":"l","m":"m"},
+{"n":"Tanth Scout Armor","zh":"坦斯斥候铠甲","s":"c","m":"m"},
+{"n":"Tanth Captain Cask","zh":"坦斯队长圆盔","s":"h","m":"m"},
+{"n":"Tanth Captain Gloves","zh":"坦斯队长手套","s":"g","m":"m"},
+{"n":"Tanth Captain Stalkers","zh":"坦斯队长潜行靴","s":"l","m":"m"},
+{"n":"Tanth Captain Armor","zh":"坦斯队长铠甲","s":"c","m":"m"},
+{"n":"Cerim Hood","zh":"塞利姆兜帽","s":"h","m":"m"},
+{"n":"Cerim Hood","zh":"塞利姆兜帽","s":"h","m":"m"},
+{"n":"Cerim Gloves","zh":"塞利姆手套","s":"g","m":"m"},
+{"n":"Cerim Gloves","zh":"塞利姆手套","s":"g","m":"m"},
+{"n":"Cerim Cloak","zh":"塞利姆斗篷","s":"c","m":"m"},
+{"n":"Cerim Cloak","zh":"塞利姆斗篷","s":"c","m":"m"},
+{"n":"Cerim Leggings","zh":"塞利姆绑腿","s":"l","m":"m"},
+{"n":"Cerim Leggings","zh":"塞利姆绑腿","s":"l","m":"m"},
+{"n":"Helm Of The Primus","zh":"大主教的头盔","s":"h","m":"m"},
+{"n":"Fealty Of The Primus","zh":"大主教的忠诚","s":"l","m":"m"},
+{"n":"Grip Of The Primus","zh":"大主教的手甲","s":"g","m":"m"},
+{"n":"Cloak Of The Primus","zh":"大主教的斗篷","s":"c","m":"m"},
+{"n":"Masters Cuffs","zh":"大师护腕手套","s":"g","m":"m"},
+{"n":"Masters Greaves","zh":"大师腿甲","s":"l","m":"m"},
+{"n":"Tail of the Beak","zh":"巨喙之尾","s":"l","m":"m"},
+{"n":"Claws of the Beak","zh":"巨喙利爪","s":"g","m":"m"},
+{"n":"Plume of the Beak","zh":"巨喙羽冠","s":"c","m":"m"},
+{"n":"Crest of the Beak","zh":"巨喙顶冠","s":"h","m":"m"},
+{"n":"Conqueror's Trousers","zh":"征服者的裤子","s":"l","m":"m"},
+{"n":"Gloamking Greaves","zh":"戈洛姆君王护胫","s":"l","m":"m"},
+{"n":"Gloamking Gauntlets","zh":"戈洛姆君王臂铠","s":"g","m":"m"},
+{"n":"Gloamking Armor","zh":"戈洛姆君王铠甲","s":"c","m":"m"},
+{"n":"Black Spark Runners","zh":"暗夜火花之遁","s":"l","m":"m"},
+{"n":"Black Spark Helmet","zh":"暗夜火花头盔","s":"h","m":"m"},
+{"n":"Black Spark Mitts","zh":"暗夜火花手套","s":"g","m":"m"},
+{"n":"Black Spark Tunic","zh":"暗夜火花罩衣","s":"c","m":"m"},
+{"n":"Conqueror of the Arena","zh":"死斗场的征服者","s":"c","m":"m"},
+{"n":"Bolein Rebel's Stance","zh":"波林叛军之姿","s":"l","m":"m"},
+{"n":"Bolein Rebel's Fists","zh":"波林叛军之拳","s":"g","m":"m"},
+{"n":"Bolein Rebel's Armor","zh":"波林叛军铠甲","s":"c","m":"m"},
+{"n":"Dredge Knight Hood","zh":"淤海骑士兜帽","s":"h","m":"m"},
+{"n":"Dredge Knight Gauntlets","zh":"淤海骑士手甲","s":"g","m":"m"},
+{"n":"Dredge Knight Armor","zh":"淤海骑士甲胄","s":"c","m":"m"},
+{"n":"Dredge Knight Bottoms","zh":"淤海骑士腿甲","s":"l","m":"m"},
+{"n":"Hearthguard Coat","zh":"炉火卫士外套","s":"c","m":"m"},
+{"n":"Hearthguard Gauntlets","zh":"炉火卫士手甲","s":"g","m":"m"},
+{"n":"Hearthguard Cowl","zh":"炉火卫士罩帽","s":"h","m":"m"},
+{"n":"Hearthguard Greaves","zh":"炉火卫士腿甲","s":"l","m":"m"},
+{"n":"Scarlet Grasp","zh":"猩红攫握","s":"g","m":"m"},
+{"n":"Scarlet Breeches","zh":"猩红束裤","s":"l","m":"m"},
+{"n":"Scarlet Warplate","zh":"猩红板甲","s":"c","m":"m"},
+{"n":"Prince Of Lies","zh":"谎言亲王","s":"c","m":"m"},
+{"n":"Master Of Trades","zh":"贸易大师","s":"c","m":"m"},
+{"n":"Wildling Coat","zh":"野人外套","s":"c","m":"m"},
+{"n":"Wildling Helmet","zh":"野人头盔","s":"h","m":"m"},
+{"n":"Wildling Fingers","zh":"野人护手","s":"g","m":"m"},
+{"n":"Wildling Pants","zh":"野人长裤","s":"l","m":"m"},
+{"n":"Wild Finch Talons","zh":"野雀利爪","s":"g","m":"m"},
+{"n":"Wild Finch Crown","zh":"野雀头冠","s":"h","m":"m"},
+{"n":"Wild Finch Greaves","zh":"野雀护胫","s":"l","m":"m"},
+{"n":"Wild Finch Plumage","zh":"野雀羽衣","s":"c","m":"m"},
+{"n":"Ironhand Hood","zh":"铁掌军兜帽","s":"h","m":"m"},
+{"n":"Ironhand Grips","zh":"铁掌军手甲","s":"g","m":"m"},
+{"n":"Ironhand Leggings","zh":"铁掌军护腿","s":"l","m":"m"},
+{"n":"Ironhand Tunic","zh":"铁掌军软甲","s":"c","m":"m"},
+{"n":"Ironfur Hide","zh":"铁毛兽皮","s":"c","m":"m"},
+{"n":"Ironfur Claws","zh":"铁毛利爪","s":"g","m":"m"},
+{"n":"Ironfur Mantle","zh":"铁毛熊鬃","s":"h","m":"m"},
+{"n":"Ironfur Steps","zh":"铁毛皮裤","s":"l","m":"m"},
+{"n":"Liars Gauntlets","zh":"骗徒手套","s":"g","m":"m"},
+{"n":"Liars Trousers","zh":"骗徒裤子","s":"l","m":"m"},
+{"n":"Noble Cloak","zh":"高贵斗篷","s":"c","m":"m"},
+{"n":"Noble Breeches","zh":"高贵束裤","s":"l","m":"m"},
+{"n":"Noble Iron Gloves","zh":"高贵铁手套","s":"g","m":"m"},
+{"n":"Reckless Tallbear Helmet","zh":"鲁莽壮汉头盔","s":"h","m":"m"},
+{"n":"Reckless Tallbear Garb","zh":"鲁莽壮汉战甲","s":"c","m":"m"},
+{"n":"Reckless Tallbear Gloves","zh":"鲁莽壮汉手套","s":"g","m":"m"},
+{"n":"Reckless Tallbear Pants","zh":"鲁莽壮汉长裤","s":"l","m":"m"},
+{"n":"Inquisitor Lead Body Armor","zh":"Inquisitor Lead Body Armor","s":"c","m":"p"},
+{"n":"Inquisitor Lead Gloves","zh":"Inquisitor Lead Gloves","s":"g","m":"p"},
+{"n":"Inquisitor Lead Pants","zh":"Inquisitor Lead Pants","s":"l","m":"p"},
+{"n":"Crestfallen Knight Helm","zh":"丧志骑士头盔","s":"h","m":"p"},
+{"n":"Crestfallen Knight Gloves","zh":"丧志骑士手套","s":"g","m":"p"},
+{"n":"Crestfallen Knight Body Armor","zh":"丧志骑士紧身甲","s":"c","m":"p"},
+{"n":"Crestfallen Knight Greaves","zh":"丧志骑士胫甲","s":"l","m":"p"},
+{"n":"Speakers Eyes","zh":"代言人之眼","s":"h","m":"p"},
+{"n":"False Noble Gauntlets","zh":"伪装贵族护手","s":"g","m":"p"},
+{"n":"False Noble Cloak","zh":"伪装贵族斗篷","s":"c","m":"p"},
+{"n":"False Remnants Helmet","zh":"伪装遗灵头盔","s":"h","m":"p"},
+{"n":"Bright Walkers Fist","zh":"光明行者之拳","s":"g","m":"p"},
+{"n":"Bright Walkers Greaves","zh":"光明行者护胫","s":"l","m":"p"},
+{"n":"Bright Walkers Barrier","zh":"光明行者盾牌","s":"c","m":"p"},
+{"n":"Banes Crested Armor","zh":"克敌冠甲","s":"c","m":"p"},
+{"n":"Banes Spiked Gloves","zh":"克敌尖刺手套","s":"g","m":"p"},
+{"n":"Banes Coarse Legs","zh":"克敌粗制皮裤","s":"l","m":"p"},
+{"n":"Banes Skull Helm","zh":"克敌骷髅盔","s":"h","m":"p"},
+{"n":"Shriek Of The Talon","zh":"利爪之嘶","s":"c","m":"p"},
+{"n":"Grip Of The Talon","zh":"利爪之握","s":"g","m":"p"},
+{"n":"Leap Of The Talon","zh":"利爪之跃","s":"l","m":"p"},
+{"n":"Stare Of The Talon","zh":"利爪凝视","s":"h","m":"p"},
+{"n":"Lieutenants Helm","zh":"副官的钢盔","s":"h","m":"p"},
+{"n":"Heavy Feather's Nest","zh":"厚羽之巢","s":"h","m":"p"},
+{"n":"Heavy Feather Mitts","zh":"厚羽护手","s":"g","m":"p"},
+{"n":"Heavy Feather Leg Guards","zh":"厚羽护腿","s":"l","m":"p"},
+{"n":"Heavy Feather Armor","zh":"厚羽铠甲","s":"c","m":"p"},
+{"n":"Risen Breaker Legs","zh":"反抗军破敌士护腿","s":"l","m":"p"},
+{"n":"Risen Breaker Warplate","zh":"反抗军破敌士板甲","s":"c","m":"p"},
+{"n":"Risen Breaker Gauntlets","zh":"反抗军破敌士臂甲","s":"g","m":"p"},
+{"n":"Risen Breaker Crest","zh":"反抗军破敌士高盔","s":"h","m":"p"},
+{"n":"Knellaps Talons","zh":"奈拉普的利爪","s":"g","m":"p"},
+{"n":"Knellaps Comb","zh":"奈拉普的发冠","s":"h","m":"p"},
+{"n":"Knellaps Puffery","zh":"奈拉普的自负","s":"c","m":"p"},
+{"n":"Knellaps March","zh":"奈拉普的进行曲","s":"l","m":"p"},
+{"n":"Keepers Talons","zh":"守誓者之利爪","s":"g","m":"p"},
+{"n":"Keepers Stride","zh":"守誓者之履","s":"l","m":"p"},
+{"n":"Keepers Embrace","zh":"守誓者之拥抱","s":"c","m":"p"},
+{"n":"Keepers Eyes","zh":"守誓者之眼","s":"h","m":"p"},
+{"n":"Inquisitors Stance","zh":"审判者之姿","s":"l","m":"p"},
+{"n":"Inquisitors Cowl","zh":"审判者罩帽","s":"h","m":"p"},
+{"n":"Inquisitors Robes","zh":"审判者长袍","s":"c","m":"p"},
+{"n":"Inquisitors Grip","zh":"审判者黄金手套","s":"g","m":"p"},
+{"n":"Helm Of Silence","zh":"寂静头盔","s":"h","m":"p"},
+{"n":"Gauntlets Of Silence","zh":"寂静手甲","s":"g","m":"p"},
+{"n":"Greaves Of Silence","zh":"寂静腿甲","s":"l","m":"p"},
+{"n":"Armor Of Silence","zh":"寂静铠甲","s":"c","m":"p"},
+{"n":"Stormwall Gauntlets","zh":"御敌士手甲","s":"g","m":"p"},
+{"n":"Stormwall Breastplate","zh":"御敌士胸甲","s":"c","m":"p"},
+{"n":"Stormwall Casque","zh":"御敌士重盔","s":"h","m":"p"},
+{"n":"Stormwall Chausses","zh":"御敌士重靴","s":"l","m":"p"},
+{"n":"Eversol Knight Helmet","zh":"恒日骑士头盔","s":"h","m":"p"},
+{"n":"Eversol Knight Gauntlets","zh":"恒日骑士手甲","s":"g","m":"p"},
+{"n":"Eversol Knight Greaves","zh":"恒日骑士胫甲","s":"l","m":"p"},
+{"n":"Eversol Knight Armor","zh":"恒日骑士铠甲","s":"c","m":"p"},
+{"n":"Bastions Stance","zh":"捍卫者之姿","s":"l","m":"p"},
+{"n":"Bastions Bulwark","zh":"捍卫者壁垒","s":"c","m":"p"},
+{"n":"Bastions Glare","zh":"捍卫者怒目","s":"h","m":"p"},
+{"n":"Bastions Vise","zh":"捍卫者虎钳","s":"g","m":"p"},
+{"n":"Seraphs Reach","zh":"撒拉弗之触","s":"g","m":"p"},
+{"n":"Seraphs Cowl","zh":"撒拉弗罩帽","s":"h","m":"p"},
+{"n":"Seraphs Feet","zh":"撒拉弗腿甲","s":"l","m":"p"},
+{"n":"Seraphs Robes","zh":"撒拉弗长袍","s":"c","m":"p"},
+{"n":"Bolein Knight Helmet","zh":"波林骑士头盔","s":"h","m":"p"},
+{"n":"Bolein Knight Gauntlets","zh":"波林骑士手甲","s":"g","m":"p"},
+{"n":"Bolein Knight Greaves","zh":"波林骑士腿甲","s":"l","m":"p"},
+{"n":"Bolein Knight Armor","zh":"波林骑士铠甲","s":"c","m":"p"},
+{"n":"Ashen Knight Claws","zh":"灰白骑士利爪","s":"g","m":"p"},
+{"n":"Ashen Knight Greaves","zh":"灰白骑士胫甲","s":"l","m":"p"},
+{"n":"Ashen Knight Armor","zh":"灰白骑士铠甲","s":"c","m":"p"},
+{"n":"Ashen Knight Mask","zh":"灰白骑士面具","s":"h","m":"p"},
+{"n":"Broken Vows Helm","zh":"背誓人的头盔","s":"h","m":"p"},
+{"n":"Broken Vows Grasp","zh":"背誓人的扼杀","s":"g","m":"p"},
+{"n":"Broken Vows Mantle","zh":"背誓人的披肩","s":"c","m":"p"},
+{"n":"Broken Vows Greaves","zh":"背誓人的腿甲","s":"l","m":"p"},
+{"n":"Gilded Spearman's Helm","zh":"镀金长矛手头盔","s":"h","m":"p"},
+{"n":"Gilded Spearman's Gauntlets","zh":"镀金长矛手护手","s":"g","m":"p"},
+{"n":"Gilded Spearman's Greaves","zh":"镀金长矛手护胫","s":"l","m":"p"},
+{"n":"Gilded Spearman's Brace","zh":"镀金长矛手护腕","s":"c","m":"p"},
+{"n":"Spearman's Helmet","zh":"长矛手头盔","s":"h","m":"p"},
+{"n":"Spearman's Gauntlets","zh":"长矛手手套","s":"g","m":"p"},
+{"n":"Spearman's Leg Guards","zh":"长矛手护腿","s":"l","m":"p"},
+{"n":"Spearman's Brace","zh":"长矛手装束","s":"c","m":"p"},
+{"n":"Captains Sigil","zh":"队长的印章","s":"c","m":"p"},
+{"n":"Captains Stride","zh":"队长的步履","s":"l","m":"p"},
+{"n":"Captains Helm","zh":"队长的钢盔","s":"h","m":"p"},
+{"n":"Captains Fists","zh":"队长的铁拳","s":"g","m":"p"},
+{"n":"Verdant Warrior Helm","zh":"青翠战士头盔","s":"h","m":"p"},
+{"n":"Verdant Warrior Gauntlets","zh":"青翠战士手甲","s":"g","m":"p"},
+{"n":"Verdant Warrior Greaves","zh":"青翠战士胫甲","s":"l","m":"p"},
+{"n":"Verdant Warrior Armor","zh":"青翠战士铠甲","s":"c","m":"p"},
+{"n":"Falsteads Relief","zh":"颠覆者之宽慰","s":"l","m":"p"},
+{"n":"Falsteads Reach","zh":"颠覆者之拳","s":"g","m":"p"},
+{"n":"Falsteads Burden","zh":"颠覆者之负","s":"h","m":"p"},
+{"n":"Falsteads Wrath","zh":"颠覆者之魂","s":"c","m":"p"},
+{"n":"Crown Of The Egg","zh":"鸟蛋冠冕","s":"h","m":"p"},
+{"n":"Champion Of The Egg","zh":"鸟蛋勇士","s":"c","m":"p"},
+{"n":"Clutch Of The Egg","zh":"鸟蛋夺魂手","s":"g","m":"p"},
+{"n":"Legs Of The Egg","zh":"鸟蛋腿部","s":"l","m":"p"},
 ];
-const ARMOR_MATS=['p','m','l','c'];
-const ARMOR_BY_NAME={};
+const WEAPONS_DB=[
+{"n":"Song Of Spring","zh":"Song Of Spring","c":3,"h":0},
+{"n":"Wicked Bone","zh":"Wicked Bone","c":3,"h":0},
+{"n":"Rogue Messer","zh":"下流双锥","c":17,"h":0},
+{"n":"Unholy Hearth","zh":"不洁之炉","c":6,"h":0},
+{"n":"A Singular Purpose","zh":"专一","c":22,"h":0},
+{"n":"Wind of Death","zh":"丧殁之翼","c":3,"h":0},
+{"n":"Shrike Tree","zh":"伯劳之树","c":23,"h":0},
+{"n":"Proud Lance","zh":"傲气长枪","c":5,"h":0},
+{"n":"Cronus","zh":"克洛诺斯","c":1,"h":0},
+{"n":"Sayer's Vow","zh":"出言者之誓","c":1,"h":0},
+{"n":"Assegai","zh":"击鬣枪","c":5,"h":0},
+{"n":"Whetted Wedge","zh":"凿山楔","c":1,"h":0},
+{"n":"Nocturne of Teeth","zh":"利齿夜曲","c":22,"h":0},
+{"n":"Tongue Splitter","zh":"割舌斧","c":7,"h":0},
+{"n":"Midnight Blade","zh":"午夜来客","c":22,"h":0},
+{"n":"Risen Blade","zh":"反抗军大刀","c":2,"h":0},
+{"n":"Flame Becomes Us","zh":"吾身成焰","c":25,"h":0},
+{"n":"Reclaimer","zh":"回收者","c":7,"h":0},
+{"n":"Sacrament's Sin","zh":"圣城之罪","c":5,"h":0},
+{"n":"Shellguard Gauntlets","zh":"壳卫护手","c":18,"h":0},
+{"n":"Gnarled Harpoon","zh":"寤瘤鱼叉","c":5,"h":0},
+{"n":"Nith Grovebinders","zh":"尼斯丛林束缚者","c":18,"h":0},
+{"n":"Nith Gate","zh":"尼斯之门","c":25,"h":0},
+{"n":"Nith Blade","zh":"尼斯毒锋","c":2,"h":0},
+{"n":"Butcher's Work","zh":"屠夫生计","c":22,"h":0},
+{"n":"Balak Talon","zh":"巴勒利爪","c":21,"h":0},
+{"n":"Answered Prayer","zh":"应允的祷告","c":21,"h":0},
+{"n":"Ripper","zh":"开膛手","c":7,"h":0},
+{"n":"Crooked Key","zh":"弯曲钥匙","c":25,"h":0},
+{"n":"Reinforced Bowgun","zh":"强化弩枪","c":37,"h":0},
+{"n":"Patience","zh":"忍耐","c":21,"h":0},
+{"n":"Governor's Dagger","zh":"总督的短剑","c":1,"h":0},
+{"n":"Governor's Sword","zh":"总督的长剑","c":1,"h":0},
+{"n":"Malice","zh":"恶意","c":23,"h":0},
+{"n":"Demon's Key","zh":"恶魔钥匙","c":2,"h":0},
+{"n":"Brothers Keepers","zh":"手足相扶","c":17,"h":0},
+{"n":"Twined Recurve Bow","zh":"扭转反曲弓","c":21,"h":0},
+{"n":"Splintered Wing","zh":"折翼","c":8,"h":0},
+{"n":"Grasping Magus Wand","zh":"攫手法师魔杖","c":25,"h":0},
+{"n":"Harvester's Bonesaw","zh":"收割者的骨锯","c":6,"h":0},
+{"n":"Cleric's Mace","zh":"教士权杖","c":23,"h":0},
+{"n":"Claw of the Crescent Moon","zh":"新月之爪","c":18,"h":0},
+{"n":"Cruelty Unbound","zh":"无拘的残酷","c":6,"h":0},
+{"n":"Tarnished Wand","zh":"暗淡魔杖","c":25,"h":0},
+{"n":"The Last Word","zh":"最后遗嘱","c":23,"h":0},
+{"n":"Moon Shard","zh":"月亮碎片","c":25,"h":0},
+{"n":"Moonshaft","zh":"月璋","c":4,"h":0},
+{"n":"Wooden Sword","zh":"木剑","c":1,"h":0},
+{"n":"Woodland Protector","zh":"林地守护者","c":21,"h":0},
+{"n":"Singing Peal","zh":"歌颂者","c":8,"h":0},
+{"n":"Deadfang","zh":"死亡之牙","c":18,"h":0},
+{"n":"Chipped Daggers","zh":"残刃双匕","c":17,"h":0},
+{"n":"Brutal Maul","zh":"残暴殴打","c":8,"h":0},
+{"n":"Needle Spear","zh":"毒针矛","c":5,"h":0},
+{"n":"Scimitar","zh":"水手佩刀","c":2,"h":0},
+{"n":"Crystal Fist","zh":"水晶重拳","c":18,"h":0},
+{"n":"Gutterpig","zh":"污秽之猪","c":18,"h":0},
+{"n":"Swamp Nail","zh":"沼泽之钉","c":18,"h":0},
+{"n":"Siren Queen's Horn","zh":"海妖女王之角","c":4,"h":0},
+{"n":"Siren's Call","zh":"海妖的召唤","c":21,"h":0},
+{"n":"Buried Yatagan","zh":"深埋曲刃","c":2,"h":0},
+{"n":"Lacquered Bow","zh":"漆木弓","c":21,"h":0},
+{"n":"Ash Soothed Daggers","zh":"炉灰之触","c":17,"h":0},
+{"n":"Broken Forge","zh":"炉砖","c":8,"h":0},
+{"n":"Sun's Scorn","zh":"烈阳之蔑视","c":18,"h":0},
+{"n":"Pig Sticker","zh":"烤猪铁串","c":4,"h":0},
+{"n":"Scorched Broadblade","zh":"烧灼宽剑","c":1,"h":0},
+{"n":"Molten Clutch","zh":"熔融夺魂手","c":25,"h":0},
+{"n":"Nail-Laden Club","zh":"狼牙棒","c":6,"h":0},
+{"n":"Hunter's Axe","zh":"猎人之斧","c":7,"h":0},
+{"n":"Hunter's Knife","zh":"猎人小刀","c":22,"h":0},
+{"n":"Jade-Spined Axe","zh":"玉脊","c":7,"h":0},
+{"n":"Royal Hewn Axe","zh":"王室开山斧","c":7,"h":0},
+{"n":"Coral Piercer","zh":"珊瑚刺","c":5,"h":0},
+{"n":"Amberhusk","zh":"琥珀壳","c":25,"h":0},
+{"n":"Sanglier","zh":"疫兽","c":25,"h":0},
+{"n":"Reaching Nail","zh":"疯魔长钉","c":4,"h":0},
+{"n":"Climber's Pick","zh":"登山镐","c":8,"h":0},
+{"n":"Honed Frenzy","zh":"百砺狂刀","c":3,"h":0},
+{"n":"Short Bow","zh":"短弓","c":21,"h":0},
+{"n":"Coiled Dawn","zh":"破势曙光","c":3,"h":0},
+{"n":"Lord of the Muck","zh":"秽郁之主","c":25,"h":0},
+{"n":"Stolen Eddy","zh":"窃流","c":3,"h":0},
+{"n":"Rune-Stricken Wand","zh":"符文缠绕之杖","c":25,"h":0},
+{"n":"Yew Longbow","zh":"紫杉长弓","c":21,"h":0},
+{"n":"Bleeder's Delight","zh":"纵血者之乐","c":17,"h":0},
+{"n":"Braided Anelaces","zh":"编织双匕","c":17,"h":0},
+{"n":"Woven Wraps","zh":"编织裹手","c":18,"h":0},
+{"n":"Entwined Root","zh":"缠绕之根","c":25,"h":0},
+{"n":"Rostock","zh":"罗斯托克","c":8,"h":0},
+{"n":"Tucked Falcon","zh":"翔隼","c":4,"h":0},
+{"n":"Emerald Talons","zh":"翡翠利爪","c":18,"h":0},
+{"n":"Filleter","zh":"肠剖","c":2,"h":0},
+{"n":"Pale Ash","zh":"苍白灰烬","c":21,"h":0},
+{"n":"Fungus Strung Bow","zh":"菌丝缠绕之弓","c":21,"h":0},
+{"n":"Petaled Spear","zh":"萼叶蕨矛","c":5,"h":0},
+{"n":"Azure Blade","zh":"蔚蓝之刃","c":1,"h":0},
+{"n":"Cerulean Blade","zh":"蔚蓝凝视","c":2,"h":0},
+{"n":"Etched Flyssa","zh":"蚀纹弗莱萨刀","c":2,"h":0},
+{"n":"Gossamer Gauntlets","zh":"蛛丝护手","c":18,"h":0},
+{"n":"Fused Coronet","zh":"融合之冠","c":25,"h":0},
+{"n":"Blood-Rusted Sword","zh":"血锈长剑","c":1,"h":0},
+{"n":"Jackknife","zh":"袖刺","c":22,"h":0},
+{"n":"Cursed Unguis","zh":"诅咒之爪","c":18,"h":0},
+{"n":"Talwar","zh":"豪族军刀","c":2,"h":0},
+{"n":"Unarmed","zh":"赤手空拳","c":19,"h":0},
+{"n":"Shroudcleaver","zh":"迷雾斩","c":7,"h":0},
+{"n":"Tortured Blade","zh":"酷虐之刃","c":3,"h":0},
+{"n":"Boarskin Tusk","zh":"野猪皮獠牙","c":7,"h":0},
+{"n":"Dullstud","zh":"钝钉锤","c":6,"h":0},
+{"n":"Blacksmith’s Folly","zh":"铁匠的愚行","c":6,"h":0},
+{"n":"Iron Knuckle","zh":"铁拳","c":23,"h":0},
+{"n":"Ironstud Interrogators","zh":"铁钉审讯者","c":18,"h":0},
+{"n":"Rusty Khopesh","zh":"锈蚀月牙刀","c":2,"h":0},
+{"n":"Rusty Skewer","zh":"锈蚀穿刺剑","c":1,"h":0},
+{"n":"Twinkling Short Bow","zh":"闪亮短弓","c":21,"h":0},
+{"n":"All Is Known","zh":"闻道","c":25,"h":0},
+{"n":"Reibach's Claws","zh":"雷巴赫利爪","c":18,"h":0},
+{"n":"Hoar Frost Sickle","zh":"霜白镰刀","c":25,"h":0},
+{"n":"Falstead's Fury","zh":"颠覆者之怒","c":1,"h":0},
+{"n":"Ogre's Club","zh":"食人魔棍棒","c":6,"h":0},
+{"n":"Throne of Bone","zh":"骨王座","c":23,"h":0},
+{"n":"Grimacing Stone","zh":"鬼面石","c":8,"h":0},
+{"n":"Spirit Edge","zh":"魂灵之锋","c":1,"h":0},
+{"n":"Sinew","zh":"魔鬼筋肉","c":4,"h":0},
+{"n":"The Dawn Never Comes","zh":"黎明无期","c":18,"h":0},
+{"n":"False Truth","zh":"乖谬真相","c":24,"h":1},
+{"n":"Cradle to the Grave","zh":"从摇篮到坟墓","c":10,"h":1},
+{"n":"Etheric Dadao","zh":"以太大刀","c":15,"h":1},
+{"n":"Huro's Great Axe","zh":"休洛巨斧","c":13,"h":1},
+{"n":"Cinder & Stone","zh":"余烬熔石","c":12,"h":1},
+{"n":"Stag of Embers","zh":"余烬神鹿","c":24,"h":1},
+{"n":"Spherin","zh":"冰封球","c":24,"h":1},
+{"n":"Scythe of Wretches","zh":"凄惨之劫","c":9,"h":1},
+{"n":"Engraved Kilij","zh":"刻文弯刀","c":15,"h":1},
+{"n":"Spalled Axe","zh":"剥裂长斧","c":13,"h":1},
+{"n":"Midnight Shredder","zh":"午夜撕裂者","c":13,"h":1},
+{"n":"Claymore","zh":"双刃斩剑","c":14,"h":1},
+{"n":"Tooth of the Ancient One","zh":"古神的牙齿","c":12,"h":1},
+{"n":"Regal Cleft","zh":"君临威势","c":10,"h":1},
+{"n":"Weeping Earth","zh":"哀泣大地","c":12,"h":1},
+{"n":"Cerim's Skyrend","zh":"塞利姆的天裂","c":13,"h":1},
+{"n":"Evening Star","zh":"夜幕星","c":16,"h":1},
+{"n":"Falling Sky","zh":"天幕坠落","c":24,"h":1},
+{"n":"Gnarled Staff","zh":"夷毁枯茎","c":24,"h":1},
+{"n":"Blister","zh":"孳生细胞","c":14,"h":1},
+{"n":"Corpse-Smeared Blade","zh":"尸水染","c":14,"h":1},
+{"n":"Jotun's Jaw","zh":"巨人颚","c":9,"h":1},
+{"n":"Freiheit","zh":"弗赖海德","c":14,"h":1},
+{"n":"Bandit's Cleaver","zh":"强盗劈山斧","c":13,"h":1},
+{"n":"Wretched Breaker","zh":"恶毒破坏者","c":16,"h":1},
+{"n":"Drums of War","zh":"战鼓","c":12,"h":1},
+{"n":"Pound of Cadavers","zh":"搏动脏器","c":12,"h":1},
+{"n":"Shattered Sun","zh":"支离炎阳","c":14,"h":1},
+{"n":"Harvester's Dread","zh":"收割者之惧","c":13,"h":1},
+{"n":"Endless Winter","zh":"无尽寒冬","c":24,"h":1},
+{"n":"Sunbeam","zh":"日光","c":15,"h":1},
+{"n":"Mayhem","zh":"暴行","c":14,"h":1},
+{"n":"Bloodied Plumage","zh":"染血羽衣","c":16,"h":1},
+{"n":"Paddle","zh":"桨","c":16,"h":1},
+{"n":"Mother's Touch","zh":"母神之触","c":16,"h":1},
+{"n":"Cursed Crone","zh":"毒咒巫婆","c":24,"h":1},
+{"n":"Bud of the Everlasting Tree","zh":"永恒树之苞","c":12,"h":1},
+{"n":"Bolein Polearm","zh":"波林长戟","c":10,"h":1},
+{"n":"Soul Thresher","zh":"灵魂剥离者","c":9,"h":1},
+{"n":"Summer's Sting","zh":"炎夏之咬","c":14,"h":1},
+{"n":"Blighted Sickle","zh":"疫腐镰刀","c":9,"h":1},
+{"n":"Caretaker's Ruined Staff","zh":"看守人的毁灭之杖","c":24,"h":1},
+{"n":"Short Bardiche","zh":"短柄戟","c":13,"h":1},
+{"n":"Icebreaker","zh":"破冰锋","c":14,"h":1},
+{"n":"Sieger","zh":"破城矢","c":14,"h":1},
+{"n":"Broken Fang","zh":"碎牙","c":13,"h":1},
+{"n":"Ocean Sweeper","zh":"碧海掘铲","c":10,"h":1},
+{"n":"Divine Scimitar","zh":"神圣军刀","c":15,"h":1},
+{"n":"Festering Earth","zh":"穿蚀息壤","c":14,"h":1},
+{"n":"Gristleborn","zh":"筋骨之裔","c":10,"h":1},
+{"n":"Sinner's Crown","zh":"罪人之冠","c":24,"h":1},
+{"n":"Brittle Falx","zh":"脆裂镰形剑","c":15,"h":1},
+{"n":"Festering Cleft","zh":"脓溃裂岩","c":12,"h":1},
+{"n":"Decayed Foice","zh":"腐朽收割","c":9,"h":1},
+{"n":"Fetid Club","zh":"腥腐之杵","c":16,"h":1},
+{"n":"Brutish Cudgel","zh":"草莽巨棍","c":16,"h":1},
+{"n":"Dried Hive","zh":"荫干菌巢","c":24,"h":1},
+{"n":"Hope Shorn","zh":"被剥夺之希望","c":9,"h":1},
+{"n":"All Memory Is Meat","zh":"记忆皆为血肉","c":15,"h":1},
+{"n":"Pinwheel Staff","zh":"转轮杖","c":24,"h":1},
+{"n":"Boarskin Reaper","zh":"野猪皮冥使斧","c":13,"h":1},
+{"n":"Serrated Cutter","zh":"钉齿禁卫","c":10,"h":1},
+{"n":"Spliced Hammer","zh":"铰接碎颅锤","c":12,"h":1},
+{"n":"Gilded Twibill","zh":"镀金鹤嘴斧","c":13,"h":1},
+{"n":"Liar's Path","zh":"骗徒之径","c":15,"h":1},
+{"n":"Gnarled Saw","zh":"骨吟锯","c":15,"h":1},
+];
+const SHIELDS_DB=[
+{"n":"Round Shield","zh":"圆盾","t":38},
+{"n":"Bandit's Targe","zh":"强盗圆盾","t":38},
+{"n":"Wooden Howler","zh":"木制战吼者","t":38},
+{"n":"Wooden Shield","zh":"木盾","t":38},
+{"n":"Mariner's Aegis","zh":"水手的羊皮盾","t":38},
+{"n":"Radiant Star","zh":"璀璨星辰","t":38},
+{"n":"Battered Buckler","zh":"破损小圆盾","t":38},
+{"n":"Eye of the Beholder","zh":"观望者的眼睛","t":38},
+{"n":"Studded Buckler","zh":"镶钉小圆盾","t":38},
+{"n":"Glimmering Bulwark","zh":"闪耀壁垒","t":38},
+{"n":"Immortal Nest","zh":"不朽之巢","t":39},
+{"n":"Arcane Sentinel Shield","zh":"奥术守卫之盾","t":39},
+{"n":"Family Crest","zh":"家族荣誉","t":39},
+{"n":"Maiden's Voyage","zh":"少女的远航","t":39},
+{"n":"Blazoned Rivershield","zh":"徽章河盾","t":39},
+{"n":"Heart's Desire","zh":"心之野望","t":39},
+{"n":"Scale of Justice","zh":"正义天平","t":39},
+{"n":"Bearheart Guard","zh":"熊心护卫","t":39},
+{"n":"Barred Entry","zh":"禁止入内","t":39},
+{"n":"Gloried Barricade","zh":"荣耀屏障","t":39},
+{"n":"Azure Phoenix Shield","zh":"蔚蓝凤凰之盾","t":39},
+{"n":"Kite Shield","zh":"鸢尾盾","t":39},
+{"n":"Glacial Greatshield","zh":"冰川大盾","t":40},
+{"n":"Risen Pavise","zh":"反抗军大盾","t":40},
+{"n":"Keeper's Grasp","zh":"守护者之握","t":40},
+{"n":"Wrath's Voice","zh":"怒号","t":40},
+{"n":"Oaken Tower","zh":"橡木塔","t":40},
+{"n":"From the Ashes","zh":"浴火重生","t":40},
+{"n":"Cerulean Hightower","zh":"深蓝高塔","t":40},
+{"n":"Heraldic Crest Shield","zh":"纹章大盾","t":40},
+{"n":"Crimson Guard","zh":"绯红护卫","t":40},
+{"n":"Rotwall","zh":"腐墙","t":40},
+{"n":"Serpentguard","zh":"蛇纹守卫之盾","t":40},
+{"n":"Serenity","zh":"静谧","t":40},
+{"n":"Falstead's Barricade","zh":"颠覆者路障","t":40},
+];
+const TRINKETS_DB=[
+{"n":"Jaw Gutter","zh":"下颌钩","g":"offhand"},
+{"n":"Freezing Quiver","zh":"冰冻箭袋","g":"quiver"},
+{"n":"Celestial Ledger","zh":"天象簿册","g":"tome"},
+{"n":"Frigid Skull","zh":"寒冰头骨","g":"orb"},
+{"n":"Capped Cinder","zh":"封烬烟斗","g":"pipe"},
+{"n":"Bandolier","zh":"弹药带","g":"trinket"},
+{"n":"Lantern","zh":"提灯","g":"light"},
+{"n":"Book of Banishment","zh":"放逐之书","g":"tome"},
+{"n":"Smoldering Ambition","zh":"暗燃野心","g":"pipe"},
+{"n":"Alchemist's Satchel","zh":"炼金术士的挎包","g":"trinket"},
+{"n":"Smokesnail","zh":"烟蜗","g":"pipe"},
+{"n":"Blasting Quiver","zh":"爆破箭袋","g":"quiver"},
+{"n":"Beaded Eyes","zh":"珠串之眼","g":"trinket"},
+{"n":"Shocking Quiver","zh":"电击箭袋","g":"quiver"},
+{"n":"Morbid Wayfinder","zh":"畸态寻路者","g":"light"},
+{"n":"Blighted Quiver","zh":"疫腐箭袋","g":"quiver"},
+{"n":"Plague Whip","zh":"瘟疫之鞭","g":"offhand"},
+{"n":"Bloomed Bell","zh":"盛放之铃","g":"light"},
+{"n":"Simple Torch","zh":"简易火把","g":"light"},
+{"n":"Deadly Habit","zh":"致命嗜好","g":"pipe"},
+{"n":"Bloodbough Hymnal","zh":"血枝圣咏集","g":"tome"},
+{"n":"Split Chimney","zh":"裂口烟囱","g":"pipe"},
+{"n":"Swinish Pipe","zh":"豕形烟斗","g":"pipe"},
+{"n":"Weights","zh":"负重坠","g":"trinket"},
+{"n":"Red Scabbard","zh":"赤红剑鞘","g":"trinket"},
+{"n":"Topaz Dudeen","zh":"黄玉短烟斗","g":"pipe"},
+];
+const ARMOR_BY_NAME={},WEAPON_ITEM_BY_EN={},SHIELD_ITEM_BY_EN={},TRINKET_ITEM_BY_EN={};
 ARMORS.forEach(function(a){ARMOR_BY_NAME[a.n]=a;});
+WEAPONS_DB.forEach(function(w){WEAPON_ITEM_BY_EN[w.n]=w;});
+SHIELDS_DB.forEach(function(s){SHIELD_ITEM_BY_EN[s.n]=s;});
+TRINKETS_DB.forEach(function(x){TRINKET_ITEM_BY_EN[x.n]=x;});
 const ARMOR_SLOT_CH={head:'h',chest:'c',hands:'g',legs:'l'};
+function itemZh(o){return o&&o.zh?o.zh:(o?o.n:"");}
 
 /* ==== 08g1_build_helpers.js ==== */
 const MAIN_MAX=4, OFF_MAX_R=2, T_OFF_MAX=2, T_DEF_MAX=2, T_UTL_MAX=1, T_ASC_MAX=1, TRAIT_TOTAL=6;
@@ -2850,6 +3247,8 @@ function pickerSlotId(pk){
   if(pk.type==='rune')return (pk.side==='main'?S.rm:S.ro)[pk.idx];
   if(pk.type==='trait')return S.ts[pk.group][pk.idx];
   if(pk.type==='armor')return S.gear[S.sel];
+  if(pk.type==='weaponItem')return S.gear.weapon;
+  if(pk.type==='offhandItem')return S.gear.offhand;
   return null;
 }
 function renderPicker(){
@@ -2863,6 +3262,8 @@ function renderPicker(){
   else if(isT)title=t('pickerTitleTrait')+' · '+t('grp_'+pk.group)+' '+(pk.idx+1);
   else if(pk.type==='gem')title=t('pickGemTitle',{n:pk.idx+1});
   else if(pk.type==='armor')title=t('armorPickTitle')+' · '+slotName(S.sel);
+  else if(pk.type==='weaponItem')title=t('armorPickTitle')+' · '+t('mainWeapon');
+  else if(pk.type==='offhandItem')title=t('armorPickTitle')+' · '+t('offhandPick');
   else if(isF)title=pairStage?(t('frevTitlePair')+' · '+(E[pk.k]?E[pk.k].title:'')):(t('frevTitle')+' · '+slotName(pk.slot)+' '+t('frevPairN',{a:pk.pair+1,b:pk.pair+2}));
   else title=(pk.side==='main'?t('weaponPickMain'):t('offhandPick'));
   const out=[];
@@ -3003,22 +3404,80 @@ function updatePickerList(){
   }else if(pk.type==='armor'){
     const ch=ARMOR_SLOT_CH[S.sel], curN=S.gear[S.sel];
     const pool=ARMORS.filter(function(a){
-      return a.s===ch&&hit((a.n+' '+a.set+' '+armorMatName(a.m)).toLowerCase());
+      return a.s===ch&&hit((a.zh+' '+a.n+' '+armorMatName(a.m)).toLowerCase());
     });
     if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
-    ARMOR_MATS.forEach(function(m){
+    ['p','m','l','c'].forEach(function(m){
       const grp=pool.filter(function(a){return a.m===m;});
       if(!grp.length)return;
       out.push('<div class="pick-group">'+escHtml(armorMatName(m))+' <span class="badge">'+grp.length+'</span></div>');
       grp.forEach(function(a){
         const on=curN===a.n;
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickArmor" data-n="'+escAttr(a.n)+'">'
-          +'<span class="pr-top"><b><span>'+escHtml(a.n)+'</span></b><span class="pr-tags">'
+          +'<span class="pr-top"><b><span>'+escHtml(itemZh(a))+'</span></b><span class="pr-tags">'
           +'<span class="pr-tag">'+escHtml(armorMatName(a.m))+'</span>'
-          +(a.set?'<span class="pr-tag gold">'+escHtml(a.set)+'</span>':'')
-          +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span></button>');
+          +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+          +'<span class="pr-desc">'+escHtml(a.n)+'</span></button>');
       });
     });
+  }else if(pk.type==='weaponItem'){
+    const curN=S.gear.weapon;
+    const pool=WEAPONS_DB.filter(function(w){
+      const cs=WEAPON_CLASSES[w.c]||[];
+      const clsTxt=cs.map(function(ci){return clsName(CLASSES[ci]);}).join(' ');
+      return hit((w.zh+' '+w.n+' '+wName(w.c)+' '+clsTxt).toLowerCase());
+    });
+    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    [1,0].forEach(function(hh){
+      const grp=pool.filter(function(w){return w.h===hh;});
+      if(!grp.length)return;
+      out.push('<div class="pick-group">'+(hh?t('h2h'):t('h1h'))+' <span class="badge">'+grp.length+'</span></div>');
+      grp.forEach(function(w){
+        const on=curN===w.n;
+        const cs=WEAPON_CLASSES[w.c]||[];
+        out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickWeaponItem" data-n="'+escAttr(w.n)+'">'
+          +'<span class="pr-top"><b>'+weaponIconHtml(w.c)+'<span>'+escHtml(itemZh(w))+'</span></b><span class="pr-tags">'
+          +'<span class="pr-tag">'+escHtml(wName(w.c))+'</span>'
+          +'<span class="pr-tag">'+(w.h?t('h2h'):t('h1h'))+'</span>'
+          +(cs.length===1?'<span class="pr-tag gold">'+clsIconHtml(cs[0])+clsName(CLASSES[cs[0]])+'</span>':'')
+          +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+          +'<span class="pr-desc">'+escHtml(w.n)+'</span></button>');
+      });
+    });
+  }else if(pk.type==='offhandItem'){
+    const curN=S.gear.offhand;
+    const hitTrk=function(x){return hit((x.zh+' '+x.n).toLowerCase());};
+    const qHit=!S.pickQ.trim();
+    if(qHit||hit({zh:t('offNone'),n:'offnone'})){
+      const noneOn=!curN&&String(S.offW)==='';
+      out.push('<button type="button" class="pick-row wp-row'+(noneOn?' on':'')+'" data-act="pickOffItem" data-n="">'
+        +'<span class="pr-top"><b>'+IC_SHIELD+'<span>'+t('offNone')+'</span></b></span></button>');
+    }
+    [38,39,40].forEach(function(tid){
+      const grp=SHIELDS_DB.filter(function(s){return s.t===tid&&hitTrk(s);});
+      if(!grp.length)return;
+      out.push('<div class="pick-group">'+escHtml(wName(tid))+' <span class="badge">'+grp.length+'</span></div>');
+      grp.forEach(function(s){
+        const on=curN===s.n;
+        out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickOffItem" data-n="'+escAttr(s.n)+'">'
+          +'<span class="pr-top"><b>'+weaponIconHtml(tid)+'<span>'+escHtml(itemZh(s))+'</span></b><span class="pr-tags">'
+          +'<span class="pr-tag">'+escHtml(wName(tid))+'</span>'
+          +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+          +'<span class="pr-desc">'+escHtml(s.n)+'</span></button>');
+      });
+    });
+    const trk=TRINKETS_DB.filter(hitTrk);
+    if(trk.length){
+      out.push('<div class="pick-group">'+t('trkGroup')+' <span class="badge">'+trk.length+'</span></div>');
+      trk.forEach(function(x){
+        const on=curN===x.n;
+        out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickOffItem" data-n="'+escAttr(x.n)+'">'
+          +'<span class="pr-top"><b><span>'+escHtml(itemZh(x))+'</span></b><span class="pr-tags">'
+          +'<span class="pr-tag">'+t('trkTag')+'</span>'
+          +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+          +'<span class="pr-desc">'+escHtml(x.n+' · '+t('trkNote'))+'</span></button>');
+      });
+    }
   }else if(pk.type==='frev'){
     if(pk.stage==='pairs'&&pk.k!=null)frevPairList(out,pk);
     else frevEffectList(out,hit);
@@ -3248,7 +3707,7 @@ function applyPresetObject(d){
       });
     }
     if(l.gear&&typeof l.gear==='object'){
-      ['head','chest','hands','legs'].forEach(function(k){
+      ['head','chest','hands','legs','weapon','offhand'].forEach(function(k){
         if(typeof l.gear[k]==='string')S.gear[k]=l.gear[k];
       });
     }
@@ -3381,14 +3840,19 @@ function buildAIPrompt(){
   const L=[];
   const c=CLASSES[S.cls]||CLASSES[0];
   L.push('【当前配装】');
-  L.push('主手武器：'+wName(S.mainW)+'（'+wAlt(S.mainW)+'，'+(isTwoH(S.mainW)?'双手':'单手')+'）');
+  L.push('主手武器：'+(S.gear.weapon&&WEAPON_ITEM_BY_EN[S.gear.weapon]
+    ?itemZh(WEAPON_ITEM_BY_EN[S.gear.weapon])+'（'+wName(S.mainW)+'，'+wAlt(S.mainW)+'，'+(isTwoH(S.mainW)?'双手':'单手')+'）'
+    :wName(S.mainW)+'（'+wAlt(S.mainW)+'，'+(isTwoH(S.mainW)?'双手':'单手')+'）'));
   L.push('职业：'+clsName(c)+'（'+clsAlt(c)+'）');
-  L.push('副手：'+(isTwoH(S.mainW)?'双手占用':(+S.offW?wName(+S.offW):'无副手')));
+  L.push('副手：'+(isTwoH(S.mainW)?'双手占用'
+    :(S.gear.offhand
+      ?(itemZh(SHIELD_ITEM_BY_EN[S.gear.offhand]||TRINKET_ITEM_BY_EN[S.gear.offhand])+(TRINKET_ITEM_BY_EN[S.gear.offhand]?'（无符文槽副手）':'（'+wName(+S.offW)+'）'))
+      :(+S.offW?wName(+S.offW):'无副手'))));
   const gl=[];
   ['head','chest','hands','legs'].forEach(function(k){
     if(S.gear&&S.gear[k]){
       const info=ARMOR_BY_NAME[S.gear[k]];
-      gl.push(slotName(k)+'：'+S.gear[k]+(info?'（'+armorMatName(info.m)+(info.set?'，套装 '+info.set:'')+'）':''));
+      gl.push(slotName(k)+'：'+itemZh(info||S.gear[k])+(info?'（'+armorMatName(info.m)+'）':''));
     }
   });
   if(gl.length)L.push('护甲装备：\n  - '+gl.join('\n  - '));
