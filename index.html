@@ -875,10 +875,6 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .sock-pair.cut .pair-link{padding:0}
 .sock-pair.cut .pair-link::before{display:none}
 
-/* 标签栏图标按钮 */
-.tabs-bar .icon-btn{padding:7px 10px;font-size:15px;line-height:1;min-width:0;letter-spacing:0}
-.tabs-bar .icon-btn:disabled{opacity:.4}
-
 /* ===================== 手机自适应 ===================== */
 @media (max-width:640px){
   /* 标签栏：主标签独占首行两列，功能按钮三列流式铺排 */
@@ -906,6 +902,26 @@ html.modal-open,html.modal-open body{overflow:hidden}
 }
 @media (max-width:400px){
   .tabs-bar .btn{flex:0 0 auto;padding:7px 10px}
+}
+
+/* ===================== 图标按钮：无边框融入背景，悬停浮起 ===================== */
+.tabs-bar .btn.icon-btn,.mast-actions .btn.icon-btn{
+  appearance:none;border:0;background:transparent;box-shadow:none;
+  width:38px;height:38px;padding:0;margin:0;
+  display:inline-grid;place-items:center;
+  font-size:20px;line-height:1;letter-spacing:0;
+  color:var(--ink2);opacity:1;
+  transition:background .15s ease,color .15s ease,transform .15s ease;
+}
+.tabs-bar .btn.icon-btn:hover:not(:disabled),.mast-actions .btn.icon-btn:hover{
+  background:rgba(255,255,255,.10);color:#f7e2ae;transform:translateY(-1px);
+}
+.tabs-bar .btn.icon-btn:active{background:rgba(255,255,255,.16);transform:translateY(0)}
+.tabs-bar .btn.icon-btn:disabled{opacity:.35}
+.mast-actions .btn.icon-btn{width:34px;height:34px;font-size:18px}
+@media (max-width:640px){
+  .tabs-bar .btn.icon-btn{width:36px;height:36px;font-size:18px}
+  .tabs-bar .btn.icon-btn:hover{transform:none}
 }
 </style>
 </head>
