@@ -916,15 +916,17 @@ html.modal-open,html.modal-open body{overflow:hidden}
 }
 
 /* ===================== 图标按钮：无边框融入背景，悬停浮起 ===================== */
-.tabs-bar .btn.icon-btn{
+.tabs-bar .btn.icon-btn,.mast-actions .btn.icon-btn{
   appearance:none;border:0;background:transparent;box-shadow:none;
-  width:38px;height:38px;padding:0;margin:0 0 -2px;
+  width:38px;height:38px;padding:0;margin:0;
   display:inline-grid;place-items:center;
   font-size:20px;line-height:1;letter-spacing:0;
   color:var(--ink2);opacity:1;
   transition:background .15s ease,color .15s ease,transform .15s ease;
 }
-.tabs-bar .btn.icon-btn:hover:not(:disabled){
+.tabs-bar .btn.icon-btn{margin-bottom:-2px}
+.mast-actions{gap:4px}
+.tabs-bar .btn.icon-btn:hover:not(:disabled),.mast-actions .btn.icon-btn:hover{
   background:rgba(255,255,255,.10);color:#f7e2ae;transform:translateY(-1px);
 }
 .tabs-bar .btn.icon-btn:active{background:rgba(255,255,255,.16);transform:translateY(0)}
@@ -949,6 +951,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
       <p class="sub"><a href="https://github.com/yeci-crypto/nrftw-simulator" target="_blank" rel="noopener" data-t="ghRepoLink">GitHub 仓库</a><span class="sep">·</span><span data-t="ghWelcome">欢迎使用「投稿」功能把你的配装分享到 GitHub 仓库，方便其他玩家直接导入使用</span></p>
     </div>
   </div>
+  <div class="mast-actions">
+    <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 优化">✦</button>
+    <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置">⚙</button>
+  </div>
 </header>
 
 <section class="preset-banner" id="presetBanner" aria-live="polite" hidden></section>
@@ -958,13 +964,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
   </nav>
   <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
-  <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 优化">✦</button>
   <button type="button" class="btn ghost icon-btn" data-act="savePreset" data-tip="saveFav" title="收藏">♥</button>
-  <button type="button" class="btn ghost icon-btn" id="prBtn" data-act="openPR" data-tip="prBtn" disabled title="投稿">⇪</button>
   <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
-  <button type="button" class="btn ghost icon-btn" data-act="importBuild" data-tip="importBtn" title="导入">⤓</button>
-  <button type="button" class="btn ghost icon-btn" data-act="exportBuild" data-tip="exportBtn" title="导出">⤒</button>
-  <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置">⚙</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </div>
 <div id="viewDoll">
@@ -2032,12 +2033,6 @@ function render(){
     const ok=aiReady();
     ab.disabled=!ok;
     ab.title=ok?t('aiReviewTip'):t('aiReviewDisabled');
-  }
-  const pb=document.getElementById('prBtn');
-  if(pb){
-    const ok=ghTokenReady();
-    pb.disabled=!ok||!!S.prBusy;
-    pb.title=ok?(S.prBusy?t('prBusyTip'):t('prTip',{owner:GH_OWNER,repo:GH_REPO})):t('prNeedCfg');
   }
   saveLast();
 }
@@ -4593,6 +4588,7 @@ function renderShareDlg(){
   out.push('<div class="share-act">'
     +'<button type="button" class="btn sm" data-act="shareCopy">'+t('shareCopy')+'</button>'
     +'<button type="button" class="btn sm" data-act="shareDownload">'+t('shareDl')+'</button>'
+    +'<button type="button" class="btn sm'+(ghTokenReady()?'':'')+'" data-act="openPR" title="'+escAttr(t('prTip',{owner:GH_OWNER,repo:GH_REPO}))+'">'+t('prBtn')+'</button>'
     +'<button type="button" class="btn primary" data-act="shareOpenBili">'+t('shareOpen')+'</button>'
     +'</div>');
   out.push('</div>');
