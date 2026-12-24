@@ -927,6 +927,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 }
 .tabs-bar .btn.icon-btn:active{background:rgba(255,255,255,.16);transform:translateY(0)}
 .tabs-bar .btn.icon-btn:disabled{opacity:.35}
+.tabs-bar .btn.icon-btn[hidden],.mast-actions .btn.icon-btn[hidden]{display:none}
 .tabs-bar .btn.icon-btn svg,.mast-actions .btn.icon-btn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* 图标按钮间隔统一 1.5px；整排骑在标签分界线上 */
 .tabs-bar{gap:1.5px !important}
@@ -977,10 +978,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
         <circle class="aura" cx="160" cy="262" r="206"/>
         <path class="lo" d="M144 250 C137 300 137 360 138 462 M176 250 C183 300 183 360 182 462"/>
         <path class="li" d="M144 250 C137 300 137 360 138 462 M176 250 C183 300 183 360 182 462"/>
-        <path class="arm-u" d="M108 124 C100 180 74 270 58 346"/>
-        <path class="arm-ui" d="M108 124 C100 180 74 270 58 346"/>
-        <path class="arm-u" d="M212 124 C220 180 246 270 262 346"/>
-        <path class="arm-ui" d="M212 124 C220 180 246 270 262 346"/>
+        <path class="arm-u" d="M108 124 C100 160 94 198 96 232 C84 264 66 300 58 346"/>
+        <path class="arm-ui" d="M108 124 C100 160 94 198 96 232 C84 264 66 300 58 346"/>
+        <path class="arm-u" d="M212 124 C220 160 226 198 224 232 C236 264 254 300 262 346"/>
+        <path class="arm-ui" d="M212 124 C220 160 226 198 224 232 C236 264 254 300 262 346"/>
         <path class="bp" d="M100 118 Q160 92 220 118 L197 240 Q160 256 123 240 Z"/>
         <circle class="bp" cx="58" cy="346" r="8"/><circle class="bp" cx="262" cy="346" r="8"/>
         <ellipse class="bp" cx="160" cy="52" rx="25" ry="30"/>
