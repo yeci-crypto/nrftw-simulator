@@ -861,6 +861,11 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .trait-sum-wrap .sum-head{margin-bottom:8px}
 .trait-sum-wrap .micro{margin-top:10px}
 
+/* 纸娃娃热点：孔对连接线（融合对金色实线 / 未融合灰色虚线） */
+.dot-link{display:inline-block;width:9px;height:2px;margin:0 1px;vertical-align:middle;background:rgba(255,255,255,.22);border-top:1px dashed rgba(255,255,255,.35);height:0}
+.dot-link.on{background:var(--gold);border:0;height:2px;box-shadow:0 0 5px rgba(240,195,108,.55)}
+.pf-cut{font:700 13px/1 var(--font-serif);color:var(--ink3);opacity:.75;margin-bottom:2px}
+
 /* ===================== 手机自适应 ===================== */
 @media (max-width:640px){
   /* 标签栏：主标签独占首行两列，功能按钮三列流式铺排 */
@@ -1100,7 +1105,7 @@ const ZH={
  prDone:'PR 已创建，已打开新页面', prFail:'投稿失败', prErrNoToken:'请先在「配置」中填写 GitHub Token', prErr401:'令牌无效或已过期', prErr403:'令牌权限不足（需要本仓库 Contents 与 Pull requests 的读写权限）',
  ringsTitle:'戒指', ringCount:'{n}/3', ringSlotN:'戒指 {n}', ringWorn:'已佩戴', ringUnique:'独特',
  ringNote:'戒指没有宝石孔，最多佩戴 3 枚（不可重复）；数据来自公开测试版官方中文（BUILD 27503322）。',
- pairEmpty:'两颗相邻宝石融合', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
+ pairEmpty:'两颗相邻宝石融合', pairCut:'已断开：超出当前融合数', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
  noGem:'本部位尚未镶嵌宝石，从上方选择一颗开始。',
  noFusion:'融合需同件装备内两颗不同种宝石。',
  needSecond:'再镶一颗不同种宝石，即可与「{g}」触发融合（20 种搭配）。',
@@ -1256,7 +1261,7 @@ const EN={
  prDone:'PR created, opened in a new tab', prFail:'Submit failed', prErrNoToken:'Configure a GitHub Token first', prErr401:'Token invalid or expired', prErr403:'Insufficient token scope (needs Contents & Pull requests read/write on this repo)',
  ringsTitle:'Rings', ringCount:'{n}/3', ringSlotN:'Ring {n}', ringWorn:'worn', ringUnique:'Unique',
  ringNote:'Rings have no gem sockets; wear up to 3 (no duplicates). Data: open beta build 27503322 official zh.',
- pairEmpty:'two adjacent gems fuse here', pairSame:'same gem type does not fuse', pairNeed:'swap in a different gem to fuse',
+ pairEmpty:'two adjacent gems fuse here', pairCut:'Disconnected: fusion limit reached', pairSame:'same gem type does not fuse', pairNeed:'swap in a different gem to fuse',
  noGem:'No gems in this slot yet. Pick one from above to begin.',
  noFusion:'Fusion needs two different gem types in the same item.',
  needSecond:'Socket one more different gem to fuse with {g} (20 partners available).',
@@ -1563,7 +1568,16 @@ function renderDoll(M){
   const out=[];
   SLOTS.forEach(function(s){
     const sl=S.slots[s.key];
-    const dots=sl.gems.map(function(g){return g?dotHtml(g.gem,'',gemName(g.gem)+' Lv.'+socketLv(g)):'<i class="dot empty"></i>';}).join('');
+    const fusN=(typeof S.fuse[s.key]==='number')?S.fuse[s.key]:Math.floor(sl.gems.length/2);
+    const dots=sl.gems.map(function(g,i){
+      const d=g?dotHtml(g.gem,'',gemName(g.gem)+' Lv.'+socketLv(g)):'<i class="dot empty"></i>';
+      /* 连接线：孔对之间；融合对金色实线，未融合灰色虚线 */
+      let link='';
+      if(i%2===0&&i+1<sl.gems.length){
+        link='<i class="dot-link'+((i>>1)<fusN?' on':'')+'"></i>';
+      }
+      return d+link;
+    }).join('');
     const sub=fusCount[s.key]?t('fusTag',{n:fusCount[s.key]}):t('socketN',{n:sl.cap});
     out.push('<button type="button" class="hotspot hs-'+s.key+(S.sel===s.key?' selected':'')+'"'
       +' data-slot="'+s.key+'" aria-pressed="'+(S.sel===s.key)+'" title="'+slotName(s.key)+'">'
@@ -1646,10 +1660,12 @@ function pairLinkHtml(sl,key,M,a){
       +'<div class="pf-hint">'+t('frevOpen')+'</div>'
       +'</button></div>';
   }
-  let hint=t('pairEmpty');
-  if(A&&B&&A.gem===B.gem)hint=t('pairSame');
+  let hint=t('pairEmpty'), cut='';
+  const fusN=(typeof S.fuse[key]==='number')?S.fuse[key]:Math.floor(sl.gems.length/2);
+  if((a>>1)>=fusN){hint=t('pairCut');cut='<div class="pf-cut">⤫</div>';}
+  else if(A&&B&&A.gem===B.gem)hint=t('pairSame');
   else if(A||B)hint=t('pairNeed');
-  return '<div class="pair-link"><button type="button" class="pair-fx idle" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'"><div class="pf-title">'+hint+'</div><div class="pf-hint">'+t('frevOpen')+'</div></button></div>';
+  return '<div class="pair-link"><button type="button" class="pair-fx idle" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'">'+cut+'<div class="pf-title">'+hint+'</div><div class="pf-hint">'+t('frevOpen')+'</div></button></div>';
 }
 
 function socketHtml(sl,M,key){
