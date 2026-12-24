@@ -1754,6 +1754,7 @@ function renderForge(M){
   out.push('<span>'+t('socketCount',{n:sl.cap})+'</span>');
   out.push('<button type="button" data-act="cap+" aria-label="plus"'+(sl.cap>=lim[1]?' disabled':'')+'>＋</button>');
   out.push('</div><button type="button" class="btn sm ghost" data-act="clearSlot">'+t('clearSlot')+'</button></div></div>');
+  out.push(gearSelHtml());
   out.push('<div class="sockets">'+socketHtml(sl,M,key)+'</div>');
 
   out.push('<div class="fx-col"><h3>'+t('singles')+' <span class="badge">'+singles.length+'</span>'
@@ -1761,8 +1762,6 @@ function renderForge(M){
   if(singles.length)out.push(singles.map(function(l){return singleRowHtml(l,M.counts);}).join(''));
   else out.push('<p class="empty">'+(dkeys.length?'—':t('noGem'))+'</p>');
   out.push('</div>');
-
-  out.push(gearSelHtml());
 
   $('#forge').innerHTML=out.join('');
 }
