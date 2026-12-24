@@ -803,7 +803,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
 
 
 /* 当前配装信息条 + 收藏弹窗 */
-.preset-banner{margin:0 0 12px;padding:10px 14px 11px;border:1px solid rgba(240,195,108,.4);border-left:3px solid var(--gold);
+.preset-banner{margin:0 0 12px;padding:10px 14px 11px;border:1px solid rgba(240,195,108,.4);border-left:3px solid var(--gold);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.preset-banner.pb-empty .pb-name{color:var(--gold2)}
+.preset-banner.pb-empty{border-style:dashed;background:rgba(255,255,255,.03)}
   background:linear-gradient(180deg,rgba(240,195,108,.12),rgba(255,255,255,.02));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 26px rgba(0,0,0,.35);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -919,8 +921,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
     </div>
   </div>
   <div class="mast-actions">
-    <button type="button" class="btn ghost" data-act="openPresets" data-t="presetList">配装列表</button>
-    <button type="button" class="btn ghost" data-act="openAICfg" data-t="aiCfg" id="aiCfgBtn">配置</button>
+    <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置">⚙</button>
   </div>
 </header>
 
@@ -930,9 +931,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="doll" data-t="tabDoll">宝石融合</button>
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
   </nav>
-  <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 优化">✦</button>
   <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
-  <button type="button" class="btn ghost icon-btn" data-act="savePreset" data-tip="saveFav" title="收藏">★</button>
+  <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 优化">✦</button>
+  <button type="button" class="btn ghost icon-btn" data-act="savePreset" data-tip="saveFav" title="收藏">♥</button>
   <button type="button" class="btn ghost icon-btn" id="prBtn" data-act="openPR" data-tip="prBtn" disabled title="投稿">⇪</button>
   <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
   <button type="button" class="btn ghost icon-btn" data-act="importBuild" data-tip="importBtn" title="导入">⤓</button>
@@ -1162,7 +1163,7 @@ const ZH={
  presetMeta:'{g} 颗宝石 · {w} · {cls} · 符文 {r}/6 · 特质 {t}/6',
  presetSaved:'已收藏：{name}', presetLoaded:'已载入：{name}', presetRemoved:'已删除：{name}',
  presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已新建空白配装',
- curPreset:'当前配装', pbDesc:'说明', pbNotes:'输出手法 / 注意事项',
+ curPreset:'当前配装', pbDesc:'说明', pbNotes:'输出手法 / 注意事项', pbEmpty:'尚未选择配装 — 点击此处打开配装列表', pbEmptyHint:'点击打开',
  aiCfg:'配置', aiCfgTitle:'AI 配置（DeepSeek Flash）',
  aiCfgIntro:'接入 DeepSeek 官方接口，固定使用 deepseek-flash 模型（V4.1 Flash），只需填写 API Key（platform.deepseek.com 获取）。Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
  aiKey:'DeepSeek API Key', aiKeyShow:'显示 Key',
@@ -1318,7 +1319,7 @@ const EN={
  presetMeta:'{g} gems · {w} · {cls} · runes {r}/6 · traits {t}/6',
  presetSaved:'Saved: {name}', presetLoaded:'Loaded: {name}', presetRemoved:'Deleted: {name}',
  presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'New blank build created',
- curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes',
+ curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes', pbEmpty:'No build selected — click to open the build list', pbEmptyHint:'open',
  aiCfg:'Config', aiCfgTitle:'AI Config (DeepSeek Flash)',
  aiCfgIntro:'Uses the official DeepSeek API with the deepseek-flash model (V4.1 Flash); only the API key is needed (get it at platform.deepseek.com). The key is stored only in this browser\'s localStorage. Click Test Connection to enable the AI button in the tab bar.',
  aiKey:'DeepSeek API Key', aiKeyShow:'Show key',
@@ -2121,10 +2122,9 @@ function rmSlot(kind,i){
 
 document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='picker'){closePicker();return;}
-  /* 预设横幅：点按展开/收起（手机端默认收起） */
+  /* 预设横幅：点击打开配装列表 */
   if(ev.target&&ev.target.closest&&ev.target.closest('.preset-banner')){
-    const b=document.querySelector('.preset-banner');
-    if(b)b.classList.toggle('pb-open');
+    S.presetOpen=true;S.picker=null;render();
     return;
   }
   if(ev.target&&ev.target.id==='presets'){S.presetOpen=false;render();return;}
@@ -4089,7 +4089,13 @@ function renderPresets(){
 function renderPresetBanner(){
   const el=document.getElementById('presetBanner'); if(!el)return;
   const c=S.curPreset;
-  if(!c){el.hidden=true;el.innerHTML='';return;}
+  if(!c){
+    el.className='preset-banner pb-empty';
+    el.innerHTML='<div class="pb-head"><span class="pb-name">'+escHtml(t('pbEmpty'))+'</span><span class="pr-tag">'+escHtml(t('pbEmptyHint'))+'</span></div>';
+    el.hidden=false;
+    return;
+  }
+  el.classList.remove('pb-empty','pb-open');
   const out=[];
   out.push('<div class="pb-head"><span class="pb-tag">'+t('curPreset')+'</span><span class="pb-name">'+escHtml(c.name)+'</span>'+(c.tag?'<span class="pr-tag gold">'+escHtml(c.tag)+'</span>':'')+'</div>');
   if(c.desc)out.push('<p class="pb-desc"><span class="pb-k">'+t('pbDesc')+'</span>'+escHtml(c.desc)+'</p>');
