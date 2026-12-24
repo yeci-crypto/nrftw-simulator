@@ -860,6 +860,37 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .trait-sum-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .trait-sum-wrap .sum-head{margin-bottom:8px}
 .trait-sum-wrap .micro{margin-top:10px}
+
+/* ===================== 手机自适应 ===================== */
+@media (max-width:640px){
+  /* 标签栏：主标签独占首行两列，功能按钮三列流式铺排 */
+  .tabs-bar{flex-wrap:wrap;gap:6px;align-items:stretch;margin-bottom:12px}
+  .tabs-bar .top-tabs{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tabs-bar .top-tab{width:100%;min-width:0;text-align:center;padding:10px 8px;font-size:14.5px}
+  .tabs-bar .btn{flex:1 1 29%;min-width:0;justify-content:center;text-align:center;padding:8px 6px;font-size:12.5px;white-space:nowrap}
+  .tabs-bar .fav-btn{flex:1 1 29%;margin:0}
+  /* 预设横幅默认收起为 3 行摘要，点按展开全文 */
+  .preset-banner{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .preset-banner .pb-desc,.preset-banner .pb-notes{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .preset-banner.pb-open .pb-desc,.preset-banner.pb-open .pb-notes{display:block;-webkit-line-clamp:unset}
+  .preset-banner.pb-open{cursor:default}
+  /* 纸娃娃与热点面板略缩，避免遮挡身体线条 */
+  .hotspot{width:clamp(72px,30%,100px)}
+  .hotspot .hs-name{font-size:12px}
+  .doll{max-width:320px}
+  /* 汇总与效果行紧凑化 */
+  .sum-col{min-width:0}
+  .sum-grid .tbl{font-size:12px}
+  .fx-row{font-size:12.5px}
+  .sum-stats{font-size:12px}
+  /* 模态占满宽度 */
+  .picker-card{width:calc(100vw - 16px);max-width:none}
+  .save-card{width:calc(100vw - 16px);max-width:none}
+}
+@media (max-width:400px){
+  .tabs-bar .btn{flex:1 1 45%}
+  .tabs-bar .fav-btn{flex:1 1 45%}
+}
 </style>
 </head>
 <body>
@@ -2042,6 +2073,12 @@ function rmSlot(kind,i){
 
 document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='picker'){closePicker();return;}
+  /* 预设横幅：点按展开/收起（手机端默认收起） */
+  if(ev.target&&ev.target.closest&&ev.target.closest('.preset-banner')){
+    const b=document.querySelector('.preset-banner');
+    if(b)b.classList.toggle('pb-open');
+    return;
+  }
   if(ev.target&&ev.target.id==='presets'){S.presetOpen=false;render();return;}
   if(ev.target&&ev.target.id==='saveDlg'){S.saveDlg=null;render();return;}
   if(ev.target&&ev.target.id==='aiCfg'){S.aiCfgOpen=false;S.aiCfg=null;render();return;}
