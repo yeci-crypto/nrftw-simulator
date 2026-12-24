@@ -1073,7 +1073,7 @@ const ZH={
  dollHint:'点击部位切换镶嵌对象；墨底描金为当前选中。',
  lockedTag:'封存', fusTag:'融合 ×{n}', socketN:'{n} 孔', socketCount:'孔位 {n}',
  tabForge:'镶嵌模拟', tabReverse:'效果反推',
- singles:'单颗效果', fusions:'融合效果', fusionCount:'融合 {n}', fusionHint:'上限为孔数的一半；未达上限的孔对只出单颗效果',
+ singles:'单颗效果', fusions:'融合效果', fusionCount:'融合 {n}', noSockets:'该部位无孔位——用上方「孔位」加孔后才能镶嵌宝石。', fusionHint:'上限为孔数的一半；未达上限的孔对只出单颗效果',
  singlesHint:'基础值 × 升华倍率 × 全身同种保留', fusionsHint:'相邻两孔成对融合（1+2、3+4），等级平均向下取整；连线中间为融合效果',
  gearSelWeapon:'武器选择', gearSelOff:'副手选择', gearSelArmor:'装备选择',
  gearPickWeapon:'选择具体武器', gearPickOff:'选择副手装备',
@@ -1229,7 +1229,7 @@ const EN={
  dollHint:'Click a slot to socket gems. Amber card = selected.',
  lockedTag:'Sealed', fusTag:'Fusion ×{n}', socketN:'{n} sockets', socketCount:'Sockets {n}',
  tabForge:'Socketing', tabReverse:'Reverse Lookup',
- singles:'Single Effects', fusions:'Fusion Effects', fusionCount:'Fusions {n}', fusionHint:'cap is half the socket count; socket pairs beyond it only provide single effects',
+ singles:'Single Effects', fusions:'Fusion Effects', fusionCount:'Fusions {n}', noSockets:'No sockets on this slot — add sockets above to socket gems.', fusionHint:'cap is half the socket count; socket pairs beyond it only provide single effects',
  singlesHint:'base × exalt multiplier × same-gem retention', fusionsHint:'adjacent pairs fuse (1+2, 3+4); level = floor(average); the effect sits on the connector line',
  gearSelWeapon:'Weapon', gearSelOff:'Offhand', gearSelArmor:'Equipment',
  gearPickWeapon:'Choose a weapon', gearPickOff:'Choose offhand gear',
@@ -1395,7 +1395,7 @@ const SLOTS=[
 ];
 const SLOT={};
 SLOTS.forEach(function(s){SLOT[s.key]=s;});
-const CAP={head:[1,4],chest:[1,4],hands:[1,4],legs:[1,4],weapon:[1,4],offhand:[1,3]};
+const CAP={head:[0,4],chest:[0,4],hands:[0,4],legs:[0,4],weapon:[0,4],offhand:[0,3]};
 const ORDER_1H=['head','chest','hands','legs','weapon','offhand'];
 const EXMUL=['1','1.2','1.5','2'];
 const $=function(s){return document.querySelector(s);};
@@ -1654,6 +1654,7 @@ function pairLinkHtml(sl,key,M,a){
 
 function socketHtml(sl,M,key){
   const out=[], n=sl.gems.length;
+  if(!n)return '<p class="empty">'+t('noSockets')+'</p>';
   for(let a=0;a<n;a+=2){
     if(a+1<n){
       out.push('<div class="sock-pair">'+socketCardHtml(sl,a,M,key)+pairLinkHtml(sl,key,M,a)+socketCardHtml(sl,a+1,M,key)+'</div>');
