@@ -847,6 +847,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .gear-cur .bind-slot.gear.on{background:linear-gradient(180deg,rgba(240,195,108,.16),rgba(240,195,108,.08));border-color:rgba(240,195,108,.55)}
 .gear-cur .bind-slot.gear.on .bs-no{color:var(--gold2)}
 .gear-pill{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 分享配装 */
+.share-card{width:min(760px,96vw)}
+.share-hint{margin:0;font-size:12px;color:var(--ink3);line-height:1.6}
+.share-cv-wrap{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);padding:8px;max-height:56vh;overflow:auto}
+#shareCv{width:100%;height:auto;display:block}
+.share-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -874,6 +881,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
   </nav>
   <button type="button" class="btn ghost ai-btn" id="aiBtn" data-act="aiReview" data-t="aiReview" disabled>AI 优化</button>
+  <button type="button" class="btn ghost ai-btn" data-act="importBuild" data-t="importBtn">导入</button>
+  <button type="button" class="btn ghost ai-btn" data-act="exportBuild" data-t="exportBtn">导出</button>
+  <button type="button" class="btn ghost ai-btn" data-act="openShare" data-t="shareBtn">分享</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
   <button type="button" class="btn primary fav-btn" data-act="savePreset" data-t="saveFav">★ 收藏</button>
 </div>
 <div id="viewDoll">
@@ -933,6 +944,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 <div id="saveDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="aiCfg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="aiDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
+<div id="shareDlg" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
 <details class="rules">
@@ -1030,6 +1042,13 @@ const ZH={
  trkGroup:'其他副手（烟斗 / 箭袋 / 饰品）', trkTag:'无符文槽', trkNote:'公测新增副手，无符文槽，仅作配装记录',
  gearWikiNote:'装备与中文名取自公开测试版（BUILD 27503322）官方中文数据：护甲 {a} 件 · 武器 {w} 把 · 盾牌 {s} 面 · 其他副手 {t} 件；装备选择不影响宝石数值。',
  matP:'板甲', matM:'锁甲', matL:'皮甲', matC:'布甲',
+ importBtn:'导入', exportBtn:'导出', shareBtn:'分享',
+ exportOk:'已导出：{name}', importOk:'已导入：{name}', importErr:'导入失败：文件格式不正确', importName:'导入配装',
+ shareTitle:'分享配装到 B 站动态', shareCopied:'文案已复制', shareSaved:'图片已保存',
+ shareDl:'下载图片', shareCopy:'复制文案', shareOpen:'打开 B 站动态',
+ shareHead:'恶意不息 · 配装分享', shareSub:'{d} 生成', shareFooter:'由 恶意不息模拟器 生成',
+ shareSecLoad:'武器与职业', shareSecGear:'装备与戒指',
+ shareHint:'①「下载图片」保存图文卡片 → ②「复制文案」 → ③「打开 B 站动态」登录后粘贴文字并上传图片发布（浏览器页面无法代登录 B 站，最后一步需手动完成）。',
  ringsTitle:'戒指', ringCount:'{n}/3', ringSlotN:'戒指 {n}', ringWorn:'已佩戴', ringUnique:'独特',
  ringNote:'戒指没有宝石孔，最多佩戴 3 枚（不可重复）；数据来自公开测试版官方中文（BUILD 27503322）。',
  pairEmpty:'两颗相邻宝石融合', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
@@ -1164,6 +1183,13 @@ const EN={
  trkGroup:'Other offhands (pipe / quiver / trinket)', trkTag:'No rune slots', trkNote:'new offhand series, no rune slots, recorded for the build only',
  gearWikiNote:'Gear & Chinese names from the Open Beta build 27503322 official localization: {a} armor · {w} weapons · {s} shields · {t} other offhands; gear choice does not affect gem math.',
  matP:'Plate', matM:'Mesh', matL:'Leather', matC:'Cloth',
+ importBtn:'Import', exportBtn:'Export', shareBtn:'Share',
+ exportOk:'Exported: {name}', importOk:'Imported: {name}', importErr:'Import failed: invalid file', importName:'Imported build',
+ shareTitle:'Share build to Bilibili', shareCopied:'Text copied', shareSaved:'Image saved',
+ shareDl:'Save image', shareCopy:'Copy text', shareOpen:'Open Bilibili',
+ shareHead:'No Rest for the Wicked · Build', shareSub:'generated {d}', shareFooter:'made with the NRFTW Simulator',
+ shareSecLoad:'Weapon & class', shareSecGear:'Gear & rings',
+ shareHint:'1) Save the card image 2) Copy the text 3) Open bilibili dynamic page, paste and upload (the page cannot post on your behalf).',
  ringsTitle:'Rings', ringCount:'{n}/3', ringSlotN:'Ring {n}', ringWorn:'worn', ringUnique:'Unique',
  ringNote:'Rings have no gem sockets; wear up to 3 (no duplicates). Data: open beta build 27503322 official zh.',
  pairEmpty:'two adjacent gems fuse here', pairSame:'same gem type does not fuse', pairNeed:'swap in a different gem to fuse',
@@ -1313,7 +1339,7 @@ function freshState(){
   return {view:'doll',sel:'chest',flash:null,
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
-    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',
+    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',shareDlg:null,
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)},
     gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null},
     rings:[null,null,null]};
@@ -1783,7 +1809,7 @@ function renderSummary(M){
 
 /* ==== 08a_render.js ==== */
 function syncScrollLock(){
-  const open=!!(S.picker||S.presetOpen||S.saveDlg||S.aiCfgOpen||S.aiDlg);
+  const open=!!(S.picker||S.presetOpen||S.saveDlg||S.aiCfgOpen||S.aiDlg||S.shareDlg);
   document.documentElement.classList.toggle('modal-open',open);
 }
 
@@ -1813,6 +1839,7 @@ function render(){
   renderSaveDlg();
   renderAICfg();
   renderAIDlg();
+  renderShareDlg();
   renderPresetBanner();
   const ab=document.getElementById('aiBtn');
   if(ab){
@@ -1910,6 +1937,7 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='saveDlg'){S.saveDlg=null;render();return;}
   if(ev.target&&ev.target.id==='aiCfg'){S.aiCfgOpen=false;S.aiCfg=null;render();return;}
   if(ev.target&&ev.target.id==='aiDlg'){S.aiDlg=null;render();return;}
+  if(ev.target&&ev.target.id==='shareDlg'){S.shareDlg=null;render();return;}
   const hs=ev.target.closest('.hotspot');
   if(hs){S.sel=hs.dataset.slot;render();return;}
   const el=ev.target.closest('[data-act]');
@@ -2023,6 +2051,17 @@ document.addEventListener('click',function(ev){
     return;
   }
   else if(act==='clearOffItem'){S.gear.offhand=null;render();return;}
+  else if(act==='exportBuild'){exportBuild();return;}
+  else if(act==='importBuild'){
+    var fi=document.getElementById('importFile');
+    if(fi)fi.click();
+    return;
+  }
+  else if(act==='openShare'){openShareDlg();return;}
+  else if(act==='closeShare'){S.shareDlg=null;render();return;}
+  else if(act==='shareCopy'){shareCopyText();return;}
+  else if(act==='shareDownload'){shareDownloadImg();return;}
+  else if(act==='shareOpenBili'){window.open('https://t.bilibili.com/','_blank');return;}
   else if(act==='openRing'){
     S.picker={type:'ring',idx:+el.dataset.i};S.pickQ='';
     renderPicker();
@@ -4155,6 +4194,211 @@ function renderAIDlg(){
 }
 loadAICfg();
 
+/* ==== 08l_share.js ==== */
+/* build import / export / bilibili share card */
+function exportBuild(){
+  const snap=snapshotState();
+  const meta={
+    name:S.curPreset?S.curPreset.name:'',
+    desc:S.curPreset?S.curPreset.desc:'',
+    notes:S.curPreset?S.curPreset.notes:''
+  };
+  const data={type:'nrftw-simulator-build',v:1,ts:Date.now(),meta:meta,gems:snap.gems,loadout:snap.loadout};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  const a=document.createElement('a');
+  const nm=(meta.name||'未命名配装').replace(/[\\/:*?"<>|]/g,'_');
+  a.href=URL.createObjectURL(blob);
+  a.download='nrftw-配装-'+nm+'.json';
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+  toast(t('exportOk',{name:nm}));
+}
+function importBuildFile(file){
+  if(!file)return;
+  const rd=new FileReader();
+  rd.onload=function(){
+    let d=null;
+    try{d=JSON.parse(String(rd.result));}catch(e){}
+    if(!d||!d.gems||!d.gems.slots||!d.loadout){toast(t('importErr'));return;}
+    applyPresetObject({gems:d.gems,loadout:d.loadout});
+    const m=d.meta||{};
+    S.curPreset={id:null,name:String(m.name||'').trim()||t('importName'),desc:String(m.desc||''),notes:String(m.notes||'')};
+    render();
+    toast(t('importOk',{name:S.curPreset.name}));
+  };
+  rd.readAsText(file,'utf-8');
+}
+
+function shareWeaponText(){
+  const w=S.gear.weapon&&WEAPON_ITEM_BY_EN[S.gear.weapon];
+  return (w?itemZh(w)+'（'+wName(S.mainW)+'·'+(w.h?t('h2h'):t('h1h'))+'）':wName(S.mainW))
+    +'｜职业：'+clsName(CLASSES[S.cls]||CLASSES[0]);
+}
+function shareOffText(){
+  if(isTwoH(S.mainW))return t('h2h')+'（'+t('offNone')+'）';
+  if(S.gear.offhand){
+    const sh=SHIELD_ITEM_BY_EN[S.gear.offhand],trk=TRINKET_ITEM_BY_EN[S.gear.offhand];
+    const it=sh||trk;
+    return itemZh(it)+(sh?'（'+wName(+S.offW)+'）':'（'+t('trkTag')+'）');
+  }
+  return +S.offW?wName(+S.offW):t('offNone');
+}
+function shareBuildLines(){
+  const M=bodyModel();
+  const L=[];
+  L.push({h:t('shareSecLoad'),t:shareWeaponText()});
+  const gearArr=[];
+  gearArr.push(t('offhandPick')+'：'+shareOffText());
+  ORDER_1H.forEach(function(sk){
+    if(sk==='weapon'||sk==='offhand')return;
+    const g=S.gear[sk];
+    gearArr.push(slotName(sk)+'：'+(g?itemZh(ARMOR_BY_NAME[g]||g):'—'));
+  });
+  const rg=S.rings.filter(Boolean).map(function(n){return itemZh(RING_BY_EN[n]||n);});
+  gearArr.push(t('ringsTitle')+'（'+rg.length+'/3）：'+(rg.length?rg.join(' / '):'—'));
+  L.push({h:t('shareSecGear'),t:gearArr.join('\n')});
+  const rl=[];
+  S.rm.forEach(function(id){if(id)rl.push(abName(id));});
+  S.ro.forEach(function(id){if(id)rl.push(abName(id));});
+  L.push({h:t('sumRunes'),t:rl.length?rl.join(' / '):'—'});
+  const tl=[];
+  ['off','def','utl','asc'].forEach(function(g){
+    S.ts[g].forEach(function(id){
+      if(!id)return;
+      const p=parseTrait(id);
+      if(CLASSES[p[0]]&&CLASSES[p[0]].traits[p[1]])tl.push(traitName(p[0],p[1]));
+    });
+  });
+  L.push({h:t('sumTraits'),t:tl.length?tl.join(' / '):'—'});
+  ORDER_1H.forEach(function(sk){
+    const parts=[];
+    S.slots[sk].gems.forEach(function(g){
+      if(g)parts.push(gemName(g.gem)+'['+gemShortLabel(g.gem,socketLv(g))+']');
+    });
+    if(parts.length)L.push({h:slotName(sk),t:parts.join('　')});
+  });
+  M.lines.filter(function(l){return l.kind==='fusion';}).forEach(function(l){
+    L.push({h:slotName(l.slot)+' '+(l.pair+1)+'+'+(l.pair+2),t:(E[l.k].flag?'⚠ ':'')+gemName(l.A.gem)+'+'+gemName(l.B.gem)+' → '+E[l.k].title});
+  });
+  return L;
+}
+function shareText(){
+  const name=S.curPreset?S.curPreset.name:'';
+  const head=t('shareHead')+(name?' · '+name:'');
+  const body=shareBuildLines().map(function(l){return '【'+l.h+'】'+l.t;}).join('\n');
+  return head+'\n'+body+'\n— '+t('shareFooter');
+}
+
+/* share dialog */
+function openShareDlg(){
+  S.shareDlg={text:shareText(),copied:false};
+  render();
+}
+function shareWrap(ctx,text,maxW){
+  const rows=[];
+  text.split('\n').forEach(function(seg){
+    let cur='';
+    for(let i=0;i<seg.length;i++){
+      const t2=cur+seg[i];
+      if(ctx.measureText(t2).width>maxW&&cur){rows.push(cur);cur=seg[i];}
+      else cur=t2;
+    }
+    rows.push(cur);
+  });
+  return rows;
+}
+function drawShareCard(cv){
+  const W=860,PAD=36,ctx=cv.getContext('2d');
+  ctx.font='14px -apple-system,"Segoe UI","Microsoft YaHei",sans-serif';
+  const lines=shareBuildLines();
+  /* measure rows */
+  const blocks=[];
+  let rows=0;
+  lines.forEach(function(l){
+    ctx.font='700 16px "Microsoft YaHei",sans-serif';
+    const hr=shareWrap(ctx,l.h,W-PAD*2-20);
+    ctx.font='14px "Microsoft YaHei",sans-serif';
+    const br=shareWrap(ctx,l.t,W-PAD*2-20);
+    blocks.push({h:hr,b:br});
+    rows+=hr.length+br.length;
+  });
+  const titleH=108,footH=44,lh=20,secGap=12;
+  const H=Math.max(420,titleH+footH+rows*lh+secGap*lines.length+PAD*2);
+  const S2=2;
+  cv.width=W*S2;cv.height=H*S2;
+  ctx.scale(S2,S2);
+  /* bg */
+  ctx.fillStyle='#161311';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#c99a4e';ctx.lineWidth=2;ctx.strokeRect(6,6,W-12,H-12);
+  ctx.strokeStyle='rgba(201,154,78,.35)';ctx.lineWidth=1;ctx.strokeRect(12,12,W-24,H-24);
+  /* title */
+  const nm=S.curPreset?S.curPreset.name:'';
+  ctx.textBaseline='top';
+  ctx.fillStyle='#f0c36c';
+  ctx.font='700 26px "Microsoft YaHei",serif';
+  ctx.fillText(t('shareHead'),PAD,PAD);
+  ctx.fillStyle='#a89f8f';
+  ctx.font='14px "Microsoft YaHei",sans-serif';
+  const d=new Date();
+  ctx.fillText((nm?nm+' · ':'')+t('shareSub',{d:(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())}),PAD,PAD+40);
+  ctx.strokeStyle='rgba(201,154,78,.6)';ctx.beginPath();ctx.moveTo(PAD,PAD+66);ctx.lineTo(W-PAD,PAD+66);ctx.stroke();
+  /* sections */
+  let y=PAD+82;
+  blocks.forEach(function(bl){
+    ctx.fillStyle='#f0c36c';ctx.font='700 16px "Microsoft YaHei",sans-serif';
+    bl.h.forEach(function(r){ctx.fillText(r,PAD+10,y);y+=lh;});
+    ctx.fillStyle='#efe9dc';ctx.font='14px "Microsoft YaHei",sans-serif';
+    bl.b.forEach(function(r){ctx.fillText(r,PAD+10,y);y+=lh;});
+    y+=secGap;
+  });
+  ctx.fillStyle='#8d8474';ctx.font='12px "Microsoft YaHei",sans-serif';
+  ctx.fillText(t('shareFooter'),PAD,H-PAD-14);
+}
+function renderShareDlg(){
+  const ov=document.getElementById('shareDlg');if(!ov)return;
+  if(!S.shareDlg){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
+  const out=[];
+  out.push('<div class="picker-card share-card" role="document">');
+  out.push('<div class="picker-head"><h3>'+t('shareTitle')+'</h3><button type="button" class="btn sm" data-act="closeShare" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
+  out.push('<p class="share-hint">'+t('shareHint')+'</p>');
+  out.push('<div class="share-cv-wrap"><canvas id="shareCv" width="860" height="420"></canvas></div>');
+  out.push('<div class="share-act">'
+    +'<button type="button" class="btn sm" data-act="shareCopy">'+t('shareCopy')+'</button>'
+    +'<button type="button" class="btn sm" data-act="shareDownload">'+t('shareDl')+'</button>'
+    +'<button type="button" class="btn primary" data-act="shareOpenBili">'+t('shareOpen')+'</button>'
+    +'</div>');
+  out.push('</div>');
+  ov.innerHTML=out.join('');ov.hidden=false;syncScrollLock();
+  const cv=document.getElementById('shareCv');
+  if(cv)drawShareCard(cv);
+}
+function shareCopyText(){
+  const txt=S.shareDlg?S.shareDlg.text:'';
+  function done(){toast(t('shareCopied'));}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt,done);});}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){}
+  ta.remove();
+}
+function shareDownloadImg(){
+  const cv=document.getElementById('shareCv');if(!cv)return;
+  cv.toBlob(function(blob){
+    if(!blob)return;
+    const a=document.createElement('a');
+    const nm=S.curPreset&&S.curPreset.name?S.curPreset.name:'配装';
+    a.href=URL.createObjectURL(blob);
+    a.download='nrftw-分享-'+nm.replace(/[\\/:*?"<>|]/g,'_')+'.png';
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+    toast(t('shareSaved'));
+  },'image/png');
+}
+
 /* ==== 09_change_input.js ==== */
 document.addEventListener('input',function(ev){
   if(ev.target&&ev.target.id==='pickSearch'){
@@ -4190,9 +4434,18 @@ document.addEventListener('change',function(ev){
   }
 });
 
+document.addEventListener('change',function(ev){
+  const el=ev.target;
+  if(el&&el.id==='importFile'&&el.files&&el.files[0]){
+    importBuildFile(el.files[0]);
+    el.value='';
+  }
+});
+
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if(S.saveDlg){S.saveDlg=null;render();}
+    else if(S.shareDlg){S.shareDlg=null;render();}
     else if(S.aiDlg){S.aiDlg=null;render();}
     else if(S.aiCfgOpen){S.aiCfgOpen=false;S.aiCfg=null;render();}
     else if(S.picker)closePicker();
