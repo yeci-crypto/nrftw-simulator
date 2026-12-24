@@ -1108,7 +1108,7 @@ const ZH={
  saveFav:'★ 收藏', presetList:'配装列表', presetTitle:'配装列表',
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「★ 收藏」先弹出面板填写名称、说明与注意事项，再保存宝石镶嵌与符文技能搭配（存在浏览器本地）。',
  presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'挨打反击流 · 刺剑剑斗士：靠浴血 / 正面迎击 / 怒火攻心 / 旧账新算持续叠野蛮 · 狂怒 · 甲壳，心魔满层时爆发并获抗性窗口；越战越勇。',
- presetBuiltinNotes:'开局主动挨几下叠层 → 愤怒啸叫回血 → 闪现打击触发参差伤口泄嗜血；心魔期间硬拼不闪避；残血优先啸叫续航。续航靠 参差伤口嗜血窗口 + 愤怒啸叫 25% 治疗，戒指选 慰藉（获得可恢复生命 + 最大生命值）与 机缘（治疗效果增加）补强；护甲的恢复 / 移速词条为随机附魔，游戏内挑带词条的散件即可，不占用宝石位；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
+ presetBuiltinNotes:'开局主动挨几下叠层 → 愤怒啸叫回血 → 闪现打击触发参差伤口泄嗜血；心魔期间硬拼不闪避；残血优先啸叫续航。耐力方案：玉石指环（造成伤害时获得体力）+ 副手 陨石+头骨（耐力上限提高 +20~40），续航靠 参差伤口嗜血窗口 + 愤怒啸叫 25% 治疗 + 慰藉指环（可恢复生命 + 最大生命值）；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
  runeScopeFit:'适配当前', runeScopeCerim:'全部 Cerim', runeScopeAll:'全部技能',
  runeScopeHint:'默认只列当前职业 Cerim 与当前武器适配符文；切到「全部 Cerim / 全部技能」可跨职业挑选（如刺剑带闪现打击、愤怒啸叫）。',
  presetEmpty:'还没有收藏的配装：点标签栏右侧「★ 收藏」保存当前搭配。',
@@ -1934,7 +1934,7 @@ function builtinPresetData(){
   st.slots.legs=sl([g(9),g(12),g(9),g(13)]);     /* 失衡回耐 · 耐耗-10% */
   st.slots.hands=sl([g(10),g(13),g(11),g(18)]);  /* 受伤获耐 · 打断- */
   st.slots.head=sl([g(5),g(9),g(4),g(12)]);      /* 攻击耐耗- · 流血积累 */
-  st.slots.offhand={cap:2,gems:[g(14),g(17)]};   /* 专注消耗减少 */
+  st.slots.offhand={cap:2,gems:[g(16),g(19)]};   /* 陨石+头骨: 耐力上限提高 */
   function skillId(zh){let f=null;Object.keys(ATLAS_SKILLS).forEach(function(k){if(ATLAS_SKILLS[k].zh===zh)f=k;});return f;}
   function traitIdByZh(clsZh,trZh){
     for(let ci=0;ci<CLASSES.length;ci++){
@@ -1961,7 +1961,7 @@ function builtinPresetData(){
       hands:'Gauntlets Of Silence',
       legs:'Greaves Of Silence'
     },
-    rings:['Fierce Ring','Solace Ring','Serendipity Ring']
+    rings:['Fierce Ring','Jade Ring','Solace Ring']
   };
   return {v:1,ts:Date.now(),gems:{slots:st.slots},loadout:loadout};
 }
