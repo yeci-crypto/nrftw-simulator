@@ -862,9 +862,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .trait-sum-wrap .micro{margin-top:10px}
 
 /* 纸娃娃热点：孔对连接线（融合对金色实线 / 未融合灰色虚线） */
-.dot-link{display:inline-block;width:9px;height:2px;margin:0 1px;vertical-align:middle;background:rgba(255,255,255,.22);border-top:1px dashed rgba(255,255,255,.35);height:0}
-.dot-link.on{background:var(--gold);border:0;height:2px;box-shadow:0 0 5px rgba(240,195,108,.55)}
-.pf-cut{font:700 13px/1 var(--font-serif);color:var(--ink3);opacity:.75;margin-bottom:2px}
+.dot-link{display:inline-block;width:6px;height:2px;margin:0;vertical-align:middle;background:rgba(255,255,255,.22)}
+.dot-link.on{background:var(--gold);box-shadow:0 0 4px rgba(240,195,108,.55)}
+.hotspot .dot{width:10px;height:10px}
+.hotspot .hs-dots{gap:3px}
+.sock-pair.cut{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}
+.sock-pair.cut .pair-link{padding:0}
+.sock-pair.cut .pair-link::before{display:none}
 
 /* ===================== 手机自适应 ===================== */
 @media (max-width:640px){
@@ -1571,10 +1575,10 @@ function renderDoll(M){
     const fusN=(typeof S.fuse[s.key]==='number')?S.fuse[s.key]:Math.floor(sl.gems.length/2);
     const dots=sl.gems.map(function(g,i){
       const d=g?dotHtml(g.gem,'',gemName(g.gem)+' Lv.'+socketLv(g)):'<i class="dot empty"></i>';
-      /* 连接线：孔对之间；融合对金色实线，未融合灰色虚线 */
+      /* 连接线：仅融合对显示；被裁掉的对不显示连接符 */
       let link='';
-      if(i%2===0&&i+1<sl.gems.length){
-        link='<i class="dot-link'+((i>>1)<fusN?' on':'')+'"></i>';
+      if(i%2===0&&i+1<sl.gems.length&&(i>>1)<fusN){
+        link='<i class="dot-link on"></i>';
       }
       return d+link;
     }).join('');
@@ -1660,20 +1664,25 @@ function pairLinkHtml(sl,key,M,a){
       +'<div class="pf-hint">'+t('frevOpen')+'</div>'
       +'</button></div>';
   }
-  let hint=t('pairEmpty'), cut='';
+  let hint=t('pairEmpty'), body='';
   const fusN=(typeof S.fuse[key]==='number')?S.fuse[key]:Math.floor(sl.gems.length/2);
-  if((a>>1)>=fusN){hint=t('pairCut');cut='<div class="pf-cut">⤫</div>';}
-  else if(A&&B&&A.gem===B.gem)hint=t('pairSame');
+  if((a>>1)>=fusN){
+    /* 被融合数裁掉：连接隐藏，两孔贴近 */
+    return '<div class="pair-link none"></div>';
+  }
+  if(A&&B&&A.gem===B.gem)hint=t('pairSame');
   else if(A||B)hint=t('pairNeed');
-  return '<div class="pair-link"><button type="button" class="pair-fx idle" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'">'+cut+'<div class="pf-title">'+hint+'</div><div class="pf-hint">'+t('frevOpen')+'</div></button></div>';
+  return '<div class="pair-link"><button type="button" class="pair-fx idle" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'"><div class="pf-title">'+hint+'</div><div class="pf-hint">'+t('frevOpen')+'</div></button></div>';
 }
 
 function socketHtml(sl,M,key){
   const out=[], n=sl.gems.length;
   if(!n)return '<p class="empty">'+t('noSockets')+'</p>';
+  const fusN=(typeof S.fuse[key]==='number')?S.fuse[key]:Math.floor(n/2);
   for(let a=0;a<n;a+=2){
     if(a+1<n){
-      out.push('<div class="sock-pair">'+socketCardHtml(sl,a,M,key)+pairLinkHtml(sl,key,M,a)+socketCardHtml(sl,a+1,M,key)+'</div>');
+      const cut=(a>>1)>=fusN;
+      out.push('<div class="sock-pair'+(cut?' cut':'')+'">'+socketCardHtml(sl,a,M,key)+pairLinkHtml(sl,key,M,a)+socketCardHtml(sl,a+1,M,key)+'</div>');
     }else{
       out.push('<div class="sock-pair solo">'+socketCardHtml(sl,a,M,key)+'</div>');
     }
