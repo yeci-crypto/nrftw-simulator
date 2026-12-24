@@ -1073,7 +1073,7 @@ const ZH={
  dollHint:'点击部位切换镶嵌对象；墨底描金为当前选中。',
  lockedTag:'封存', fusTag:'融合 ×{n}', socketN:'{n} 孔', socketCount:'孔位 {n}',
  tabForge:'镶嵌模拟', tabReverse:'效果反推',
- singles:'单颗效果', fusions:'融合效果',
+ singles:'单颗效果', fusions:'融合效果', fusionCount:'融合 {n}', fusionHint:'上限为孔数的一半；未达上限的孔对只出单颗效果',
  singlesHint:'基础值 × 升华倍率 × 全身同种保留', fusionsHint:'相邻两孔成对融合（1+2、3+4），等级平均向下取整；连线中间为融合效果',
  gearSelWeapon:'武器选择', gearSelOff:'副手选择', gearSelArmor:'装备选择',
  gearPickWeapon:'选择具体武器', gearPickOff:'选择副手装备',
@@ -1229,7 +1229,7 @@ const EN={
  dollHint:'Click a slot to socket gems. Amber card = selected.',
  lockedTag:'Sealed', fusTag:'Fusion ×{n}', socketN:'{n} sockets', socketCount:'Sockets {n}',
  tabForge:'Socketing', tabReverse:'Reverse Lookup',
- singles:'Single Effects', fusions:'Fusion Effects',
+ singles:'Single Effects', fusions:'Fusion Effects', fusionCount:'Fusions {n}', fusionHint:'cap is half the socket count; socket pairs beyond it only provide single effects',
  singlesHint:'base × exalt multiplier × same-gem retention', fusionsHint:'adjacent pairs fuse (1+2, 3+4); level = floor(average); the effect sits on the connector line',
  gearSelWeapon:'Weapon', gearSelOff:'Offhand', gearSelArmor:'Equipment',
  gearPickWeapon:'Choose a weapon', gearPickOff:'Choose offhand gear',
@@ -1404,7 +1404,7 @@ function gemName(i){return LANG==='en'?G[i].en:G[i].name;}
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function mkSlot(cap){return {cap:cap,gems:new Array(cap).fill(null)};}
 function freshState(){
-  return {view:'doll',sel:'chest',flash:null,
+  return {view:'doll',sel:'chest',flash:null,fuse:{},
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
     picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,runeScope:'fit',shareDlg:null,prBusy:false,
@@ -1443,8 +1443,9 @@ function bodyModel(){
       lines.push({kind:'single',slot:sk,k:sock.gem,sock:sock,ex:ex,
         parts:[{m:0,x:singleX(sock,counts,ex),pct:e.curve.indexOf('%')>=0,sign:true,gd:false}]});
     });
-    /* sockets fuse in adjacent pairs: (1,2), (3,4) */
-    for(let a=0;a+1<gems.length;a+=2){
+    /* sockets fuse in adjacent pairs: (1,2), (3,4); count limited by S.fuse (default = all pairs) */
+    const fusN=(S.fuse&&typeof S.fuse[sk]==='number')?S.fuse[sk]:Math.floor(gems.length/2);
+    for(let a=0;a+1<gems.length&&(a>>1)<fusN;a+=2){
       const A=gems[a],B=gems[a+1];
       if(!A||!B||A.gem===B.gem)continue;
       const lv=Math.floor((socketLv(A)+socketLv(B))/2);
@@ -1815,6 +1816,12 @@ function renderForge(M){
   out.push('<button type="button" data-act="cap-" aria-label="minus"'+(sl.cap<=lim[0]?' disabled':'')+'>−</button>');
   out.push('<span>'+t('socketCount',{n:sl.cap})+'</span>');
   out.push('<button type="button" data-act="cap+" aria-label="plus"'+(sl.cap>=lim[1]?' disabled':'')+'>＋</button>');
+  const fmax=Math.floor(sl.cap/2);
+  const fn=(typeof S.fuse[key]==='number')?S.fuse[key]:fmax;
+  out.push('</div><div class="stepper" role="group">');
+  out.push('<button type="button" data-act="fus-" aria-label="minus"'+(fn<=0?' disabled':'')+'>−</button>');
+  out.push('<span>'+t('fusionCount',{n:fn})+'</span>');
+  out.push('<button type="button" data-act="fus+" aria-label="plus"'+(fn>=fmax?' disabled':'')+'>＋</button>');
   out.push('</div><button type="button" class="btn sm ghost" data-act="clearSlot">'+t('clearSlot')+'</button></div></div>');
   out.push(gearSelHtml());
   out.push('<div class="sockets">'+socketHtml(sl,M,key)+'</div>');
@@ -2138,6 +2145,18 @@ document.addEventListener('click',function(ev){
     if(n>sl.cap){for(let i=sl.cap;i<n;i++)sl.gems.push(null);}
     else if(n<sl.cap){sl.gems.length=n;}
     sl.cap=n;
+    /* 融合数上限随孔数变化 */
+    const fmax=Math.floor(n/2);
+    if(typeof S.fuse[S.sel]==='number'&&S.fuse[S.sel]>fmax)S.fuse[S.sel]=fmax;
+  }
+  else if(act==='fus+'||act==='fus-'){
+    const key=S.sel, sl=S.slots[key];
+    const fmax=Math.floor(sl.cap/2);
+    const cur=(typeof S.fuse[key]==='number')?S.fuse[key]:fmax;
+    const n=Math.max(0,Math.min(fmax,cur+(act==='fus+'?1:-1)));
+    if(n===fmax)delete S.fuse[key];else S.fuse[key]=n;
+    render();
+    return;
   }
   else if(act==='clearSlot'){S.slots[S.sel].gems=S.slots[S.sel].gems.map(function(){return null;});}
   else if(act==='rmGem'){S.slots[S.sel].gems[+el.dataset.i]=null;}
@@ -3858,7 +3877,7 @@ function nextPresetName(){
 function snapshotState(){
   return {
     v:1,ts:Date.now(),
-    gems:{slots:JSON.parse(JSON.stringify(S.slots))},
+    gems:{slots:JSON.parse(JSON.stringify(S.slots)),fuse:JSON.parse(JSON.stringify(S.fuse||{}))},
     loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts)),gear:JSON.parse(JSON.stringify(S.gear||{})),rings:S.rings.slice()}
   };
 }
@@ -3942,6 +3961,11 @@ function applyPresetObject(d){
         sl.gems.forEach(function(g){if(g){g.tier=(+g.tier===1)?1:0;g.ex=0;}});
       });
     }
+    S.fuse=(copy.gems.fuse&&typeof copy.gems.fuse==='object')?copy.gems.fuse:{};
+    Object.keys(S.fuse).forEach(function(k){
+      const sl=S.slots[k];
+      if(!sl||typeof S.fuse[k]!=='number'||S.fuse[k]<0||S.fuse[k]>Math.floor(sl.cap/2)||S.fuse[k]===Math.floor(sl.cap/2))delete S.fuse[k];
+    });
   }
   if(copy.loadout){
     const l=copy.loadout;
