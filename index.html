@@ -1119,6 +1119,7 @@ const ZH={
  aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（deepseek-flash）。',
  aiTest:'测试连接', aiTesting:'正在测试连接…', aiOk:'连接成功', aiFail:'连接失败', aiSave:'保存配置', aiClear:'清除配置',
  aiCfgSaved:'AI 配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 AI 配置。',
+ restored:'已恢复上次浏览的配装：{name}',
  aiReview:'AI 优化', aiReviewTip:'让 AI 分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好 AI 并测试连接',
  aiDlgTitle:'AI 优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
  saveDlgTitle:'收藏配装', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
@@ -1270,6 +1271,7 @@ const EN={
  aiCfgNeed:'Please fill in the DeepSeek API Key first.',
  aiTest:'Test connection', aiTesting:'Testing connection…', aiOk:'Connection OK', aiFail:'Connection failed', aiSave:'Save config', aiClear:'Clear config',
  aiCfgSaved:'AI config saved; click Test Connection to verify.', aiCfgCleared:'AI config cleared.',
+ restored:'Restored the last viewed build: {name}',
  aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected (deepseek-flash).',
  aiReview:'AI Review', aiReviewTip:'Let the AI review the current loadout and suggest optimizations', aiReviewDisabled:'Configure the AI (top-right Config) and test the connection first',
  aiDlgTitle:'AI Suggestions', aiBusy:'Asking the model to review the current loadout…', aiClose:'Close', aiRegen:'Regenerate',
@@ -1633,14 +1635,24 @@ function gearDispZh(en){
 }
 
 function gearSelWeaponHtml(){
-  const cur=S.gear.weapon, on=!!cur;
-  if(on){
-    const w=WEAPON_ITEM_BY_EN[cur];
+  const cur=S.gear.weapon;
+  const w=cur?WEAPON_ITEM_BY_EN[cur]:null;
+  if(w){
     return '<div class="gear-cur">'
       +'<button type="button" class="bind-slot gear filled on" data-act="openWeaponItem">'
       +'<span class="bs-no">'+t('mainWeapon')+' · '+t('armorTag')+'</span>'
       +'<span class="bs-name">'+weaponIconHtml(S.mainW)+'<span>'+escHtml(itemZh(w))+'</span></span>'
       +'<span class="bs-sub">'+escHtml(wName(S.mainW)+' · '+(w.h?t('h2h'):t('h1h'))+' · '+itemBrief(w))+'</span>'
+      +'</button>'
+      +'<button type="button" class="btn sm ghost" data-act="clearWeaponItem">'+t('armorClear')+'</button>'
+      +'</div>';
+  }
+  if(cur){
+    return '<div class="gear-cur">'
+      +'<button type="button" class="bind-slot gear filled on" data-act="openWeaponItem">'
+      +'<span class="bs-no">'+t('mainWeapon')+' · '+t('armorTag')+'</span>'
+      +'<span class="bs-name">'+weaponIconHtml(S.mainW)+'<span>'+escHtml(gearDispZh(cur))+'</span></span>'
+      +'<span class="bs-sub">'+escHtml(wName(S.mainW)+' · '+t('armorUnknown'))+'</span>'
       +'</button>'
       +'<button type="button" class="btn sm ghost" data-act="clearWeaponItem">'+t('armorClear')+'</button>'
       +'</div>';
@@ -1660,12 +1672,13 @@ function gearSelOffHtml(){
   if(cur){
     const isTrk=!!TRINKET_ITEM_BY_EN[cur];
     const it=SHIELD_ITEM_BY_EN[cur]||TRINKET_ITEM_BY_EN[cur];
-    const icon=isTrk?'':weaponIconHtml(+S.offW||0);
-    const sub=(isTrk?(itemBrief(it)||t('trkTag')):((itemBrief(it)?itemBrief(it)+' · ':'')+wName(+S.offW)));
+    const icon=isTrk?'':(S.offW?weaponIconHtml(+S.offW||0):'');
+    const known=!!it;
+    const sub=known?((isTrk?(itemBrief(it)||t('trkTag')):((itemBrief(it)?itemBrief(it)+' · ':'')+wName(+S.offW)))):(gearDispZh(cur)+' · '+t('armorUnknown'));
     return '<div class="gear-cur">'
       +'<button type="button" class="bind-slot gear filled on" data-act="openOffItem">'
       +'<span class="bs-no">'+t('offhandPick')+' · '+t('armorTag')+'</span>'
-      +'<span class="bs-name">'+icon+'<span>'+escHtml(itemZh(it))+'</span></span>'
+      +'<span class="bs-name">'+icon+'<span>'+escHtml(known?itemZh(it):gearDispZh(cur))+'</span></span>'
       +'<span class="bs-sub">'+escHtml(sub)+'</span>'
       +'</button>'
       +'<button type="button" class="btn sm ghost" data-act="clearOffItem">'+t('armorClear')+'</button>'
@@ -1685,7 +1698,7 @@ function gearSelArmorHtml(key){
     return '<div class="gear-cur">'
       +'<button type="button" class="bind-slot gear filled on" data-act="openArmor" title="'+escAttr(t('armorOpen'))+'">'
       +'<span class="bs-no">'+slotName(key)+' · '+t('armorTag')+'</span>'
-      +'<span class="bs-name"><span>'+escHtml(itemZh(info))+'</span></span>'
+      +'<span class="bs-name"><span>'+escHtml(info?itemZh(info):gearDispZh(cur))+'</span></span>'
       +'<span class="bs-sub">'+escHtml((info?armorMatName(info.m)+' · ':'')+itemBrief(info))+'</span>'
       +'</button>'
       +'<button type="button" class="btn sm ghost" data-act="clearGear">'+t('armorClear')+'</button>'
@@ -1718,7 +1731,7 @@ function ringSlotHtml(i){
   if(n){
     return '<div class="ring-slot filled"><button type="button" class="bind-slot gear filled on" data-act="openRing" data-i="'+i+'">'
       +'<span class="bs-no">'+t('ringSlotN',{n:i+1})+'</span>'
-      +'<span class="bs-name"><span>'+escHtml(itemZh(info))+'</span></span>'
+      +'<span class="bs-name"><span>'+escHtml(info?itemZh(info):n)+'</span></span>'
       +'<span class="bs-sub">'+escHtml(itemBrief(info))+(info&&info.u?' <span class="pr-tag gold">'+t('ringUnique')+'</span>':'')+'</span>'
       +'</button><button type="button" class="bs-x" data-act="rmRing" data-i="'+i+'" aria-label="remove">✕</button></div>';
   }
@@ -1901,6 +1914,7 @@ function render(){
     pb.disabled=!ok||!!S.prBusy;
     pb.title=ok?(S.prBusy?t('prBusyTip'):t('prTip',{owner:GH_OWNER,repo:GH_REPO})):t('prNeedCfg');
   }
+  saveLast();
 }
 
 function builtinPresetData(){
@@ -3947,6 +3961,33 @@ function toast(msg){
   _toastTimer=setTimeout(function(){el.hidden=true;},2200);
 }
 
+/* remember the build being viewed across page reloads */
+const LAST_KEY='wckd_last_v1';
+function saveLast(){
+  try{
+    const snap=snapshotState();
+    const meta=S.curPreset?{name:S.curPreset.name,desc:S.curPreset.desc||'',notes:S.curPreset.notes||'',tag:S.curPreset.tag||''}:null;
+    window.localStorage.setItem(LAST_KEY,JSON.stringify({v:1,data:{gems:snap.gems,loadout:snap.loadout},meta:meta}));
+  }catch(e){}
+}
+function loadLastOrBuiltin(){
+  let ok=false;
+  try{
+    const raw=window.localStorage.getItem(LAST_KEY);
+    if(raw){
+      const d=JSON.parse(raw);
+      if(d&&d.data&&d.data.gems&&d.data.gems.slots&&d.data.loadout){
+        applyPresetObject(d.data);
+        const m=d.meta||{};
+        S.curPreset=m.name?{id:null,name:m.name,desc:m.desc||'',notes:m.notes||'',tag:m.tag||''}:null;
+        ok=true;
+        toast(t('restored',{name:m.name||t('importName')}));
+      }
+    }
+  }catch(e){}
+  if(!ok)loadBuiltin();
+}
+
 /* ==== 08k_ai.js ==== */
 /* AI advisor: DeepSeek official API (deepseek-flash), only the API key is configurable */
 const AI_KEY='wckd_ai_cfg_v1';
@@ -4522,6 +4563,7 @@ document.addEventListener('keydown',function(ev){
   }
 });
 
+loadLastOrBuiltin();
 render();
 
 })();
