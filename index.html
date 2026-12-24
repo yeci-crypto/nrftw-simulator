@@ -75,8 +75,6 @@ h3{font:700 14px/1.4 var(--font-serif);letter-spacing:.8px;margin:0 0 6px}
 .lo{fill:none;stroke:#b08a48;stroke-width:15;stroke-linecap:round}
 .arm-u{fill:none;stroke:#b08a48;stroke-width:24;stroke-linecap:round}
 .arm-ui{fill:none;stroke:#f9f0dc;stroke-width:18;stroke-linecap:round}
-.arm-f{fill:none;stroke:#b08a48;stroke-width:17;stroke-linecap:round}
-.arm-fi{fill:none;stroke:#f9f0dc;stroke-width:12;stroke-linecap:round}
 .li{fill:none;stroke:#f9f0dc;stroke-width:12;stroke-linecap:round}
 .aura{fill:none;stroke:#d8be8c;stroke-width:1;stroke-dasharray:2 7}
 .glyph{opacity:.85}
@@ -591,9 +589,7 @@ h2,h3{color:#f7f2e8}
 .ln{stroke:#e6bd74}
 .lo{stroke:rgba(230,189,116,.22)}
 .arm-u{stroke:rgba(230,189,116,.22)}
-.arm-f{stroke:rgba(230,189,116,.22)}
 .arm-ui{stroke:rgba(8,10,14,.92)}
-.arm-fi{stroke:rgba(8,10,14,.92)}
 .li{stroke:rgba(8,10,14,.92)}
 .aura{stroke:rgba(240,195,108,.4)}
 .hotspot{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);
@@ -931,6 +927,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 }
 .tabs-bar .btn.icon-btn:active{background:rgba(255,255,255,.16);transform:translateY(0)}
 .tabs-bar .btn.icon-btn:disabled{opacity:.35}
+.tabs-bar .btn.icon-btn svg,.mast-actions .btn.icon-btn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* 图标按钮间隔统一 1.5px；整排骑在标签分界线上 */
 .tabs-bar{gap:1.5px !important}
 .tabs-bar .top-tabs{gap:1.5px}
@@ -964,8 +961,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
   </nav>
   <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
-  <button type="button" class="btn ghost icon-btn" id="saveCurBtn" data-act="saveCurPreset" data-tip="saveBtn" title="保存" hidden>💾</button>
-  <button type="button" class="btn ghost icon-btn" data-act="forkPreset" data-tip="forkBtn" title="继承">⎘</button>
+  <button type="button" class="btn ghost icon-btn" id="saveCurBtn" data-act="saveCurPreset" data-tip="saveBtn" title="保存" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button>
+  <button type="button" class="btn ghost icon-btn" data-act="forkPreset" data-tip="forkBtn" title="继承"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
   <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </div>
@@ -980,16 +977,12 @@ html.modal-open,html.modal-open body{overflow:hidden}
         <circle class="aura" cx="160" cy="262" r="206"/>
         <path class="lo" d="M144 250 C137 300 137 360 138 462 M176 250 C183 300 183 360 182 462"/>
         <path class="li" d="M144 250 C137 300 137 360 138 462 M176 250 C183 300 183 360 182 462"/>
-        <path class="arm-u" d="M108 124 C100 160 94 198 96 232"/>
-        <path class="arm-ui" d="M108 124 C100 160 94 198 96 232"/>
-        <path class="arm-u" d="M212 124 C220 160 226 198 224 232"/>
-        <path class="arm-ui" d="M212 124 C220 160 226 198 224 232"/>
-        <path class="arm-f" d="M96 232 C84 264 68 294 58 317"/>
-        <path class="arm-fi" d="M96 232 C84 264 68 294 58 317"/>
-        <path class="arm-f" d="M224 232 C236 264 252 294 262 317"/>
-        <path class="arm-fi" d="M224 232 C236 264 252 294 262 317"/>
+        <path class="arm-u" d="M108 124 C100 180 74 270 58 346"/>
+        <path class="arm-ui" d="M108 124 C100 180 74 270 58 346"/>
+        <path class="arm-u" d="M212 124 C220 180 246 270 262 346"/>
+        <path class="arm-ui" d="M212 124 C220 180 246 270 262 346"/>
         <path class="bp" d="M100 118 Q160 92 220 118 L197 240 Q160 256 123 240 Z"/>
-        <circle class="bp" cx="58" cy="317" r="8"/><circle class="bp" cx="262" cy="317" r="8"/>
+        <circle class="bp" cx="58" cy="346" r="8"/><circle class="bp" cx="262" cy="346" r="8"/>
         <ellipse class="bp" cx="160" cy="52" rx="25" ry="30"/>
         <path class="ln thin" d="M149 82 V100 M171 82 V100 M160 102 V240 M124 198 Q160 208 196 198 M123 238 H197 M137 46 Q160 40 183 46"/>
         <path class="ln" d="M126 470 H150 M170 470 H194"/>
