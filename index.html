@@ -832,6 +832,16 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .ai-busy{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13px;padding:4px 0}
 .ai-busy::before{content:'';width:14px;height:14px;flex:none;border:2px solid rgba(240,195,108,.3);border-top-color:var(--gold2);border-radius:50%;animation:aispin 1s linear infinite}
 @keyframes aispin{to{transform:rotate(360deg)}}
+
+/* 装备部位选择（宝石融合页底部） */
+.gear-pick{margin-top:2px}
+.bind-slot.gear.gchip{min-height:46px}
+.gchip .gchip-cnt{font:700 12.5px/1.4 var(--font-serif);color:#f7f2e8}
+.gchip .bs-name img,.gchip .bs-name svg{flex:none}
+.gchip.on{background:linear-gradient(180deg,#f9dd98,#dba650);border-color:#ffe8b0}
+.gchip.on .bs-no{color:#5a3d0e}
+.gchip.on .bs-name,.gchip.on .gchip-cnt{color:#1b1206}
+.gchip.on .bs-name img,.gchip.on .bs-name svg{filter:brightness(.75) saturate(.85)}
 </style>
 </head>
 <body>
@@ -1009,6 +1019,7 @@ const ZH={
  tabForge:'镶嵌模拟', tabReverse:'效果反推',
  singles:'单颗效果', fusions:'融合效果',
  singlesHint:'基础值 × 升华倍率 × 全身同种保留', fusionsHint:'相邻两孔成对融合（1+2、3+4），等级平均向下取整；连线中间为融合效果',
+ gearPick:'装备部位', gearPickHint:'点击切换当前镶嵌对象', gemIn:'宝石 {n}/{m}',
  pairEmpty:'两颗相邻宝石融合', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
  noGem:'本部位尚未镶嵌宝石，从上方选择一颗开始。',
  noFusion:'融合需同件装备内两颗不同种宝石。',
@@ -1134,6 +1145,7 @@ const EN={
  tabForge:'Socketing', tabReverse:'Reverse Lookup',
  singles:'Single Effects', fusions:'Fusion Effects',
  singlesHint:'base × exalt multiplier × same-gem retention', fusionsHint:'adjacent pairs fuse (1+2, 3+4); level = floor(average); the effect sits on the connector line',
+ gearPick:'Equipment', gearPickHint:'click to switch socketing target', gemIn:'Gems {n}/{m}',
  pairEmpty:'two adjacent gems fuse here', pairSame:'same gem type does not fuse', pairNeed:'swap in a different gem to fuse',
  noGem:'No gems in this slot yet. Pick one from above to begin.',
  noFusion:'Fusion needs two different gem types in the same item.',
@@ -1515,6 +1527,25 @@ function socketHtml(sl,M,key){
 }
 
 /* ==== 05d_forge.js ==== */
+var GEAR_PICK_KEYS=['weapon','offhand','head','chest','hands','legs'];
+
+function gearChipHtml(key){
+  const sl=S.slots[key], on=S.sel===key;
+  let name='';
+  if(key==='weapon')name=weaponIconHtml(S.mainW)+'<span>'+escHtml(wName(S.mainW))+'</span>';
+  else if(key==='offhand'){
+    const ow=+S.offW;
+    name=ow?(weaponIconHtml(ow)+'<span>'+escHtml(wName(ow))+'</span>'):'<span>'+escHtml(t('offNone'))+'</span>';
+  }else{
+    const n=sl.gems.filter(Boolean).length;
+    name='<span class="gchip-cnt">'+t('gemIn',{n:n,m:sl.cap})+'</span>';
+  }
+  return '<button type="button" class="bind-slot gear gchip'+(on?' on':'')+'" data-act="pickGear" data-k="'+key+'">'
+    +'<span class="bs-no">'+slotName(key)+'</span>'
+    +'<span class="bs-name">'+name+'</span>'
+    +'</button>';
+}
+
 function renderForge(M){
   const key=S.sel, sl=S.slots[key];
   const fl=S.flash; S.flash=null;
@@ -1540,6 +1571,10 @@ function renderForge(M){
     +'<span class="fx-hint">'+t('singlesHint')+'</span></h3>');
   if(singles.length)out.push(singles.map(function(l){return singleRowHtml(l,M.counts);}).join(''));
   else out.push('<p class="empty">'+(dkeys.length?'—':t('noGem'))+'</p>');
+  out.push('</div>');
+
+  out.push('<div class="fx-col"><h3>'+t('gearPick')+' <span class="fx-hint">'+t('gearPickHint')+'</span></h3>');
+  out.push('<div class="slots-row c3 gear-pick">'+GEAR_PICK_KEYS.map(function(k){return gearChipHtml(k);}).join('')+'</div>');
   out.push('</div>');
 
   $('#forge').innerHTML=out.join('');
@@ -1750,6 +1785,7 @@ document.addEventListener('click',function(ev){
   else if(act==='aiReview'){openAIReview();return;}
   else if(act==='aiRegen'){openAIReview();return;}
   else if(act==='closeAIDlg'){S.aiDlg=null;render();return;}
+  else if(act==='pickGear'){S.sel=el.dataset.k;render();return;}
   else if(act==='cancelSave'){S.saveDlg=null;render();return;}
   else if(act==='loadPreset'){loadPreset(el.dataset.id);return;}
   else if(act==='rmPreset'){deletePreset(el.dataset.id);return;}
@@ -2217,10 +2253,9 @@ function renderTraits(){
   const out=[];
   out.push('<div class="panel-head"><h2>'+t('traitsTitle')+'</h2>');
   out.push('<div class="sum-stats">'+t('loadoutStats2',{w:wName(S.mainW),cls:clsName(c),r:nR,rm:6,tr:nT,tm:TRAIT_TOTAL})+'</div></div>');
-  out.push('<p class="build-note">'+t('traitsNote')+'</p>');
   out.push('<div class="bind-grid"><div class="bind-left">');
 
-  out.push('<h3>'+t('weaponBind')+' <span class="fx-hint">'+t('weaponBindHint')+'</span></h3>');
+  out.push('<h3>'+t('weaponBind')+'</h3>');
   out.push('<div class="slots-row c2 gear-row">'+gearSlotHtml('main')+gearSlotHtml('off')+'</div>');
   if(cands.length>1){
     out.push('<div class="cls-cast"><span class="lo-label">'+t('openWeaponCls')+'</span><div class="tb-list">');
@@ -2229,7 +2264,6 @@ function renderTraits(){
     });
     out.push('</div></div>');
   }
-  out.push('<p class="micro">'+(isTwoH(S.mainW)?t('sealed2h'):t('offNote'))+'</p>');
 
   out.push('<h3>'+t('mainSlots')+' <span class="fx-hint">'+t('mainSlotsHint')+'</span></h3><div class="slots-row c4">');
   for(let i=0;i<MAIN_MAX;i++)out.push(runeSlotHtml('main',i));
