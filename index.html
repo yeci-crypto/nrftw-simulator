@@ -867,6 +867,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .share-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .sum-gear-h{margin-top:22px}
 .trait-sum-wrap{margin-top:6px;border-top:2px solid rgba(255,255,255,.14);padding-top:14px}
+.bs-desc{display:block;font-size:11px;line-height:1.55;color:var(--ink3);margin-top:4px;text-align:left;overflow-wrap:anywhere}
 .trait-sum-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .trait-sum-wrap .sum-head{margin-bottom:8px}
 .trait-sum-wrap .micro{margin-top:10px}
@@ -1254,7 +1255,7 @@ const ZH={
   +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的卡片即可打开反推选择器：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 Lv.1）。分类由效果标题语义判定，仅供查找。</li>'
   +'<li><b>模拟假设（非图鉴原文）</b>：图鉴不提供各装备实际孔位数，本模拟器默认主手 4 孔、副手 2 孔（各部位均可调 1–4 孔，副手 1–3 孔）；纸娃娃已移除单手 / 双手切换，六个部位始终全部生效。同一件装备的孔位按相邻两孔成对融合（1+2、3+4；四孔即两次融合，单数末尾一孔不融合），每对放两颗不同种宝石触发一条融合效果，且与单颗效果并存累加。以上为模拟口径，用于估算与对比。</li>'
   +'<li><b>职业与特质数据</b>：取自 WCKD 职业图鉴 BUILD 36880 —— 24 个职业、每职业 16 条特质（阶级 T1–T4、费用与进攻 / 防御 / 辅助 / 升华分类）、职业专属 Cerim 技能与 221 条符文（中英文名称与说明、适配武器）。机制据 Wiki（Development Insights / 2025-11 Q&amp;A）：职业由当前武器原型决定、无锁定；升级职业解锁特质，可跨职业自由混用。</li>'
-  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 右侧为搭配汇总（武器与职业、已激活符文 / 技能、已激活特质）及名词解释。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。「核心」面板（右下）暂未实现，点击提示占位。</li>'
+  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。「核心」面板（右下）暂未实现，点击提示占位。</li>'
   +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
@@ -3502,7 +3503,7 @@ function runeSlotHtml(side,i){
   const no=(side==='main'?t('mainTag'):t('offTag'))+' '+(i+1);
   if(side==='off'&&!offEnabled())return '<div class="bind-slot off-disabled"><span class="bs-no">'+no+'</span><span class="bs-empty">'+t('offDisabled')+'</span></div>';
   if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-no">'+no+'</span><span class="bs-empty">'+(side==='main'?t('slotEmptyRune'):t('slotEmptyOff'))+'</span></button>';
-  return '<div class="bind-slot filled"><button type="button" class="bs-main" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-no">'+no+'</span><span class="bs-name">'+abilityIconHtml(id)+'<span>'+escHtml(abName(id))+'</span></span><span class="bs-sub">'+escHtml(abLabel(id)+(ABILITY[id].cost?' · '+skillCostTxt(ABILITY[id].cost):''))+'</span></button><button type="button" class="bs-x" data-act="rmSlot" data-kind="'+side+'" data-i="'+i+'" aria-label="remove">✕</button></div>';
+  return '<div class="bind-slot filled"><button type="button" class="bs-main" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-no">'+no+'</span><span class="bs-name">'+abilityIconHtml(id)+'<span>'+escHtml(abName(id))+'</span></span><span class="bs-sub">'+escHtml(abLabel(id)+(ABILITY[id].cost?' · '+skillCostTxt(ABILITY[id].cost):''))+'</span><span class="bs-desc">'+hl(abDesc(id))+'</span></button><button type="button" class="bs-x" data-act="rmSlot" data-kind="'+side+'" data-i="'+i+'" aria-label="remove">✕</button></div>';
 }
 
 function traitSlotHtml(grp,i){
@@ -3511,7 +3512,7 @@ function traitSlotHtml(grp,i){
   if(!id)return '<button type="button" class="trait-slot empty" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="ts-no">'+no+'</span><span class="bs-empty">'+t('slotEmptyTrait')+'</span></button>';
   const p=parseTrait(id), ci=p[0], ti=p[1], tr=CLASSES[ci]&&CLASSES[ci].traits[ti];
   if(!tr)return '';
-  return '<div class="trait-slot filled"><button type="button" class="bs-main" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="ts-no">'+no+'</span><span class="bs-name">'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></span><span class="bs-sub">'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</span></button><button type="button" class="bs-x" data-act="rmSlot" data-kind="t-'+grp+'" data-i="'+i+'" aria-label="remove">✕</button></div>';
+  return '<div class="trait-slot filled"><button type="button" class="bs-main" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="ts-no">'+no+'</span><span class="bs-name">'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></span><span class="bs-sub">'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</span><span class="bs-desc">'+hl(traitDesc(ci,ti))+'</span></button><button type="button" class="bs-x" data-act="rmSlot" data-kind="t-'+grp+'" data-i="'+i+'" aria-label="remove">✕</button></div>';
 }
 
 function renderTraits(){
@@ -3537,7 +3538,6 @@ function renderTraits(){
     out.push('</div></div>');
   });
 
-  out.push(summaryHtml());
   $('#build').innerHTML=out.join('');
 }
 
