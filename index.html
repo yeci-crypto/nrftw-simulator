@@ -1182,7 +1182,7 @@ const ZH={
  tabDoll:'装备', tabTraits:'特质',
  saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
  saveBtn:'保存', forkBtn:'继承',
- presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」把当前改动写回配装（仅有改动时出现），「⎘ 继承」以当前搭配创建一个新配装；配装以内部 UUID 标识、不允许重名（存在浏览器本地）。',
+ presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部 UUID 标识、不允许重名（存在浏览器本地）。',
  presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'高频流血刺剑流 · 剑斗士：主动挨打叠野蛮 · 狂怒 · 甲壳；耐力保持半管以下吃常驻增伤，双流血积累放血磨血；心魔满层爆发并获 20% 减伤窗口，越战越勇。',
  presetBuiltinNotes:'输出手法：开局主动挨几下叠层 → 闪现打击起手触发参差伤口的嗜血窗口 → 高频普攻泄嗜血并上流血（双流血积累让 DOT 叠得更快）；耐力刻意保持半管以下吃增伤，回耐靠 攻击（玉石指环）/ 受击（副手+手部）/ 击杀（头盔）/ 失衡（腿部）四路被动，不用刻意省；心魔满层窗口硬拼不闪避；残血用愤怒啸叫（25% 治疗）或副手「治疗」回血。副手符文：治疗（回复 25% 最大生命）+ 投掷（掷矛补远程）。戒指：凶猛（输出）· 玉石（攻击回体）· 慰藉（可恢复生命）。护甲：镀金长矛手板甲套（治疗 + 近战伤害主题，放大啸叫/副手治疗效果；护甲 44 接近寂静套）；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
  presetBrute:'暴力推进流', presetBruteDesc:'蓄力爆发流 · 骑士大剑：输出靠蓄力「推进」单发大伤害（挨打转增伤）+ 大剑高韧伤速推失衡接失衡暴伤；保命靠积怨掉血回体、负伤野兽受伤转回复 + 韧防，心魔满层增伤减伤窗口；参差伤口让推进后的普攻吸血。',
@@ -1260,7 +1260,7 @@ const ZH={
   +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
-  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重），「💾 保存」把当前改动写回当前配装（仅有改动时按钮才出现；名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
+  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
   +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
   +'</ul>'
 };
@@ -1337,7 +1337,7 @@ const EN={
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
  tabDoll:'Gear', tabTraits:'Traits',
  saveFav:'Favorite', saveBtn:'Save', forkBtn:'Inherit', presetList:'Loadouts', presetTitle:'Loadouts',
- presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); 💾 Save writes your changes back to the loadout (shown only when modified), ⎘ Inherit creates a new loadout from the current build; loadouts are identified by an internal UUID and names must be unique (stored in browser storage).',
+ presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); 💾 Save stores the current build — it appears after New / Inherit / Import (saved as a new loadout when there is no matching record) and whenever there are changes; ⎘ Inherit creates a new loadout from the current build; built-ins are read-only (Inherit only); loadouts are identified by an internal UUID and names must be unique (stored in browser storage).',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Fast-hitting bleed rapier · Fencer: take hits on purpose to stack Savagery / Fervor / Carapace; keep stamina under half for the standing damage bonus, double bleed buildup grinds enemies down; Heart Demon full-stack burst with a 20% mitigation window.',
  presetBuiltinNotes:'Rotation: take a few hits to stack → open with Blink Strike to trigger the Jagged Wound bloodlust window → fast normal attacks to dump Bloodlust and apply bleed (double buildup stacks the DOT faster); deliberately keep stamina below half for the damage bonus — regen comes from attacking (Jade Ring), being hit (offhand+hands), kills (helm) and staggers (legs), so no need to hoard; trade blows during Heart Demon without dodging; heal with Wrathful Scream (25%) or the offhand Heal when low. Offhand runes: Heal + Throw. Rings: Fierce / Jade / Solace. Armor: Gilded Spearman plate (Healing + Melee Damage theme, amplifies Scream/offhand Heal; armor 44 close to Silence); gems stored at Lv.21, flip per socket to Lv.1.',
  presetBrute:'Brute Charger', presetBruteDesc:'Charged burst · Knight greatsword: damage from charged Push hits (turn damage taken into damage dealt) + high poise damage to stagger fast and cash in stagger crits; sustain from Accumulated Grudge (HP loss to stamina), Wounded Beast (damage taken becomes recoverable life, +poise) and the Heart Demon full-stack window; Jagged Wound makes post-push normal attacks lifesteal.',
@@ -2117,7 +2117,7 @@ function loadBuiltin(bi){
   bi=bi||0;
   applyPresetObject(builtinPresetData(bi));
   /* built-ins are read-only templates: no uuid in PRESETS → Save hidden, only Inherit allowed */
-  S.curPreset={uuid:'builtin'+bi,name:t(bi===1?'presetBrute':'presetBuiltin'),tag:t('presetBuiltinTag'),desc:t(bi===1?'presetBruteDesc':'presetBuiltinDesc'),notes:t(bi===1?'presetBruteNotes':'presetBuiltinNotes')};
+  S.curPreset={uuid:'builtin'+bi,builtin:true,name:t(bi===1?'presetBrute':'presetBuiltin'),tag:t('presetBuiltinTag'),desc:t(bi===1?'presetBruteDesc':'presetBuiltinDesc'),notes:t(bi===1?'presetBruteNotes':'presetBuiltinNotes')};
   setPresetBase();
   S.saveDlg=null;S.presetOpen=false;
   render();
@@ -3960,8 +3960,14 @@ function stateFingerprint(){
 }
 function setPresetBase(){S.presetBase=stateFingerprint();}
 function canSaveCur(){
-  return !!(S.curPreset&&S.curPreset.uuid&&findPreset(S.curPreset.uuid)
-    &&typeof S.presetBase==='string'&&stateFingerprint()!==S.presetBase);
+  /* blank / new build (新建): offer Save-as-new */
+  if(!S.curPreset)return true;
+  /* built-ins are read-only templates: Inherit only, never Save */
+  if(S.curPreset.builtin)return false;
+  /* unnamed (imported) or stale current: offer Save-as-new */
+  if(!S.curPreset.uuid||!findPreset(S.curPreset.uuid))return true;
+  /* forked / just-inherited counts as changed (base=null) until explicitly saved */
+  return typeof S.presetBase!=='string'||stateFingerprint()!==S.presetBase;
 }
 function nameTaken(name,exceptUuid){
   return PRESETS.some(function(p){return p.uuid!==exceptUuid&&p.name===name;});
@@ -3983,7 +3989,7 @@ function openSaveDlg(){
   const c=S.curPreset||{};
   const p=c.uuid?findPreset(c.uuid):null;
   S.picker=null;S.presetOpen=false;
-  S.saveDlg={mode:'save',uuid:p?p.uuid:null,name:p?p.name:nextPresetName(),desc:p?(p.desc||''):'',notes:p?(p.notes||''):'',err:''};
+  S.saveDlg={mode:'save',uuid:p?p.uuid:null,name:p?p.name:(c.name||nextPresetName()),desc:p?(p.desc||''):(c.desc||''),notes:p?(p.notes||''):(c.notes||''),err:''};
   render();
   const inp=document.getElementById('svName');
   if(inp){inp.focus();if(inp.select)inp.select();}
@@ -4016,11 +4022,18 @@ function confirmSaveDlg(){
     toast(t('presetMetaSaved',{name:p.name}));
     return;
   }
-  /* mode 'save' */
-  const p=(S.curPreset&&S.curPreset.uuid)?findPreset(S.curPreset.uuid):null;
-  if(!p){S.saveDlg=null;render();return;}
-  p.name=name;p.desc=String(d.desc||'').trim();p.notes=String(d.notes||'').trim();
-  const snap=snapshotState();p.data=snap;p.ts=snap.ts;
+  /* mode 'save': update the current record, or create one when there is none (新建 / imported) */
+  const cur=(S.curPreset&&S.curPreset.uuid)?findPreset(S.curPreset.uuid):null;
+  const snap=snapshotState();
+  let p=cur;
+  if(!p){
+    p={uuid:genUuid(),name:name,ts:snap.ts,desc:'',notes:'',data:snap};
+    PRESETS.push(p);
+  }else{
+    p.name=name;p.ts=snap.ts;
+  }
+  p.desc=String(d.desc||'').trim();p.notes=String(d.notes||'').trim();
+  p.data=snap;
   persistPresets();
   S.curPreset={uuid:p.uuid,name:p.name,desc:p.desc,notes:p.notes};
   setPresetBase();
@@ -4040,7 +4053,8 @@ function forkPreset(){
   persistPresets();
   S.saveDlg=null;S.presetOpen=false;
   S.curPreset={uuid:rec.uuid,name:rec.name,desc:rec.desc,notes:rec.notes};
-  setPresetBase();
+  /* inheriting counts as a change: Save stays visible until explicitly saved */
+  S.presetBase=null;
   render();
   toast(t('presetForked',{name:rec.name}));
 }
@@ -4230,7 +4244,7 @@ function loadLastOrBuiltin(){
         applyPresetObject(d.data);
         const m=d.meta||{};
         const uuid=(m.uuid&&findPreset(m.uuid))?m.uuid:null;
-        S.curPreset=m.name?{uuid:uuid,name:m.name,desc:m.desc||'',notes:m.notes||'',tag:m.tag||''}:null;
+        S.curPreset=m.name?{uuid:uuid,builtin:!!m.tag,name:m.name,desc:m.desc||'',notes:m.notes||'',tag:m.tag||''}:null;
         setPresetBase();
         ok=true;
         toast(t('restored',{name:m.name||t('importName')}));
