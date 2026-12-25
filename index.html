@@ -392,6 +392,9 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 .slots-row{display:grid;gap:6px;margin:2px 0 10px}
 .slots-row.c4,.slots-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .slots-row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slots-row.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.core-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.core-over{margin:4px 0 10px;padding:7px 10px;border:1px solid var(--red2);color:var(--red2);font-weight:700;font-size:12.5px}
 .bind-slot,.trait-slot{position:relative;display:flex;align-items:stretch;border:1px solid var(--line2);background:var(--card);min-height:52px;min-width:0}
 .bind-slot.empty,.trait-slot.empty{appearance:none;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;border-style:dashed;background:var(--panel2);padding:5px 8px;cursor:pointer;color:var(--ink2);text-align:left;font:inherit}
 .bind-slot.empty:hover,.trait-slot.empty:hover{background:var(--gold3)}
@@ -1112,8 +1115,8 @@ function retOf(i,counts){return exempt(i)?Q:interp(raw[i][0],counts[i]);}
 const ZH={
  title:'恶意不息模拟器', subtitle:'恶意不息 · 宝石图鉴 + 职业图鉴 BUILD 36880',
  ghRepoLink:'GitHub 仓库', ghWelcome:'欢迎使用「投稿」功能把你的配装分享到 GitHub 仓库，方便其他玩家直接导入使用',
- demo:'示例配装', reset:'新建配装（清空当前）', dollTitle:'纸娃娃', weapon1:'单手武器', weapon2:'双手武器',
- dollHint:'点击部位切换镶嵌对象；「特质」打开符文技能与特质搭配（右侧显示），「核心」暂未实现；墨底描金为当前选中。',
+ demo:'示例配装', reset:'新建配装（清空当前）', dollTitle:'塞利姆', weapon1:'单手武器', weapon2:'双手武器',
+ dollHint:'点击部位切换镶嵌对象；「特质」打开符文技能与特质搭配，「核心」打开塞利姆核心（右侧显示）；墨底描金为当前选中。',
  lockedTag:'封存', fusTag:'融合 ×{n}', socketN:'{n} 孔', socketCount:'孔位 {n}',
  tabForge:'镶嵌模拟', tabReverse:'效果反推',
  singles:'单颗效果', fusions:'融合效果', fusionCount:'融合 {n}', noSockets:'该部位无孔位——用上方「孔位」加孔后才能镶嵌宝石。', fusionHint:'上限为孔数的一半；未达上限的孔对只出单颗效果',
@@ -1178,7 +1181,7 @@ const ZH={
  addTrait:'加入特质栏', inBar:'已选', traitBar:'特质栏', traitFull:'特质栏已满（最多 {max} 个）',
  traitEmpty:'尚未选择特质。不同职业的特质可自由混用（Wiki）。', traitMaxNote:'栏位上限 3 为模拟设定',
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
- tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsCore:'核心', hsCoreSub:'暂未实现', coreTodo:'核心面板暂未实现，敬请期待。',
+ tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（Lv30）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', corePickTitle:'选择核心', coreSlotN:'核心 {n}', coreCapTag:'容量 {v}', coreOff:'当前不可用', coreWorn:'已装备', coreUnlock:'解锁', corePickNote:'数据源：norestforthewicked.gg PTR（公测 63 核心条目 + 进度表）；中文名与说明为暂译，以游戏内为准。Lv30 全点核心为 5 槽 / 8 容量；装备总容量每超 1 点，受到伤害 +10%。',
  saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
  saveBtn:'保存', forkBtn:'继承', presetTabUser:'自用', presetTabBuiltin:'内置',
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部 UUID 标识、不允许重名（存在浏览器本地）。',
@@ -1259,6 +1262,7 @@ const ZH={
   +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
+  +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（Cerim Cores，数据取自 norestforthewicked.gg PTR 公测数据：63 条核心条目与进度表）。Lv30 全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。配装快照会保存核心与脓液解锁状态。</li>'
   +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
   +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
   +'</ul>'
@@ -1268,7 +1272,7 @@ const ZH={
 const EN={
  title:'No Rest for the Wicked Simulator', subtitle:'No Rest for the Wicked · Gem Atlas + Class Atlas BUILD 36880',
  ghRepoLink:'GitHub repo', ghWelcome:'Use Submit to share your build to the GitHub repo so other players can import it directly',
- demo:'Demo build', reset:'New build (clears current)', dollTitle:'Paper Doll', weapon1:'One-handed', weapon2:'Two-handed',
+ demo:'Demo build', reset:'New build (clears current)', dollTitle:'Selim', weapon1:'One-handed', weapon2:'Two-handed',
  dollHint:'Click a slot to socket gems. Amber card = selected.',
  lockedTag:'Sealed', fusTag:'Fusion ×{n}', socketN:'{n} sockets', socketCount:'Sockets {n}',
  tabForge:'Socketing', tabReverse:'Reverse Lookup',
@@ -1334,7 +1338,7 @@ const EN={
  addTrait:'Add trait', inBar:'Added', traitBar:'Trait loadout', traitFull:'Trait loadout full (max {max})',
  traitEmpty:'No traits selected yet. Traits from any class can be mixed freely (wiki).', traitMaxNote:'Slot cap 3 is a simulator assumption',
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
- tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsCore:'Core', hsCoreSub:'not yet', coreTodo:'The Core panel is not implemented yet.',
+ tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsRunes:'Runes', hsRunesSub:'rune skills {n}/6', hsCore:'Core', hsCoreCap:'capacity {u}/{c}', coreTitle:'Cores (Celim)', coreStats:'cores {n}/{sm} · capacity {u}/{c}', coreIchorToggle:'Plague Ichor cores unlocked', coreIchorHint:'With all 6 Plague Ichor cores: slots 5→6, capacity 8→10 (Lv30)', coreOver:'⚠ Overloaded by {d} capacity: damage taken +{p}% (+10% per point)', coreSlotsTitle:'Core slots', coreSlotsHint:'Each core takes one slot and consumes capacity; cores are unique', coreSlotEmpty:'＋ pick a core', coreLockHint:'Requires Plague Ichor cores unlocked (6 slots)', corePickTitle:'Pick a core', coreSlotN:'Core {n}', coreCapTag:'cap {v}', coreOff:'unavailable', coreWorn:'equipped', coreUnlock:'unlock', corePickNote:'Data: norestforthewicked.gg PTR (63 cores + progression, Open Beta); translations provisional; in-game values prevail. At Lv30 with all points in cores: 5 slots / 8 capacity; each point of capacity over the limit adds +10% damage taken.',
  saveFav:'Favorite', saveBtn:'Save', forkBtn:'Inherit', presetList:'Loadouts', presetTitle:'Loadouts', presetTabUser:'Mine', presetTabBuiltin:'Built-in',
  presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); 💾 Save stores the current build — it appears after New / Inherit / Import (saved as a new loadout when there is no matching record) and whenever there are changes; ⎘ Inherit creates a new loadout from the current build; built-ins are read-only (Inherit only); loadouts are identified by an internal UUID and names must be unique (stored in browser storage).',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Fast-hitting bleed rapier · Fencer: take hits on purpose to stack Savagery / Fervor / Carapace; keep stamina under half for the standing damage bonus, double bleed buildup grinds enemies down; Heart Demon full-stack burst with a 20% mitigation window.',
@@ -1452,7 +1456,8 @@ function freshState(){
     picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,presetTab:'user',aiCfgOpen:false,aiDlg:null,aiCfg:null,shareDlg:null,prBusy:false,
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)},
     gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null},
-    rings:[null,null,null]};
+    rings:[null,null,null],
+    cores:[null,null,null,null,null,null],ichor:false};
 }
 let S=freshState();
 function activeKeys(){return ORDER_1H;}
@@ -1665,15 +1670,17 @@ function renderDoll(M){
     +'<span class="hs-dots">'+activeTraitIds().length+'/'+TRAIT_TOTAL+'</span>'
     +'<span class="hs-sub">'+t('hsTraitsSub',{n:activeTraitIds().length})+'</span>';
   $('#hotspots').appendChild(tb);
-  /* core panel (bottom-right): placeholder, not implemented yet */
+  /* core panel (bottom-right): Cerim cores */
+  const nCore=S.cores.filter(Boolean).length;
   const cb=document.createElement('button');
   cb.type='button';
-  cb.className='hotspot hs-core locked';
+  cb.className='hotspot hs-core'+(S.dollPane==='cores'?' selected':'');
   cb.setAttribute('data-slot','core');
-  cb.title=t('hsCore');
+  cb.setAttribute('aria-pressed',String(S.dollPane==='cores'));
+  cb.title=t('coreTitle');
   cb.innerHTML='<span class="hs-name">'+t('hsCore')+'</span>'
-    +'<span class="hs-dots"><i class="dot empty"></i></span>'
-    +'<span class="hs-sub">'+t('hsCoreSub')+'</span>';
+    +'<span class="hs-dots">'+nCore+'/'+coreSlotsMax()+'</span>'
+    +'<span class="hs-sub">'+t('hsCoreCap',{u:coreCapUsed(),c:coreCapMax()})+'</span>';
   $('#hotspots').appendChild(cb);
 }
 
@@ -2023,13 +2030,15 @@ function render(){
   $('#rulesBody').innerHTML=t('rulesHtml');
   const M=bodyModel();
   renderDoll(M);
-  const gems=(S.dollPane!=='traits');
+  const gems=(S.dollPane==='gems');
   $('#forge').hidden=!gems;
   $('#build').hidden=gems;
   $('#summary').hidden=!gems;
   if(gems){
     renderForge(M);
     renderSummary(M);
+  }else if(S.dollPane==='cores'){
+    renderCores();
   }else{
     renderTraits();
   }
@@ -2160,6 +2169,9 @@ function openSlot(kind,i){
     S.picker={type:'rune',side:kind,idx:i};
   }else if(kind.indexOf('t-')===0){
     S.picker={type:'trait',group:kind.slice(2),idx:i};
+  }else if(kind==='core'){
+    if(i>=coreSlotsMax())return;
+    S.picker={type:'core',idx:i};
   }else return;
   S.pickQ='';
   S.pickClass='';
@@ -2171,6 +2183,7 @@ function rmSlot(kind,i){
   if(kind==='main')S.rm[i]=null;
   else if(kind==='off')S.ro[i]=null;
   else if(kind.indexOf('t-')===0)S.ts[kind.slice(2)][i]=null;
+  else if(kind==='core')S.cores[i]=null;
 }
 
 document.addEventListener('click',function(ev){
@@ -2189,7 +2202,7 @@ document.addEventListener('click',function(ev){
   if(hs){
     const sl=hs.dataset.slot;
     if(sl==='traits'){S.dollPane='traits';}
-    else if(sl==='core'){toast(t('coreTodo'));return;}
+    else if(sl==='core'){S.dollPane='cores';}
     else{S.sel=sl;S.dollPane='gems';}
     render();return;
   }
@@ -2423,6 +2436,20 @@ document.addEventListener('click',function(ev){
   }
   else if(act==='openSlot'){openSlot(el.dataset.kind,+el.dataset.i);return;}
   else if(act==='rmSlot'){rmSlot(el.dataset.kind,+el.dataset.i);}
+  else if(act==='pickCore'){
+    if(S.picker&&S.picker.type==='core'){
+      const id=+el.dataset.id;
+      if(CORE_BY_ID[id])S.cores[S.picker.idx]=id;
+      closePicker();render();
+    }
+    return;
+  }
+  else if(act==='coreIchor'){
+    S.ichor=!S.ichor;
+    if(!S.ichor)for(let i=coreSlotsMax();i<6;i++)S.cores[i]=null;
+    render();
+    return;
+  }
   else if(act==='closePicker'){closePicker();return;}
   else if(act==='clearPick'){
     if(S.picker){
@@ -2432,6 +2459,7 @@ document.addEventListener('click',function(ev){
       else if(S.picker.type==='armor')S.gear[S.sel]=null;
       else if(S.picker.type==='weaponItem')S.gear.weapon=null;
       else if(S.picker.type==='offhandItem')S.gear.offhand=null;
+      else if(S.picker.type==='core')S.cores[S.picker.idx]=null;
       closePicker();render();
     }
     return;
@@ -3591,6 +3619,7 @@ function summaryHtml(){
 function pickerSlotId(pk){
   if(pk.type==='rune')return (pk.side==='main'?S.rm:S.ro)[pk.idx];
   if(pk.type==='trait')return S.ts[pk.group][pk.idx];
+  if(pk.type==='core')return S.cores[pk.idx];
   if(pk.type==='armor')return S.gear[S.sel];
   if(pk.type==='weaponItem')return S.gear.weapon;
   if(pk.type==='offhandItem')return S.gear.offhand;
@@ -3610,6 +3639,7 @@ function renderPicker(){
   else if(pk.type==='weaponItem')title=t('armorPickTitle')+' · '+t('mainWeapon');
   else if(pk.type==='offhandItem')title=t('armorPickTitle')+' · '+t('offhandPick');
   else if(pk.type==='ring')title=t('armorPickTitle')+' · '+t('ringSlotN',{n:pk.idx+1});
+  else if(pk.type==='core')title=t('corePickTitle')+' · '+t('coreSlotN',{n:pk.idx+1});
   else if(isF)title=pairStage?(t('frevTitlePair')+' · '+(E[pk.k]?E[pk.k].title:'')):(t('frevTitle')+' · '+slotName(pk.slot)+' '+t('frevPairN',{a:pk.pair+1,b:pk.pair+2}));
   else title=(pk.side==='main'?t('weaponPickMain'):t('offhandPick'));
   const out=[];
@@ -3838,6 +3868,26 @@ function updatePickerList(){
         +'<span class="pr-desc">'+escHtml(itemBrief(r))+'</span></button>');
     });
     if(pool.length)out.push('<p class="rev-pick-note">'+t('ringNote')+'</p>');
+  }else if(pk.type==='core'){
+    const pool=CORES_DB.filter(function(c){
+      return hit((c[2]+' '+c[1]+' '+c[4]).toLowerCase());
+    });
+    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    pool.forEach(function(c){
+      const id=c[0], worn=S.cores.indexOf(id), on=S.cores[pk.idx]===id;
+      const used=(worn>=0&&worn!==pk.idx);
+      out.push('<button type="button" class="pick-row'+(on?' on':'')+(used?' used':'')+'" data-act="pickCore" data-id="'+id+'"'+((used||c[6])?' disabled':'')+'>'
+        +'<span class="pr-top"><b><span>'+escHtml(c[2])+'</span></b><span class="pr-tags">'
+        +'<span class="pr-tag">'+escHtml(c[1])+'</span>'
+        +'<span class="pr-tag gold">'+t('coreCapTag',{v:c[3]})+'</span>'
+        +(c[6]?'<span class="pr-tag warn">'+t('coreOff')+'</span>':'')
+        +(used?'<span class="pr-tag cur">'+t('coreWorn')+'</span>':'')
+        +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+        +'<span class="pr-desc">'+hl(c[4])+'</span>'
+        +(c[5]?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('coreUnlock'))+'</b>'+escHtml(c[5])+'</span>':'')
+        +'</button>');
+    });
+    if(pool.length)out.push('<p class="rev-pick-note">'+t('corePickNote')+'</p>');
   }else if(pk.type==='frev'){
     if(pk.stage==='pairs'&&pk.k!=null)frevPairList(out,pk);
     else frevEffectList(out,hit);
@@ -4002,7 +4052,7 @@ function snapshotState(){
   return {
     v:1,ts:Date.now(),
     gems:{slots:JSON.parse(JSON.stringify(S.slots)),fuse:JSON.parse(JSON.stringify(S.fuse||{}))},
-    loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts)),gear:JSON.parse(JSON.stringify(S.gear||{})),rings:S.rings.slice()}
+    loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts)),gear:JSON.parse(JSON.stringify(S.gear||{})),rings:S.rings.slice(),cores:S.cores.slice(),ichor:!!S.ichor}
   };
 }
 function openSaveDlg(){
@@ -4158,6 +4208,9 @@ function applyPresetObject(d){
     }
     if(Array.isArray(l.rings))S.rings=l.rings.slice(0,3).map(function(x){return typeof x==='string'?x:null;});
     while(S.rings.length<3)S.rings.push(null);
+    if(Array.isArray(l.cores))S.cores=l.cores.slice(0,6).map(function(x){return (typeof x==='number'&&CORE_BY_ID[x])?x:null;});
+    while(S.cores.length<6)S.cores.push(null);
+    S.ichor=!!l.ichor;
   }
   S.sel='chest';
 }
@@ -4799,6 +4852,101 @@ async function submitPR(){
     toast((t('prFail')+'：'+(e&&e.message?String(e.message):'')));
   }
   S.prBusy=false;render();
+}
+
+/* ==== 08n_cores.js ==== */
+/* Cerim Cores (Open Beta, Lv30): data from norestforthewicked.gg/ptr/cerim-cores — 63 cores.
+   zh names/effects are provisional translations (暂译); off=1 means currently unavailable in the beta. */
+const CORES_DB=[
+[1,'Acuity Core','敏锐核心',1,'最大专注 +25','',0],
+[2,'Vital Core','生命核心',1,'最大生命 +10%','',0],
+[3,'Enduring Core','耐久核心',1,'最大耐力 +10','',0],
+[4,'Enlightened Core','启迪核心',1,'固有专注 +20%','需已解锁 1 核心',0],
+[5,'Feather Core','羽翎核心',1,'负重 -10','需已解锁 1 核心',0],
+[6,'Sated Core','果腹核心',1,'食用食物后获得「果腹」：生命恢复 +1（持续 10 秒）','需已解锁 1 核心',0],
+[7,'Radiant Core','光耀核心',1,'提供光源','需已解锁 5 核心',0],
+[8,'Balanced Core','均衡核心',2,'最大生命 +5%、最大专注 +15、最大耐力 +5','需已解锁 5 核心',0],
+[9,'Bloodthirsty Core','嗜血核心',2,'击杀后获得「果腹」：生命恢复 +1（持续 10 秒）','需已解锁 5 核心',0],
+[10,'Mending Core','修补核心',1,'生命恢复 +75%','需已解锁 5 核心',0],
+[11,'Tireless Core','不倦核心',1,'耐力恢复 +10%','需已解锁 5 核心',0],
+[12,'Scholar Core','学者核心',1,'经验获取 +10%','需已解锁 5 核心',0],
+[13,'Sharp Core','锋锐核心',2,'暴击率 +10%','需 断手会 派系特质 6 + 已解锁 8 核心',0],
+[14,'Attuned Core','调谐核心',2,'专注获取 +10%','需 无言者 派系特质 6 + 已解锁 8 核心',0],
+[15,'Repentant Core','悔罪核心',2,'生命降至低值后获得「信念」：治疗 +30%（持续 10 秒）','需 诞神之家 派系特质 6 + 已解锁 8 核心',0],
+[16,'Saturated Core','饱浸核心',2,'消耗品持续时间 +25%','需 爬行者 派系特质 6 + 已解锁 8 核心',0],
+[17,'Fleeting Core','疾影核心',2,'完美蓄力攻击后获得「灵巧」：闪避耐力消耗 -100%（持续 10 秒）','需 猎人公会 派系特质 6 + 已解锁 8 核心',0],
+[18,'Steady Hand Core','稳手核心',2,'蓄力攻击前摇 -10%','需 圣所卫队 派系特质 6 + 已解锁 8 核心',0],
+[19,'Steady Breath Core','静息核心',2,'耐力消耗 -10%','需已解锁 10 核心',0],
+[20,'Lucent Core','明澈核心',2,'最大专注 +50，耐力上限 -10%','需已解锁 10 核心',0],
+[21,'Vigorous Core','茁壮核心',2,'最大生命 +20%，专注上限 -25%','需已解锁 10 核心',0],
+[22,'Swirling Core','智涌核心',2,'击杀后获得「智识」：专注获取 +25%（持续 10 秒）','需已解锁 10 核心',0],
+[23,'Restorative Core','复原核心',1,'治疗效果 +10%','需已解锁 10 核心',0],
+[24,'Raging Core','狂力核心',2,'进入战斗时获得「力量」：威力 +20%（持续 10 秒）','需已解锁 10 核心',0],
+[25,'Clear Mind Core','凝神核心',2,'专注消耗 -5%','需已解锁 15 核心',0],
+[26,'Ferocious Core','凶猛核心',2,'攻击耐力消耗 -15%','需已解锁 15 核心',0],
+[27,'Ward Core','庇护核心',2,'元素抗性 +10%','需已解锁 15 核心',0],
+[28,'Stable Core','稳固核心',2,'韧性防御 +5','需已解锁 15 核心',0],
+[29,'Tempered Core','淬炼核心',2,'最大生命 +10%，异常积累抗性 +15%','需已解锁 15 核心',0],
+[30,'Rejuvenating Core','新生核心',3,'最大生命 +10%；低血量时生命恢复 +150%','需已解锁 15 核心',0],
+[31,'Channeler Core','引导核心',3,'最大专注 +50','需已解锁 20 核心',0],
+[32,'Glass Core','玻璃核心',3,'专注消耗 -10%，伤害抗性 -10%','需已解锁 20 核心',0],
+[33,'Deep Vessel Core','深器核心',3,'最大生命 +15%，饱食上限 +1','需已解锁 20 核心',0],
+[34,'Brawler Core','斗士核心',3,'最大耐力 +20','需已解锁 20 核心',0],
+[35,'Iron Core','铁壁核心',3,'护甲 +20%','需已解锁 20 核心',0],
+[36,'Brilliant Core','智辉核心',3,'专注全满后获得「智识」：专注获取 +25%（持续 10 秒）','需 无言者 派系特质 20 + 已解锁 23 核心',0],
+[37,'Primal Core','原初核心',3,'物理伤害 +10%','需 爬行者 派系特质 20 + 已解锁 23 核心',0],
+[38,'Molten Core','熔火核心',3,'火焰伤害 +10%','需 诞神之家 派系特质 20 + 已解锁 23 核心',0],
+[39,'Defiant Core','不屈核心',3,'护盾破碎后获得「信念」：治疗 +30%（持续 10 秒）','需 圣所卫队 派系特质 20 + 已解锁 23 核心',0],
+[40,'Glacial Core','冰川核心',3,'冰霜伤害 +10%','需 猎人公会 派系特质 20 + 已解锁 23 核心',0],
+[41,'Rotten Core','腐瘟核心',3,'瘟疫伤害 +10%','需 断手会 派系特质 20 + 已解锁 23 核心',0],
+[42,'Rallying Core','激励核心',2,'1 容量核心的威力 +75%','需已解锁 25 核心',0],
+[43,'Hoarder Core','囤积核心',3,'负重 -20','需已解锁 25 核心',0],
+[44,'Lifebloom Core','生命绽放核心',3,'生命恢复 +50%，治疗效果 +20%','需已解锁 25 核心',0],
+[45,'Overchannel Core','过载引导核心',3,'专注获取 +20%，专注上限 -25%','需已解锁 25 核心',0],
+[46,'Pilgrim Core','朝圣核心',3,'最大生命 +25%，治疗效果 -20%','需已解锁 25 核心',0],
+[47,'Unity Core','同心核心',2,'威力 +20%；每装备 1 个 1 容量核心，自身容量消耗 -1','需已解锁 25 核心',0],
+[48,'Bloodstar Core','血星核心',4,'反击伤害 +50%','需已解锁 30 核心',0],
+[49,'Feral Core','野性核心',3,'攻击速度 +5%','需已解锁 30 核心',0],
+[50,'Mindflow Core','心流核心',3,'最大专注 +25，固有专注 +20%','需已解锁 30 核心',0],
+[51,'Battle Trance Core','战斗恍惚核心',3,'耐力恢复 +30%，耐力上限 -15%','需已解锁 30 核心',0],
+[52,'Oracle Core','神谕核心',3,'最大耐力 +50，生命上限 -30','需已解锁 30 核心',0],
+[53,'Ascetic Core','苦修核心',4,'「信念」激活时技能伤害 +20%','需 诞神之家 派系特质 40 + 已解锁 38 核心（当前不可用）',1],
+[54,'Prism Core','棱镜核心',4,'「智识」激活时法术伤害 +15%','需 无言者 派系特质 40 + 已解锁 38 核心（当前不可用）',1],
+[55,'Devourer\'s Core','吞噬者核心',3,'食用食物后获得「力量」：威力 +20%（持续 10 秒）；饱食上限 +2','来源：猎手的瘟疫脓液',0],
+[56,'Drowned God\'s Core','溺神核心',3,'进入战斗时获得 10 层「余味」：暴击伤害 +15%、暴击率 +15%（持续 3 秒）','来源：瘟疫脓液（当前不可用）',1],
+[57,'Martyr\'s Core','殉道核心',3,'「信念」激活时元素伤害 +15%','来源：瘟疫脓液（当前不可用）',1],
+[58,'Brigand\'s Core','掠夺者核心',2,'失衡伤害 +15%，反击伤害 +20%','来源：达拉克的瘟疫脓液',0],
+[59,'Hangman\'s Core','绞刑吏核心',2,'最大生命 +20%；受击时失去 5 耐力','来源：裂痕双子的瘟疫脓液',0],
+[60,'Soldier\'s Core','士兵核心',2,'生命降至低值后获得「力量」：威力 +20%（持续 10 秒）','来源：沃里克的瘟疫脓液',0],
+[61,'Mender\'s Core','修补匠核心',3,'闪电伤害 +10%','来源：守护者的瘟疫脓液',0],
+[62,'Pariah\'s Core','流放者核心',3,'生命恢复 +1','来源：瘟疫脓液（当前不可用）',1],
+[63,'Swarm\'s Core','虫群核心',3,'受击后获得「灵巧」：闪避耐力消耗 -100%（持续 10 秒）','来源：翼裔的瘟疫脓液',0],
+];
+const CORE_BY_ID={};CORES_DB.forEach(function(c){CORE_BY_ID[c[0]]=c;});
+function coreSlotsMax(){return S.ichor?6:5;}
+function coreCapMax(){return S.ichor?10:8;}
+function coreCapUsed(){return S.cores.reduce(function(a,id,i){if(id==null||i>=coreSlotsMax())return a;const c=CORE_BY_ID[id];return a+(c?c[3]:0);},0);}
+
+function coreSlotHtml(i){
+  const no=t('coreSlotN',{n:i+1});
+  if(i>=coreSlotsMax())return '<div class="bind-slot off-disabled" title="'+escAttr(t('coreLockHint'))+'"><span class="bs-no">'+no+'</span><span class="bs-empty">'+t('coreLockHint')+'</span></div>';
+  const id=S.cores[i];
+  if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-no">'+no+'</span><span class="bs-empty">'+t('coreSlotEmpty')+'</span></button>';
+  const c=CORE_BY_ID[id];
+  return '<div class="bind-slot filled"><button type="button" class="bs-main" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-no">'+no+'</span><span class="bs-name"><span>'+escHtml(c[2])+'</span></span><span class="bs-sub">'+escHtml(c[1]+' · '+t('coreCapTag',{v:c[3]}))+'</span><span class="bs-desc">'+hl(c[4])+'</span></button><button type="button" class="bs-x" data-act="rmSlot" data-kind="core" data-i="'+i+'" aria-label="remove">✕</button></div>';
+}
+function renderCores(){
+  const used=coreCapUsed(), cap=coreCapMax(), n=S.cores.filter(Boolean).length;
+  const out=[];
+  out.push('<div class="panel-head"><h2>'+t('coreTitle')+'</h2>');
+  out.push('<div class="sum-stats">'+t('coreStats',{n:n,sm:coreSlotsMax(),u:used,c:cap})+'</div></div>');
+  out.push('<div class="core-tools"><button type="button" class="cls-chip'+(S.ichor?' on':'')+'" data-act="coreIchor">'+t('coreIchorToggle')+'</button><span class="fx-hint">'+t('coreIchorHint')+'</span></div>');
+  if(used>cap)out.push('<p class="core-over">'+t('coreOver',{d:used-cap,p:(used-cap)*10})+'</p>');
+  out.push('<h3>'+t('coreSlotsTitle')+' <span class="fx-hint">'+t('coreSlotsHint')+'</span></h3><div class="slots-row '+(coreSlotsMax()>5?'c3':'c5')+'">');
+  for(let i=0;i<coreSlotsMax();i++)out.push(coreSlotHtml(i));
+  out.push('</div>');
+  out.push('<p class="rev-pick-note">'+t('coreNote')+'</p>');
+  $('#build').innerHTML=out.join('');
 }
 
 /* ==== 09_change_input.js ==== */
