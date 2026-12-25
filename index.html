@@ -100,7 +100,7 @@ h3{font:700 14px/1.4 var(--font-serif);letter-spacing:.8px;margin:0 0 6px}
 .hs-offhand{right:0;top:61%}
 .hs-rings{left:0;top:43%}
 .hs-traits{left:0;top:24%}
-.hs-core{right:0;top:79%}
+.hs-core{right:0;top:24%}
 .ring-grid{display:grid;grid-template-columns:1fr;gap:6px;margin:2px 0 8px}
 .ring-grid .bind-slot{width:100%}
 .ring-slot{position:relative;min-width:0}
@@ -1638,8 +1638,9 @@ function renderDoll(M){
       }
     }
     const sub=fusCount[s.key]?t('fusTag',{n:fusCount[s.key]}):t('socketN',{n:sl.cap});
-    out.push('<button type="button" class="hotspot hs-'+s.key+(S.sel===s.key?' selected':'')+'"'
-      +' data-slot="'+s.key+'" aria-pressed="'+(S.sel===s.key)+'" title="'+slotName(s.key)+'">'
+    const sel=(S.dollPane==='gems'&&S.sel===s.key);
+    out.push('<button type="button" class="hotspot hs-'+s.key+(sel?' selected':'')+'"'
+      +' data-slot="'+s.key+'" aria-pressed="'+sel+'" title="'+slotName(s.key)+'">'
       +'<span class="hs-name">'+slotName(s.key)+'</span>'
       +'<span class="hs-dots">'+dots+'</span>'
       +'<span class="hs-sub">'+sub+'</span>'
@@ -1651,9 +1652,10 @@ function renderDoll(M){
   const nr=S.rings.filter(Boolean).length;
   const rb=document.createElement('button');
   rb.type='button';
-  rb.className='hotspot hs-rings'+(S.sel==='rings'?' selected':'');
+  const rsel=(S.dollPane==='gems'&&S.sel==='rings');
+  rb.className='hotspot hs-rings'+(rsel?' selected':'');
   rb.setAttribute('data-slot','rings');
-  rb.setAttribute('aria-pressed',String(S.sel==='rings'));
+  rb.setAttribute('aria-pressed',String(rsel));
   rb.title=t('ringsTitle');
   rb.innerHTML='<span class="hs-name">'+t('ringsTitle')+'</span>'
     +'<span class="hs-dots">'+dots+'</span>'
