@@ -1190,7 +1190,8 @@ const ZH={
  gearSelWeapon:'武器选择', gearSelOff:'副手选择', gearSelArmor:'装备选择',
  gearPickWeapon:'选择具体武器', gearPickOff:'选择副手装备',
  armorPickTitle:'选择装备', armorOpen:'选择装备', armorClear:'清除记录', armorTag:'装备', armorUnknown:'未收录详情',
- trkGroup:'其他副手（烟斗 / 箭袋 / 饰品）', trkTag:'无符文槽', trkNote:'公测新增副手，无符文槽，仅作配装记录',
+ trkGroup:'其他副手（烟斗 / 箭袋 / 饰品）', trkK_pipe:'烟斗', trkK_quiver:'箭袋', trkK_tome:'书册', trkK_orb:'宝珠', trkK_light:'提灯', trkK_trinket:'饰品', trkK_offhand:'副手工具',
+ trkTag:'无符文槽', trkNote:'公测新增副手，无符文槽，仅作配装记录',
  gearWikiNote:'装备与中文名取自公开测试版（BUILD 27503322）官方中文数据：护甲 {a} 件 · 武器 {w} 把 · 盾牌 {s} 面 · 其他副手 {t} 件；装备选择不影响宝石数值。',
  matP:'板甲', matM:'锁甲', matL:'皮甲', matC:'布甲',
  gearStats:'装备', tblSlot:'部位', tblGear:'装备',
@@ -1357,7 +1358,8 @@ const EN={
  gearSelWeapon:'Weapon', gearSelOff:'Offhand', gearSelArmor:'Equipment',
  gearPickWeapon:'Choose a weapon', gearPickOff:'Choose offhand gear',
  armorPickTitle:'Choose Equipment', armorOpen:'Choose equipment', armorClear:'Clear', armorTag:'Gear', armorUnknown:'details unavailable',
- trkGroup:'Other offhands (pipe / quiver / trinket)', trkTag:'No rune slots', trkNote:'new offhand series, no rune slots, recorded for the build only',
+ trkGroup:'Other offhands (pipe / quiver / trinket)', trkK_pipe:'pipe', trkK_quiver:'quiver', trkK_tome:'tome', trkK_orb:'orb', trkK_light:'lantern', trkK_trinket:'trinket', trkK_offhand:'off-hand tool',
+ trkTag:'No rune slots', trkNote:'new offhand series, no rune slots, recorded for the build only',
  gearWikiNote:'Gear & Chinese names from the Open Beta build 27503322 official localization: {a} armor · {w} weapons · {s} shields · {t} other offhands; gear choice does not affect gem math.',
  matP:'Plate', matM:'Mesh', matL:'Leather', matC:'Cloth',
  gearStats:'Gear', tblSlot:'Slot', tblGear:'Item',
@@ -4255,15 +4257,18 @@ function updatePickerList(){
     });
   }else if(pk.type==='offhandItem'){
     const curN=S.gear.offhand;
-    const hitTrk=function(x){return hit((x.zh+' '+x.n).toLowerCase());};
     const qHit=!S.pickQ.trim();
-    if(qHit||hit({zh:t('offNone'),n:'offnone'})){
+    /* 过滤：盾牌按 名称/英文名/词条/盾种；其他副手按 名称/英文名/词条/种类（烟斗·箭袋·书册…） */
+    const shieldHit=function(s){return hit((s.zh+' '+s.n+' '+(s.b||'')).toLowerCase());};
+    const trkHit=function(x){return hit((x.zh+' '+x.n+' '+(x.b||'')+' '+t('trkK_'+(x.g||'trinket'))).toLowerCase());};
+    if(qHit||hit((t('offNone')+' offnone').toLowerCase())){
       const noneOn=!curN&&String(S.offW)==='';
       out.push('<button type="button" class="pick-row wp-row'+(noneOn?' on':'')+'" data-act="pickOffItem" data-n="">'
         +'<span class="pr-top"><b>'+IC_SHIELD+'<span>'+t('offNone')+'</span></b></span></button>');
     }
     [38,39,40].forEach(function(tid){
-      const grp=SHIELDS_DB.filter(function(s){return s.t===tid&&hitTrk(s);});
+      const gHit=hit(wName(tid).toLowerCase());
+      const grp=SHIELDS_DB.filter(function(s){return s.t===tid&&(gHit||shieldHit(s));});
       if(!grp.length)return;
       out.push('<div class="pick-group">'+escHtml(wName(tid))+' <span class="badge">'+grp.length+'</span></div>');
       grp.forEach(function(s){
@@ -4275,7 +4280,7 @@ function updatePickerList(){
           +'<span class="pr-desc">'+escHtml(itemBrief(s))+'</span></button>');
       });
     });
-    const trk=TRINKETS_DB.filter(hitTrk);
+    const trk=TRINKETS_DB.filter(trkHit);
     if(trk.length){
       out.push('<div class="pick-group">'+t('trkGroup')+' <span class="badge">'+trk.length+'</span></div>');
       trk.forEach(function(x){
@@ -4287,6 +4292,7 @@ function updatePickerList(){
           +'<span class="pr-desc">'+escHtml(itemBrief(x)||x.n+' · '+t('trkNote'))+'</span></button>');
       });
     }
+    if(!out.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
   }else if(pk.type==='ring'){
     const pool=RINGS_DB.filter(function(r){
       return hit((r.zh+' '+r.n).toLowerCase());
