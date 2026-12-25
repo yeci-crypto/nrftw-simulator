@@ -958,19 +958,17 @@ html.modal-open,html.modal-open body{overflow:hidden}
     </div>
   </div>
   <div class="mast-actions">
+    <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
+    <button type="button" class="btn ghost icon-btn" id="saveCurBtn" data-act="saveCurPreset" data-tip="saveBtn" title="保存" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button>
+    <button type="button" class="btn ghost icon-btn" data-act="forkPreset" data-tip="forkBtn" title="继承"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+    <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
     <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 优化">✦</button>
     <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置">⚙</button>
   </div>
 </header>
 
 <section class="preset-banner" id="presetBanner" aria-live="polite" hidden></section>
-<div class="tabs-bar">
-  <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
-  <button type="button" class="btn ghost icon-btn" id="saveCurBtn" data-act="saveCurPreset" data-tip="saveBtn" title="保存" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button>
-  <button type="button" class="btn ghost icon-btn" data-act="forkPreset" data-tip="forkBtn" title="继承"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-  <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
-  <input type="file" id="importFile" accept=".json,application/json" hidden>
-</div>
 <div id="viewDoll">
 <main class="layout">
   <section class="panel doll-panel" aria-label="Paper doll">
