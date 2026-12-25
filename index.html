@@ -478,6 +478,8 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 .rune-scope-bar{flex:none;flex-wrap:wrap;max-height:none;overflow:visible;align-items:center;margin:0 14px 8px}
 .rune-scope-note{flex:1;min-width:200px;font-size:11px;line-height:1.45;color:var(--ink3)}
 .pick-sort{width:auto;font-size:12px;padding:4px 6px}
+.preset-tabs{display:flex;gap:6px;margin:0 14px 8px;flex-wrap:wrap}
+.preset-tabs .cls-chip{font-size:12.5px;padding:4px 14px}
 .frev-curve{font-size:11.5px;color:var(--ink2)}
 .frev-pair .pr-top b,.frev-fx .pr-top b{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
 .frev-pair .pr-top b .gfx{font-weight:400;font-size:11px;color:var(--ink3);white-space:nowrap}
@@ -1181,7 +1183,7 @@ const ZH={
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
  tabDoll:'装备', tabTraits:'特质',
  saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
- saveBtn:'保存', forkBtn:'继承',
+ saveBtn:'保存', forkBtn:'继承', presetTabUser:'自用', presetTabBuiltin:'内置',
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部 UUID 标识、不允许重名（存在浏览器本地）。',
  presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'高频流血刺剑流 · 剑斗士：主动挨打叠野蛮 · 狂怒 · 甲壳；耐力保持半管以下吃常驻增伤，双流血积累放血磨血；心魔满层爆发并获 20% 减伤窗口，越战越勇。',
  presetBuiltinNotes:'输出手法：开局主动挨几下叠层 → 闪现打击起手触发参差伤口的嗜血窗口 → 高频普攻泄嗜血并上流血（双流血积累让 DOT 叠得更快）；耐力刻意保持半管以下吃增伤，回耐靠 攻击（玉石指环）/ 受击（副手+手部）/ 击杀（头盔）/ 失衡（腿部）四路被动，不用刻意省；心魔满层窗口硬拼不闪避；残血用愤怒啸叫（25% 治疗）或副手「治疗」回血。副手符文：治疗（回复 25% 最大生命）+ 投掷（掷矛补远程）。戒指：凶猛（输出）· 玉石（攻击回体）· 慰藉（可恢复生命）。护甲：镀金长矛手板甲套（治疗 + 近战伤害主题，放大啸叫/副手治疗效果；护甲 44 接近寂静套）；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
@@ -1336,7 +1338,7 @@ const EN={
  traitEmpty:'No traits selected yet. Traits from any class can be mixed freely (wiki).', traitMaxNote:'Slot cap 3 is a simulator assumption',
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
  tabDoll:'Gear', tabTraits:'Traits',
- saveFav:'Favorite', saveBtn:'Save', forkBtn:'Inherit', presetList:'Loadouts', presetTitle:'Loadouts',
+ saveFav:'Favorite', saveBtn:'Save', forkBtn:'Inherit', presetList:'Loadouts', presetTitle:'Loadouts', presetTabUser:'Mine', presetTabBuiltin:'Built-in',
  presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); 💾 Save stores the current build — it appears after New / Inherit / Import (saved as a new loadout when there is no matching record) and whenever there are changes; ⎘ Inherit creates a new loadout from the current build; built-ins are read-only (Inherit only); loadouts are identified by an internal UUID and names must be unique (stored in browser storage).',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Fast-hitting bleed rapier · Fencer: take hits on purpose to stack Savagery / Fervor / Carapace; keep stamina under half for the standing damage bonus, double bleed buildup grinds enemies down; Heart Demon full-stack burst with a 20% mitigation window.',
  presetBuiltinNotes:'Rotation: take a few hits to stack → open with Blink Strike to trigger the Jagged Wound bloodlust window → fast normal attacks to dump Bloodlust and apply bleed (double buildup stacks the DOT faster); deliberately keep stamina below half for the damage bonus — regen comes from attacking (Jade Ring), being hit (offhand+hands), kills (helm) and staggers (legs), so no need to hoard; trade blows during Heart Demon without dodging; heal with Wrathful Scream (25%) or the offhand Heal when low. Offhand runes: Heal + Throw. Rings: Fierce / Jade / Solace. Armor: Gilded Spearman plate (Healing + Melee Damage theme, amplifies Scream/offhand Heal; armor 44 close to Silence); gems stored at Lv.21, flip per socket to Lv.1.',
@@ -1450,7 +1452,7 @@ function freshState(){
   return {view:'doll',sel:'chest',flash:null,fuse:{},
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
-    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,shareDlg:null,prBusy:false,
+    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,presetTab:'user',aiCfgOpen:false,aiDlg:null,aiCfg:null,shareDlg:null,prBusy:false,
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)},
     gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null},
     rings:[null,null,null]};
@@ -2176,6 +2178,7 @@ document.addEventListener('click',function(ev){
   const act=el.dataset.act;
   if(act==='openPresets'){S.presetOpen=true;S.picker=null;render();return;}
   else if(act==='closePresets'){S.presetOpen=false;render();return;}
+  else if(act==='presetTab'){S.presetTab=(el.dataset.v==='builtin')?'builtin':'user';render();return;}
   else if(act==='saveCurPreset'){openSaveDlg();return;}
   else if(act==='forkPreset'){forkPreset();return;}
   else if(act==='metaPreset'){openMetaDlg(el.dataset.id);return;}
@@ -4165,34 +4168,41 @@ function renderPresets(){
   const out=[];
   out.push('<div class="picker-card" role="document">');
   out.push('<div class="picker-head"><h3>'+t('presetTitle')+'</h3><button type="button" class="btn sm" data-act="closePresets" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
+  out.push('<div class="preset-tabs">'
+    +'<button type="button" class="cls-chip'+(S.presetTab!=='builtin'?' on':'')+'" data-act="presetTab" data-v="user">'+t('presetTabUser')+' ('+PRESETS.length+')</button>'
+    +'<button type="button" class="cls-chip'+(S.presetTab==='builtin'?' on':'')+'" data-act="presetTab" data-v="builtin">'+t('presetTabBuiltin')+' (2)</button>'
+    +'</div>');
   out.push('<div class="picker-tools"><span class="preset-meta">'+t('presetHint')+'</span></div>');
   out.push('<div class="picker-list" id="presetList">');
-  // built-in presets
-  [0,1].forEach(function(bi){
-    const bp=builtinPresetData(bi);
-    const nm=t(bi===1?'presetBrute':'presetBuiltin');
-    const de=t(bi===1?'presetBruteDesc':'presetBuiltinDesc');
-    const no=t(bi===1?'presetBruteNotes':'presetBuiltinNotes');
-    out.push('<div class="preset-row"><button type="button" class="pick-row preset-main" data-act="loadBuiltin" data-bi="'+bi+'">'
-      +'<span class="pr-top"><b>'+escHtml(nm)+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(bp))+'</span></span></span>'
-      +'<span class="pr-desc">'+escHtml(de)+'</span>'
-      +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(no)+'</span></button></div>');
-  });
-  if(!PRESETS.length){
-    out.push('<p class="empty" style="padding:10px">'+t('presetEmpty')+'</p>');
+  if(S.presetTab==='builtin'){
+    // built-in presets (read-only, inherit only)
+    [0,1].forEach(function(bi){
+      const bp=builtinPresetData(bi);
+      const nm=t(bi===1?'presetBrute':'presetBuiltin');
+      const de=t(bi===1?'presetBruteDesc':'presetBuiltinDesc');
+      const no=t(bi===1?'presetBruteNotes':'presetBuiltinNotes');
+      out.push('<div class="preset-row"><button type="button" class="pick-row preset-main" data-act="loadBuiltin" data-bi="'+bi+'">'
+        +'<span class="pr-top"><b>'+escHtml(nm)+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(bp))+'</span></span></span>'
+        +'<span class="pr-desc">'+escHtml(de)+'</span>'
+        +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(no)+'</span></button></div>');
+    });
+  }else{
+    if(!PRESETS.length){
+      out.push('<p class="empty" style="padding:10px">'+t('presetEmpty')+'</p>');
+    }
+    PRESETS.slice().reverse().forEach(function(p){
+      out.push('<div class="preset-row">'
+        +'<button type="button" class="pick-row preset-main" data-act="loadPreset" data-id="'+escAttr(p.uuid)+'">'
+        +'<span class="pr-top"><b>★ '+escHtml(p.name)+'</b><span class="pr-tags"><span class="pr-tag">'+escHtml(fmtPresetTime(p.ts))+'</span></span></span>'
+        +'<span class="pr-desc">'+escHtml(presetMetaHTML(p.data))+'</span>'
+        +(p.desc?'<span class="pr-desc preset-desc-txt"><b class="pb-k">'+escHtml(t('pbDesc'))+'</b>'+escHtml(p.desc)+'</span>':'')
+        +(p.notes?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(p.notes)+'</span>':'')
+        +'</button>'
+        +'<button type="button" class="btn sm" data-act="metaPreset" data-id="'+escAttr(p.uuid)+'">'+t('renameBtn')+'</button>'
+        +'<button type="button" class="btn sm" data-act="rmPreset" data-id="'+escAttr(p.uuid)+'">'+t('presetDelete')+'</button>'
+        +'</div>');
+    });
   }
-  PRESETS.slice().reverse().forEach(function(p){
-    out.push('<div class="preset-row">'
-      +'<button type="button" class="pick-row preset-main" data-act="loadPreset" data-id="'+escAttr(p.uuid)+'">'
-      +'<span class="pr-top"><b>★ '+escHtml(p.name)+'</b><span class="pr-tags"><span class="pr-tag">'+escHtml(fmtPresetTime(p.ts))+'</span></span></span>'
-      +'<span class="pr-desc">'+escHtml(presetMetaHTML(p.data))+'</span>'
-      +(p.desc?'<span class="pr-desc preset-desc-txt"><b class="pb-k">'+escHtml(t('pbDesc'))+'</b>'+escHtml(p.desc)+'</span>':'')
-      +(p.notes?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(p.notes)+'</span>':'')
-      +'</button>'
-      +'<button type="button" class="btn sm" data-act="metaPreset" data-id="'+escAttr(p.uuid)+'">'+t('renameBtn')+'</button>'
-      +'<button type="button" class="btn sm" data-act="rmPreset" data-id="'+escAttr(p.uuid)+'">'+t('presetDelete')+'</button>'
-      +'</div>');
-  });
   out.push('</div></div>');
   ov.innerHTML=out.join('');
   ov.hidden=false;
