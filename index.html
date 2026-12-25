@@ -1179,7 +1179,8 @@ const ZH={
  addTrait:'加入特质栏', inBar:'已选', traitBar:'特质栏', traitFull:'特质栏已满（最多 {max} 个）',
  traitEmpty:'尚未选择特质。不同职业的特质可自由混用（Wiki）。', traitMaxNote:'栏位上限 3 为模拟设定',
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
- tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（Lv30）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', corePickTitle:'选择核心', coreSlotN:'核心 {n}', coreCapTag:'容量 {v}', coreOff:'当前不可用', coreWorn:'已装备', coreUnlock:'解锁', corePickNote:'数据源：norestforthewicked.gg PTR（公测 63 核心条目 + 进度表）；中文名与说明为暂译，以游戏内为准。Lv30 全点核心为 5 槽 / 8 容量；装备总容量每超 1 点，受到伤害 +10%。',
+ tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（Lv30）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', gemDupTag:'同件已镶', gemDupBlock:'同一件装备不能镶嵌同名宝石（实测规则）——请换一颗或换一件。',
+ corePickTitle:'选择核心', coreSlotN:'核心 {n}', coreCapTag:'容量 {v}', coreOff:'当前不可用', coreWorn:'已装备', coreUnlock:'解锁', corePickNote:'数据源：norestforthewicked.gg PTR（公测 63 核心条目 + 进度表）；中文名与说明为暂译，以游戏内为准。Lv30 全点核心为 5 槽 / 8 容量；装备总容量每超 1 点，受到伤害 +10%。',
  saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
  saveBtn:'保存', forkBtn:'继承', presetTabUser:'自用', presetTabBuiltin:'内置',
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部 UUID 标识、不允许重名（存在浏览器本地）。',
@@ -1260,6 +1261,7 @@ const ZH={
   +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
+  +'<li><b>同件装备不可镶嵌同名宝石（实测补充 2026-12-25）</b>：图鉴与 Wiki 均未记载、由游戏内实测确认——同一件装备的孔位不能插入同名宝石（跨装备不受限，同种保留比例照常计算）。选择器对同件已镶宝石置灰，融合反推装入同样校验；内置配装已按「融合对跨部位再分配」逻辑重排：全部融合效果保留、每件装备内宝石互不相同。</li>'
   +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（Cerim Cores，数据取自 norestforthewicked.gg PTR 公测数据：63 条核心条目与进度表）。Lv30 全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。配装快照会保存核心与脓液解锁状态。</li>'
   +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
   +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
@@ -1336,7 +1338,8 @@ const EN={
  addTrait:'Add trait', inBar:'Added', traitBar:'Trait loadout', traitFull:'Trait loadout full (max {max})',
  traitEmpty:'No traits selected yet. Traits from any class can be mixed freely (wiki).', traitMaxNote:'Slot cap 3 is a simulator assumption',
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
- tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsRunes:'Runes', hsRunesSub:'rune skills {n}/6', hsCore:'Core', hsCoreCap:'capacity {u}/{c}', coreTitle:'Cores (Celim)', coreStats:'cores {n}/{sm} · capacity {u}/{c}', coreIchorToggle:'Plague Ichor cores unlocked', coreIchorHint:'With all 6 Plague Ichor cores: slots 5→6, capacity 8→10 (Lv30)', coreOver:'⚠ Overloaded by {d} capacity: damage taken +{p}% (+10% per point)', coreSlotsTitle:'Core slots', coreSlotsHint:'Each core takes one slot and consumes capacity; cores are unique', coreSlotEmpty:'＋ pick a core', coreLockHint:'Requires Plague Ichor cores unlocked (6 slots)', corePickTitle:'Pick a core', coreSlotN:'Core {n}', coreCapTag:'cap {v}', coreOff:'unavailable', coreWorn:'equipped', coreUnlock:'unlock', corePickNote:'Data: norestforthewicked.gg PTR (63 cores + progression, Open Beta); translations provisional; in-game values prevail. At Lv30 with all points in cores: 5 slots / 8 capacity; each point of capacity over the limit adds +10% damage taken.',
+ tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsRunes:'Runes', hsRunesSub:'rune skills {n}/6', hsCore:'Core', hsCoreCap:'capacity {u}/{c}', coreTitle:'Cores (Celim)', coreStats:'cores {n}/{sm} · capacity {u}/{c}', coreIchorToggle:'Plague Ichor cores unlocked', coreIchorHint:'With all 6 Plague Ichor cores: slots 5→6, capacity 8→10 (Lv30)', coreOver:'⚠ Overloaded by {d} capacity: damage taken +{p}% (+10% per point)', coreSlotsTitle:'Core slots', coreSlotsHint:'Each core takes one slot and consumes capacity; cores are unique', coreSlotEmpty:'＋ pick a core', coreLockHint:'Requires Plague Ichor cores unlocked (6 slots)', gemDupTag:'already on this item', gemDupBlock:'The same gem cannot be socketed twice on one item (verified in game) — pick another gem or another item.',
+ corePickTitle:'Pick a core', coreSlotN:'Core {n}', coreCapTag:'cap {v}', coreOff:'unavailable', coreWorn:'equipped', coreUnlock:'unlock', corePickNote:'Data: norestforthewicked.gg PTR (63 cores + progression, Open Beta); translations provisional; in-game values prevail. At Lv30 with all points in cores: 5 slots / 8 capacity; each point of capacity over the limit adds +10% damage taken.',
  saveFav:'Favorite', saveBtn:'Save', forkBtn:'Inherit', presetList:'Loadouts', presetTitle:'Loadouts', presetTabUser:'Mine', presetTabBuiltin:'Built-in',
  presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); 💾 Save stores the current build — it appears after New / Inherit / Import (saved as a new loadout when there is no matching record) and whenever there are changes; ⎘ Inherit creates a new loadout from the current build; built-ins are read-only (Inherit only); loadouts are identified by an internal UUID and names must be unique (stored in browser storage).',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Fast-hitting bleed rapier · Fencer: take hits on purpose to stack Savagery / Fervor / Carapace; keep stamina under half for the standing damage bonus, double bleed buildup grinds enemies down; Heart Demon full-stack burst with a 20% mitigation window.',
@@ -1601,6 +1604,13 @@ function skillCostTag(cost){
   if(!txt)return '';
   const cls=cost.t==='体力'?'cost-sta':(cost.t==='专注'?'cost-foc':'cost-hp');
   return '<span class="pr-tag '+cls+'">'+escHtml(txt)+'</span>';
+}
+
+/* 2026-12-25 实测规则：同一件装备不可镶嵌同名宝石（图鉴/Wiki 未记载） */
+function gemDupOnItem(slotKey,gemId,exceptIdx){
+  const sl=S.slots[slotKey];
+  if(!sl||!sl.gems)return false;
+  return sl.gems.some(function(g,i){return i!==exceptIdx&&g&&g.gem===gemId;});
 }
 
 /* ==== 05b_doll.js ==== */
@@ -2064,6 +2074,34 @@ function classIdByZh(zh){
   for(let i=0;i<CLASSES.length;i++){if(CLASSES[i].zh===zh)return i;}
   return 0;
 }
+/* 融合对跨部位再分配：同一件装备 4 颗宝石必须互不相同（实测规则）。
+   spec: [原始部位, gemA, gemB] 按优先级；返回 {部位: [[a,b],...]}，无解返回 null。 */
+function distributePairs(spec){
+  const CAPS={weapon:2,chest:2,legs:2,hands:2,head:2,offhand:1};
+  const items=['weapon','chest','legs','hands','head','offhand'];
+  const load={};items.forEach(function(k){load[k]=[];});
+  const assign=new Array(spec.length).fill(null);
+  let best=null,bestScore=Infinity;
+  function rec(i){
+    if(i>=spec.length){
+      let s=0;assign.forEach(function(k,idx){if(k!==spec[idx][0])s+=10;});
+      if(s<bestScore){bestScore=s;best=JSON.parse(JSON.stringify(load));}
+      return;
+    }
+    const a=spec[i][1],b=spec[i][2];
+    for(let j=0;j<items.length;j++){
+      const k=items[j];
+      if(load[k].length>=CAPS[k])continue;
+      const f=load[k].reduce(function(A,p){return A.concat(p);},[]);
+      if(f.indexOf(a)>=0||f.indexOf(b)>=0)continue;
+      load[k].push([a,b]);assign[i]=k;
+      rec(i+1);
+      load[k].pop();assign[i]=null;
+    }
+  }
+  rec(0);
+  return best;
+}
 function builtinPresetData(bi){
   function g(gem,tier,ex){return {gem:gem,tier:1,ex:ex||0};}
   /* built-in preset gems use Lv.21 (tier 1); new gems default to Lv.1 (tier 0) */
@@ -2080,13 +2118,34 @@ function builtinPresetData(bi){
   const st=freshState();
   let loadout;
   if(bi===1){
-    /* 暴力推进流：骑士大剑 · 蓄力推进 · 白板装备 */
-    st.slots.weapon=sl([g(1),g(7),g(4),g(10)]);    /* 石英+钻石: 暴击率+5%（石英实际=物理伤害） · 金属钉+兽牙: 反击流血（撤耐满增伤: 蓄力耗耐大吃不到） */
-    st.slots.chest=sl([g(4),g(15),g(10),g(12)]);   /* 低血增伤 · 韧性伤害 */
-    st.slots.legs=sl([g(9),g(13),g(9),g(12)]);     /* 耐耗-10% · 失衡回耐 */
-    st.slots.hands=sl([g(10),g(13),g(11),g(18)]);  /* 受伤获耐 · 打断- */
-    st.slots.head=sl([g(7),g(9),g(7),g(10)]);      /* 钻石+翡翠: 击杀回耐 · 钻石+兽牙: 失衡暴伤 */
-    st.slots.offhand={cap:2,gems:[null,null]};
+    /* 暴力推进流：骑士大剑 · 蓄力推进（融合对经跨部位再分配，同件无重复宝石；副手留空） */
+    const load=distributePairs([
+      ['weapon',1,7],   /* 暴击率（石英实际=物理伤害） */
+      ['weapon',4,10],  /* 反击流血 */
+      ['chest',4,15],   /* 低血增伤 */
+      ['chest',10,12],  /* 韧性伤害 */
+      ['legs',9,13],    /* 耐耗-10% */
+      ['legs',9,12],    /* 失衡回耐 */
+      ['hands',10,13],  /* 受伤获耐 */
+      ['hands',11,18],  /* 打断- */
+      ['head',7,9],     /* 击杀回耐 */
+      ['head',7,10]     /* 失衡暴伤 */
+    ]);
+    if(load){
+      Object.keys(load).forEach(function(k){
+        const gems=[];
+        load[k].forEach(function(pr){gems.push(g(pr[0]));gems.push(g(pr[1]));});
+        if(k==='offhand'){while(gems.length<2)gems.push(null);st.slots.offhand={cap:2,gems:gems};}
+        else st.slots[k]=sl(gems);
+      });
+    }else{
+      st.slots.weapon=sl([g(1),g(7),g(4),g(10)]);
+      st.slots.chest=sl([g(4),g(15),g(10),g(12)]);
+      st.slots.legs=sl([g(9),g(13),null,g(12)]);
+      st.slots.hands=sl([g(10),g(13),g(11),g(18)]);
+      st.slots.head=sl([g(7),g(9),null,g(10)]);
+      st.slots.offhand={cap:2,gems:[null,null]};
+    }
     loadout={
       mainW:14,offW:'38',cls:classIdByZh('骑士'),
       rm:[skillId('推进'),skillId('裂地者'),skillId('碎甲突刺'),skillId('绝不留情')],
@@ -2108,13 +2167,35 @@ function builtinPresetData(bi){
       rings:['Fierce Ring','Stone Tusk Ring','Solace Ring']
     };
   }else{
-    /* 鬼人流：刺剑 · 剑斗士 · 挨打反击 */
-    st.slots.weapon=sl([g(4),g(5),g(4),g(10)]);    /* 流血灌注 · 反击流血 */
-    st.slots.chest=sl([g(2),g(13),g(4),g(12)]);    /* 红宝石+玉石: 耐力低于50%增伤（高频耗耐易常驻；红宝石实际=物理伤害） · 金属钉+花岗石: 流血积累（与头盔叠加） */
-    st.slots.legs=sl([g(9),g(12),g(9),g(13)]);     /* 失衡回耐 · 耐耗-10% */
-    st.slots.hands=sl([g(10),g(13),g(11),g(18)]);  /* 受伤获耐 · 打断- */
-    st.slots.head=sl([g(7),g(9),g(4),g(12)]);      /* 钻石+翡翠: 击杀获得额外耐力 · 流血积累 */
-    st.slots.offhand={cap:2,gems:[g(9),g(10)]};    /* 翡翠+兽牙: 受到伤害时获得额外耐力 */
+    /* 鬼人流：刺剑 · 剑斗士 · 挨打反击（融合对经跨部位再分配，同件无重复宝石） */
+    const load=distributePairs([
+      ['weapon',4,5],   /* 流血灌注 */
+      ['weapon',4,10],  /* 反击流血 */
+      ['chest',2,13],   /* 耐力低于50%增伤 */
+      ['chest',4,12],   /* 流血积累 */
+      ['legs',9,12],    /* 失衡回耐 */
+      ['legs',9,13],    /* 耐耗-10% */
+      ['hands',10,13],  /* 受伤获耐 */
+      ['hands',11,18],  /* 打断- */
+      ['head',7,9],     /* 击杀回耐 */
+      ['head',4,12],    /* 流血积累（与另一件叠加） */
+      ['offhand',9,10]  /* 受伤获耐 */
+    ]);
+    if(load){
+      Object.keys(load).forEach(function(k){
+        const gems=[];
+        load[k].forEach(function(pr){gems.push(g(pr[0]));gems.push(g(pr[1]));});
+        if(k==='offhand'){while(gems.length<2)gems.push(null);st.slots.offhand={cap:2,gems:gems};}
+        else st.slots[k]=sl(gems);
+      });
+    }else{
+      st.slots.weapon=sl([g(4),g(5),null,g(10)]);
+      st.slots.chest=sl([g(2),g(13),g(4),g(12)]);
+      st.slots.legs=sl([g(9),g(12),null,g(13)]);
+      st.slots.hands=sl([g(10),g(13),g(11),g(18)]);
+      st.slots.head=sl([g(7),g(9),g(4),g(12)]);
+      st.slots.offhand={cap:2,gems:[g(9),g(10)]};
+    }
     loadout={
       mainW:4,offW:'38',cls:14,
       rm:[skillId('闪现打击'),skillId('愤怒啸叫'),skillId('余震'),skillId('屠戮')],
@@ -2406,6 +2487,9 @@ document.addEventListener('click',function(ev){
   else if(act==='pickFrevPair'){
     if(S.picker&&S.picker.type==='frev'){
       const pk=S.picker, sl=S.slots[pk.slot], a=+el.dataset.a, b=+el.dataset.b;
+      if(gemDupOnItem(pk.slot,a,pk.pair)||gemDupOnItem(pk.slot,a,pk.pair+1)||gemDupOnItem(pk.slot,b,pk.pair)||gemDupOnItem(pk.slot,b,pk.pair+1)){
+        S.flash=t('gemDupBlock');render();return;
+      }
       while(sl.gems.length<pk.pair+2){sl.gems.push(null);sl.cap=sl.gems.length;}
       const tA=sl.gems[pk.pair]?sl.gems[pk.pair].tier:0;
       const tB=sl.gems[pk.pair+1]?sl.gems[pk.pair+1].tier:0;
@@ -3735,15 +3819,17 @@ function frevPairList(out,pk){
   const tA=sl.gems[pk.pair]?sl.gems[pk.pair].tier:0;
   const tB=sl.gems[pk.pair+1]?sl.gems[pk.pair+1].tier:0;
   if(!pairs.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+  const otherG=sl.gems.filter(function(gg,i){return i!==pk.pair&&i!==pk.pair+1&&gg;}).map(function(gg){return gg.gem;});
   pairs.forEach(function(pr){
     const a=pr[0],b=pr[1];
     const la=gemLv(a,tA), lb=gemLv(b,tB), lv=Math.floor((la+lb)/2);
     const cur=sl.gems[pk.pair], cur2=sl.gems[pk.pair+1];
     const isCur=!!(cur&&cur2&&((cur.gem===a&&cur2.gem===b)||(cur.gem===b&&cur2.gem===a)));
+    const dup=(otherG.indexOf(a)>=0||otherG.indexOf(b)>=0);
     const ps=fusionParts(a,b,lv,Q);
-    out.push('<button type="button" class="pick-row frev-pair'+(isCur?' on':'')+'" data-act="pickFrevPair" data-a="'+a+'" data-b="'+b+'">'
+    out.push('<button type="button" class="pick-row frev-pair'+(isCur?' on':'')+(dup?' used':'')+'" data-act="pickFrevPair" data-a="'+a+'" data-b="'+b+'"'+(dup?' disabled':'')+'>'
       +'<span class="pr-top"><b>'+dotHtml(a)+'<span>'+escHtml(gemName(a))+'</span><small class="gfx">['+escHtml(gemShortLabel(a,la))+']</small> ＋ '+dotHtml(b)+'<span>'+escHtml(gemName(b))+'</span><small class="gfx">['+escHtml(gemShortLabel(b,lb))+']</small></b>'
-      +'<span class="pr-tags"><span class="pr-tag">Lv.'+lv+'</span>'+(isCur?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+      +'<span class="pr-tags"><span class="pr-tag">Lv.'+lv+'</span>'+(isCur?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+(dup?'<span class="pr-tag warn">'+t('gemDupTag')+'</span>':'')+'</span></span>'
       +'<span class="pr-desc frev-val">'+valSpans({k:k,parts:ps})+'</span>'
       +(isGranitePair(a,b,k)?'<span class="pr-desc warn">※ '+t('revGranite')+'</span>':'')
       +'</button>');
@@ -3767,9 +3853,11 @@ function updatePickerList(){
     if(!ids.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
     ids.forEach(function(g){
       const on=!!(curG&&curG.gem===g);
-      out.push('<button type="button" class="pick-row gem-pick'+(on?' on':'')+'" data-act="pickGem" data-g="'+g+'">'
+      const dup=!on&&gemDupOnItem(S.sel,g,pk.idx);
+      out.push('<button type="button" class="pick-row gem-pick'+(on?' on':'')+(dup?' used':'')+'" data-act="pickGem" data-g="'+g+'"'+(dup?' disabled':'')+'>'
         +'<span class="pr-top"><b>'+dotHtml(g)+'<span>'+escHtml(gemName(g))+'</span></b><span class="pr-tags"><span class="pr-tag">['+escHtml(gemShortLabel(g,gemLv(g,tier)))+']</span>'
-        +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
+        +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')
+        +(dup?'<span class="pr-tag warn">'+t('gemDupTag')+'</span>':'')+'</span></span>'
         +'<span class="pr-desc">'+hl(E[g].title)+'</span></button>');
     });
   }else if(pk.type==='armor'){
