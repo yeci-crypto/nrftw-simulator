@@ -1179,6 +1179,7 @@ function retOf(i,counts){return exempt(i)?Q:interp(raw[i][0],counts[i]);}
 
 /* ==== 02_i18n_zh.js ==== */
 const ZH={
+ presetGreat:'大剑士流', presetGreatDesc:'暴击修正版 · 骑士大剑：护甲全紫 1 孔吃 3 条词条（4 条暴击几率 + 3 条暴击伤害 + 体力/专注/生命循环），6 颗钻石 ×2.0 升华堆暴伤 +168%，武器白 4 孔锁 石英+陨石 闪电灌注 + 钻石+蓝玉 对失衡暴伤；核心换 凶猛+静息 修耐力，卸下前空翻飞踢。', presetGreatNotes:'词条（紫护甲 1 孔，数值随机骰）：头 暴击几率/专注获取率/暴击伤害；胸 暴击几率/暴击伤害/最大生命；手 暴击几率/体力恢复/暴击伤害；腿 暴击几率/体力恢复/体力消耗减少；烟斗 蓄力攻击伤害/技能伤害/专注获取率。.目标：4 条暴击几率合计骰到 60~70%（静态 85~90%，战斗 3 球封顶）；溢 100% 把最低一条换 闪电伤害 或 暴击伤害。宝石全 Lv.21（当前版本仅 Lv.21）：武器 石英+陨石｜钻石+蓝玉；头/胸/手/腿/烟斗 各 1 颗钻石（同种 6 颗保留 50% → 暴伤 +168%；对失衡 +30%；闪电 +8%；专注上限 −15%）。技能：推进 + 棱堡冲锋。核心：锋锐/修补匠/凶猛/静息/生命 = 10 容（脓液解锁）。吸血 20%（墓穴之渴 10% + 烟斗 10%）；护甲紫装各 2 条受苦留空。副手「倚翠烟斗」图鉴未收录，用「致命嗜好」烟斗占位（+10% 吸血未计入）。',
  title:'恶意不息模拟器', subtitle:'恶意不息 · 宝石图鉴 + 职业图鉴 BUILD 36880',
  ghRepoLink:'GitHub 仓库', ghWelcome:'欢迎使用「投稿」功能把你的配装分享到 GitHub 仓库，方便其他玩家直接导入使用',
  demo:'示例配装', reset:'新建配装（清空当前）', dollTitle:'塞利姆', weapon1:'单手武器', weapon2:'双手武器',
@@ -1340,7 +1341,7 @@ const ZH={
   +'<li><b>词条区（蓝 / 紫稀有度）</b>：词条标题栏右侧「＋ 添加附魔词条」按预算（4 − 宝石孔数）逐条添加，预算用尽或宝石占满总槽位时不显示；词条槽位与其它槽位同风格——卡片无序号、整卡点击打开词条选择器更换（同名词条每件限 1 条，当前词条自动滚动并高亮），右上角「取出」移除；两栏排布（奇数最后一张横向铺满）。紫装另有 2 条紫色边框的「受苦」槽（负面词条池，同样整卡点击选择 / 取出）。选择器按当前部位掩码过滤（数据：trainer 公测 forge_rules，1,010 条全量汉化）；每条含说明（{0} 为掉落等级 0→10 的随机数值区间）、适用部位、掉落等级与概率；「职业专属词条」（facet）由派系特质解锁。装备上每个词条数值随机骰出，模拟器不做附魔模拟、仅作配装参考。</li>'
   +'<li><b>同件装备不可镶嵌同名宝石（实测补充 2026-12-25）</b>：图鉴与 Wiki 均未记载、由游戏内实测确认——同一件装备的孔位不能插入同名宝石（跨装备不受限，同种保留比例照常计算）。选择器对同件已镶宝石置灰，融合反推装入同样校验；内置配装已按「融合对跨部位再分配」逻辑重排：全部融合效果保留、每件装备内宝石互不相同。</li>'
   +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（Cerim Cores，数据取自 norestforthewicked.gg PTR 公测数据：63 条核心条目与进度表）。Lv30 全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。核心槽按两栏排布（每行两槽，奇数时末尾一槽横向铺满）；槽位卡无序号，名称与英文名 / 容量同行显示；整卡点击更换、右上角「取出」移除，选择器打开时自动滚动到当前核心。配装快照会保存核心与脓液解锁状态。</li>'
-  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
+  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；另内置两套骑士大剑：「暴力推进流」（蓄力「推进」单发 + 失衡暴伤）与「大剑士流」（暴击修正版：护甲/烟斗紫装 1 孔各带 3 条词条，武器白 4 孔锁 石英+陨石 闪电灌注，6 颗钻石按 Lv.21 堆暴伤 +168%，核心 锋锐/修补匠/凶猛/静息/生命 共 10 容量含脓液解锁））；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
   +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
   +'</ul>'
 };
@@ -2449,6 +2450,65 @@ function builtinPresetData(bi){
       },
       rings:['Fierce Ring','Stone Tusk Ring','Solace Ring']
     };
+  }else if(bi===2){
+    /* 大剑士流 · 暴击修正版：骑士大剑 · 护甲全紫 1 孔吃 3 条词条（4 条暴击几率 + 3 条暴击伤害 + 循环），
+       武器白 4 孔双融合保 石英+陨石 闪电灌注，烟斗紫 1 孔 3 词条，核心换 凶猛+静息 修耐力循环 */
+    function sl1(gm){return {cap:1,gems:[g(gm)]};}
+    st.slots.weapon=sl([g(1),g(16),g(7),g(8)]);   /* 石英+陨石=闪电灌注；钻石+蓝玉=对失衡暴伤+30% + 闪避耗耐−30% */
+    st.slots.head=sl1(7);                         /* 紫 1 孔：钻石 ×2.0 升华 */
+    st.slots.chest=sl1(7);
+    st.slots.hands=sl1(7);
+    st.slots.legs=sl1(7);
+    st.slots.offhand={cap:1,gems:[g(7)]};         /* 烟斗紫 1 孔：钻石 ×2.0 */
+    loadout={
+      mainW:14,offW:'',cls:classIdByZh('骑士'), /* 副手为烟斗：offW 留空，类型由 gear.offhand（烟斗）判定 */
+      rm:[skillId('推进'),skillId('棱堡冲锋'),null,null],  /* 卸下前空翻飞踢（省 25 体力） */
+      ro:[null,null],
+      ts:{
+        off:[traitIdByZh('驭雷者','导体'),traitIdByZh('圣战骑士','祝圣之地')],
+        def:[traitIdByZh('预言者','墓穴之渴'),traitIdByZh('骑士','全身铠甲')],
+        utl:[traitIdByZh('圣战骑士','净化邪祟')],
+        asc:[traitIdByZh('驭雷者','暴风导体')]
+      },
+      gear:{
+        weapon:'Claymore',
+        offhand:'Deadly Habit', /* 烟斗占位：倚翠烟斗图鉴未收录（+10% 吸血未计入） */
+        head:"Heavy Feather's Nest",
+        chest:'Heavy Feather Armor',
+        hands:'Heavy Feather Mitts',
+        legs:'Heavy Feather Leg Guards'
+      },
+      rings:['Fierce Ring','Solace Ring','Stone Tusk Ring'],
+      cores:[13,61,26,19,2,null],ichor:true, /* 锋锐 暴击率+10% · 修补匠 闪电+10% · 凶猛 攻击耗耐−15% · 静息 耐力消耗−10% · 生命 +10% = 10 容 */
+      rar:{weapon:0,head:2,chest:2,hands:2,legs:2,offhand:2}, /* 护甲/烟斗紫：1 孔 + 3 条普通词条 + 2 条受苦（留空） */
+      ench:{
+        head:{n:[
+          {id:'646682319474952629'},  /* 暴击几率增加 +5% ~ +30% */
+          {id:'4069395749558495118'}, /* 专注获取率增加 +15% ~ +52.5% */
+          {id:'1700378892026403354'}  /* 暴击伤害增加 +15% ~ +65% */
+        ],c:[null,null]},
+        chest:{n:[
+          {id:'646682319474952629'},  /* 暴击几率增加 +5% ~ +30% */
+          {id:'1700378892026403354'}, /* 暴击伤害增加 +15% ~ +65% */
+          {id:'3715619667668972140'}  /* 最大生命值增加 +15% ~ +52.5% */
+        ],c:[null,null]},
+        hands:{n:[
+          {id:'646682319474952629'},  /* 暴击几率增加 +5% ~ +30% */
+          {id:'1289996960710132261'}, /* 体力恢复增加 +5% ~ +15% */
+          {id:'1700378892026403354'}  /* 暴击伤害增加 +15% ~ +65% */
+        ],c:[null,null]},
+        legs:{n:[
+          {id:'646682319474952629'},  /* 暴击几率增加 +5% ~ +30% */
+          {id:'3221914730249180615'}, /* 体力恢复增加 +20% ~ +70% */
+          {id:'3756151431117430255'}  /* 体力消耗减少 −15% ~ −52.5% */
+        ],c:[null,null]},
+        offhand:{n:[
+          {id:'2602393728273342303'}, /* 蓄力攻击伤害增加 +5% ~ +15% */
+          {id:'3326538519142724032'}, /* 技能伤害增加 +5% ~ +15% */
+          {id:'688592897021009747'}   /* 专注获取率增加 +10% ~ +20% */
+        ],c:[null,null]}
+      }
+    };
   }else{
     /* 鬼人流：刺剑 · 剑斗士 · 挨打反击（融合对经跨部位再分配，同件无重复宝石） */
     const load=distributePairs([
@@ -2502,15 +2562,21 @@ function builtinPresetData(bi){
   }
   return {v:1,ts:Date.now(),gems:{slots:st.slots},loadout:loadout};
 }
+function builtinI18n(bi){
+  if(bi===1)return {name:t('presetBrute'),desc:t('presetBruteDesc'),notes:t('presetBruteNotes')};
+  if(bi===2)return {name:t('presetGreat'),desc:t('presetGreatDesc'),notes:t('presetGreatNotes')};
+  return {name:t('presetBuiltin'),desc:t('presetBuiltinDesc'),notes:t('presetBuiltinNotes')};
+}
 function loadBuiltin(bi){
   bi=bi||0;
   applyPresetObject(builtinPresetData(bi));
   /* built-ins are read-only templates: no uuid in PRESETS → Save hidden, only Inherit allowed */
-  S.curPreset={uuid:'builtin'+bi,builtin:true,name:t(bi===1?'presetBrute':'presetBuiltin'),tag:t('presetBuiltinTag'),desc:t(bi===1?'presetBruteDesc':'presetBuiltinDesc'),notes:t(bi===1?'presetBruteNotes':'presetBuiltinNotes')};
+  const bi18n=builtinI18n(bi);
+  S.curPreset={uuid:'builtin'+bi,builtin:true,name:bi18n.name,tag:t('presetBuiltinTag'),desc:bi18n.desc,notes:bi18n.notes};
   setPresetBase();
   S.saveDlg=null;S.presetOpen=false;
   render();
-  toast(t('presetLoaded',{name:t('presetBuiltin')}));
+  toast(t('presetLoaded',{name:bi18n.name}));
 }
 
 function resetAll(){
@@ -4754,17 +4820,16 @@ function renderPresets(){
   out.push('<div class="picker-head"><h3>'+t('presetTitle')+'</h3><button type="button" class="btn sm" data-act="closePresets" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
   out.push('<div class="preset-tabs">'
     +'<button type="button" class="cls-chip'+(S.presetTab!=='builtin'?' on':'')+'" data-act="presetTab" data-v="user">'+t('presetTabUser')+' ('+PRESETS.length+')</button>'
-    +'<button type="button" class="cls-chip'+(S.presetTab==='builtin'?' on':'')+'" data-act="presetTab" data-v="builtin">'+t('presetTabBuiltin')+' (2)</button>'
+    +'<button type="button" class="cls-chip'+(S.presetTab==='builtin'?' on':'')+'" data-act="presetTab" data-v="builtin">'+t('presetTabBuiltin')+' (3)</button>'
     +'</div>');
   out.push('<div class="picker-tools"><span class="preset-meta">'+t('presetHint')+'</span></div>');
   out.push('<div class="picker-list" id="presetList">');
   if(S.presetTab==='builtin'){
     // built-in presets (read-only, inherit only)
-    [0,1].forEach(function(bi){
+    [0,1,2].forEach(function(bi){
       const bp=builtinPresetData(bi);
-      const nm=t(bi===1?'presetBrute':'presetBuiltin');
-      const de=t(bi===1?'presetBruteDesc':'presetBuiltinDesc');
-      const no=t(bi===1?'presetBruteNotes':'presetBuiltinNotes');
+      const b18=builtinI18n(bi);
+      const nm=b18.name, de=b18.desc, no=b18.notes;
       out.push('<div class="preset-row"><button type="button" class="pick-row preset-main" data-act="loadBuiltin" data-bi="'+bi+'">'
         +'<span class="pr-top"><b>'+escHtml(nm)+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(bp))+'</span></span></span>'
         +'<span class="pr-desc">'+escHtml(de)+'</span>'
