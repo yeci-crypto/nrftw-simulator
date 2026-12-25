@@ -463,15 +463,15 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 .bs-main{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:5px 22px 5px 8px;cursor:pointer;text-align:left;flex:1;min-width:0;color:var(--ink);font:inherit}
 .bs-name{font:700 12.5px/1.4 var(--font-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bs-sub{font-size:10px;color:var(--ink3);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.bs-x{flex:none;appearance:none;border:0;background:transparent;color:var(--red);font-size:11px;line-height:1.45;padding:0 2px;cursor:pointer;text-decoration:underline}
+.bs-x{position:absolute;top:5px;right:5px;appearance:none;border:0;background:transparent;color:var(--red);font-size:11px;line-height:1.45;padding:0 2px;cursor:pointer;text-decoration:underline;z-index:1}
 .bs-x:hover{background:var(--gold3)}
 .linkbtn.bs-x:hover{background:transparent}
-.bs-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:19px;padding:4px 5px 0 8px}
-.bs-head .bs-no,.bs-head .ts-no{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;padding-right:40px}
+.bs-line .bs-name,.bs-line .bs-sub{flex:0 1 auto;min-width:0}
 .bind-slot:not(.gear),.trait-slot{flex-direction:column;align-items:stretch}
 .bind-slot.filled:not(.gear),.trait-slot.filled{cursor:pointer}
 .bind-slot.filled:not(.gear):hover,.trait-slot.filled:hover{border-color:rgba(240,195,108,.55);background:rgba(240,195,108,.07)}
-.bind-slot.filled:not(.gear) .bs-main,.trait-slot.filled .bs-main{padding:1px 8px 6px 8px}
+.bind-slot.filled:not(.gear) .bs-main,.trait-slot.filled .bs-main{padding:4px 8px 6px 8px}
 .ts-group{margin-bottom:8px}
 .ts-label{display:inline-block;font:700 11.5px/1.6 var(--font-serif);letter-spacing:1px;color:var(--ink2);margin-bottom:3px}
 .sum-block{margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
@@ -1330,14 +1330,14 @@ const ZH={
   +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的融合卡片任意一处即可打开反推选择器（与孔位卡一样整卡可点）：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 Lv.1）。分类由效果标题语义判定，仅供查找。</li>'
   +'<li><b>模拟假设（非图鉴原文）</b>：图鉴不提供各装备实际孔位数，本模拟器默认主手 4 孔、副手 2 孔（各部位均可调 1–4 孔，副手孔位由所选装备决定：盾牌最多 4 孔、烟斗最多 3 孔、其他副手不可打孔——副手也不支持融合（均为实测补充 2026-12-25））；纸娃娃已移除单手 / 双手切换，六个部位始终全部生效。同一件装备的孔位按相邻两孔成对融合（1+2、3+4；四孔即两次融合，单数末尾一孔不融合），每对放两颗不同种宝石触发一条融合效果，且与单颗效果并存累加。以上为模拟口径，用于估算与对比。</li>'
   +'<li><b>职业与特质数据</b>：取自 WCKD 职业图鉴 BUILD 36880 —— 24 个职业、每职业 16 条特质（阶级 T1–T4、费用与进攻 / 防御 / 辅助 / 升华分类）、职业专属 Cerim 技能与 221 条符文（中英文名称与说明、适配武器）。机制据 Wiki（Development Insights / 2025-11 Q&amp;A）：职业由当前武器原型决定、无锁定；升级职业解锁特质，可跨职业自由混用。</li>'
-  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。槽位与宝石槽位同布局——两栏排布（奇数剩余横向铺满），半宽卡片名称与标签自动折行；整张已选槽位卡任意处点击即可打开选择器，右上角「取出」移除（点「取出」不弹选择器）。</li>'
+  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。槽位与宝石槽位同布局——两栏排布（奇数剩余横向铺满），半宽卡片自动折行；槽位卡不再显示「主手 1 / 进攻 1」等序号，名称与类别 / 消耗 / 费用信息同一行显示、说明在下一行；整张已选槽位卡任意处点击即可打开选择器，右上角「取出」移除（点「取出」不弹选择器）。所有选择器打开时自动滚动并高亮到当前已选项。</li>'
   +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
   +'<li><b>稀有度与附魔槽（实测规则建模 2026-12-25）</b>：每件装备可切换 白 / 蓝 / 紫 / 金 稀有度——白：4 孔 + 2 融合链、无附魔；蓝：最多 3 孔、附魔槽 = 4−孔数、无融合；紫：最多 3 孔、附魔槽 = (4−孔数) 普通 + 2 条受苦（诅咒）槽、无融合；金（独特）：1–4 孔、仅 1 条融合链、词条固定不可编辑。调整宝石孔位数即实时改变剩余附魔槽上限；附魔从当前部位可用词条池选择（同名每件限 1 条），数值随机骰出、模拟器显示区间，不参与宝石数值计算。</li>'
   +'<li><b>附魔词条查询</b>：forge 面板「附魔词条」按钮可查当前部位的全部可用词条（数据：trainer 公测 forge_rules，1,010 条全量汉化；按槽位掩码过滤）。每条含说明（{0} 为掉落等级 0→10 的随机数值区间）、适用部位、掉落等级与概率；「职业专属词条」（facet）由派系特质解锁。装备上每个词条数值随机骰出，模拟器不做附魔模拟、仅作配装参考。</li>'
   +'<li><b>同件装备不可镶嵌同名宝石（实测补充 2026-12-25）</b>：图鉴与 Wiki 均未记载、由游戏内实测确认——同一件装备的孔位不能插入同名宝石（跨装备不受限，同种保留比例照常计算）。选择器对同件已镶宝石置灰，融合反推装入同样校验；内置配装已按「融合对跨部位再分配」逻辑重排：全部融合效果保留、每件装备内宝石互不相同。</li>'
-  +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（Cerim Cores，数据取自 norestforthewicked.gg PTR 公测数据：63 条核心条目与进度表）。Lv30 全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。核心槽按两栏排布（每行两槽，奇数时末尾一槽横向铺满）；整卡点击更换、右上角「取出」移除。配装快照会保存核心与脓液解锁状态。</li>'
+  +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（Cerim Cores，数据取自 norestforthewicked.gg PTR 公测数据：63 条核心条目与进度表）。Lv30 全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。核心槽按两栏排布（每行两槽，奇数时末尾一槽横向铺满）；槽位卡无序号，名称与英文名 / 容量同行显示；整卡点击更换、右上角「取出」移除，选择器打开时自动滚动到当前核心。配装快照会保存核心与脓液解锁状态。</li>'
   +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
   +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
   +'</ul>'
@@ -3956,24 +3956,22 @@ function abilityIconHtml(id){const a=ABILITY[id];return iconImg(a&&a.icon);}
 function runeSlotHtml(side,i){
   const arr=(side==='main')?S.rm:S.ro;
   const id=arr[i];
-  const no=(side==='main'?t('mainTag'):t('offTag'))+' '+(i+1);
-  if(side==='off'&&!offEnabled())return '<div class="bind-slot off-disabled"><span class="bs-no">'+no+'</span><span class="bs-empty">'+t('offDisabled')+'</span></div>';
-  if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-no">'+no+'</span><span class="bs-empty">'+(side==='main'?t('slotEmptyRune'):t('slotEmptyOff'))+'</span></button>';
+  if(side==='off'&&!offEnabled())return '<div class="bind-slot off-disabled"><span class="bs-empty">'+t('offDisabled')+'</span></div>';
+  if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-empty">'+(side==='main'?t('slotEmptyRune'):t('slotEmptyOff'))+'</span></button>';
   return '<div class="bind-slot filled" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'">'
-    +'<div class="bs-head"><span class="bs-no">'+no+'</span><button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="'+side+'" data-i="'+i+'">'+t('removeGem')+'</button></div>'
-    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-name">'+abilityIconHtml(id)+'<span>'+escHtml(abName(id))+'</span></span><span class="bs-sub">'+escHtml(abLabel(id)+(ABILITY[id].cost?' · '+skillCostTxt(ABILITY[id].cost):''))+'</span><span class="bs-desc">'+hl(abDesc(id))+'</span></button>'
+    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-line"><span class="bs-name">'+abilityIconHtml(id)+'<span>'+escHtml(abName(id))+'</span></span><span class="bs-sub">'+escHtml(abLabel(id)+(ABILITY[id].cost?' · '+skillCostTxt(ABILITY[id].cost):''))+'</span></span><span class="bs-desc">'+hl(abDesc(id))+'</span></button>'
+    +'<button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="'+side+'" data-i="'+i+'">'+t('removeGem')+'</button>'
     +'</div>';
 }
 
 function traitSlotHtml(grp,i){
   const id=S.ts[grp][i];
-  const no=t('grp_'+grp)+' '+(i+1);
-  if(!id)return '<button type="button" class="trait-slot empty" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="ts-no">'+no+'</span><span class="bs-empty">'+t('slotEmptyTrait')+'</span></button>';
+  if(!id)return '<button type="button" class="trait-slot empty" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="bs-empty">'+t('slotEmptyTrait')+'</span></button>';
   const p=parseTrait(id), ci=p[0], ti=p[1], tr=CLASSES[ci]&&CLASSES[ci].traits[ti];
   if(!tr)return '';
   return '<div class="trait-slot filled" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'">'
-    +'<div class="bs-head"><span class="ts-no">'+no+'</span><button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="t-'+grp+'" data-i="'+i+'">'+t('removeGem')+'</button></div>'
-    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="bs-name">'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></span><span class="bs-sub">'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</span><span class="bs-desc">'+hl(traitDesc(ci,ti))+'</span></button>'
+    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="bs-line"><span class="bs-name">'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></span><span class="bs-sub">'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</span></span><span class="bs-desc">'+hl(traitDesc(ci,ti))+'</span></button>'
+    +'<button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="t-'+grp+'" data-i="'+i+'">'+t('removeGem')+'</button>'
     +'</div>';
 }
 
@@ -4401,12 +4399,14 @@ function updatePickerList(){
     if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
     let last=-1;
     pool.forEach(function(p){
-      const ci=p[0], ti=p[1], tr=CLASSES[ci].traits[ti], id=traitId(ci,ti), isUsed=(used.indexOf(id)>=0);
+      const ci=p[0], ti=p[1], tr=CLASSES[ci].traits[ti], id=traitId(ci,ti);
+      const isCur=(id===cur);
+      const isUsed=!isCur&&(used.indexOf(id)>=0);
       if(ci!==last){out.push('<div class="pick-group">'+clsIconHtml(ci)+' '+clsName(CLASSES[ci])+' <small>'+clsAlt(CLASSES[ci])+'</small></div>');last=ci;}
-      out.push('<button type="button" class="pick-row'+(isUsed?' used':'')+'" data-act="pickTrait" data-id="'+id+'"'+(isUsed?' disabled':'')+'>'
+      out.push('<button type="button" class="pick-row'+(isCur?' on':'')+(isUsed?' used':'')+'" data-act="pickTrait" data-id="'+id+'"'+(isUsed?' disabled':'')+'>'
         +'<span class="pr-top"><b>'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></b><span class="pr-tags">'
         +'<span class="pr-tag">T'+tr.tier+'</span><span class="pr-tag">'+catName(tr.cat)+'</span><span class="pr-tag">'+t('costShort')+' '+tr.cost+'</span>'
-        +(isUsed?'<span class="pr-tag cur">'+t('alreadyPicked')+'</span>':'')+'</span></span>'
+        +(isCur?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':(isUsed?'<span class="pr-tag cur">'+t('alreadyPicked')+'</span>':''))+'</span></span>'
         +'<span class="pr-desc">'+escHtml(traitDesc(ci,ti))+'</span></button>');
     });
   }else{
@@ -4447,6 +4447,15 @@ function updatePickerList(){
     }
   }
   box.innerHTML=out.join('');
+  /* 打开 / 切换时默认滚动到当前已选项（搜索中不打扰输入） */
+  if(!q){
+    const curEl=box.querySelector('.pick-row.on');
+    if(curEl){
+      const br=box.getBoundingClientRect(), er=curEl.getBoundingClientRect();
+      const want=(er.top-br.top)+box.scrollTop-(box.clientHeight-curEl.offsetHeight)/2;
+      box.scrollTop=Math.max(0,want);
+    }
+  }
 }
 
 /* ==== 08j_presets.js ==== */
@@ -5425,14 +5434,13 @@ function coreCapMax(){return S.ichor?10:8;}
 function coreCapUsed(){return S.cores.reduce(function(a,id,i){if(id==null||i>=coreSlotsMax())return a;const c=CORE_BY_ID[id];return a+(c?c[3]:0);},0);}
 
 function coreSlotHtml(i){
-  const no=t('coreSlotN',{n:i+1});
-  if(i>=coreSlotsMax())return '<div class="bind-slot off-disabled" title="'+escAttr(t('coreLockHint'))+'"><span class="bs-no">'+no+'</span><span class="bs-empty">'+t('coreLockHint')+'</span></div>';
+  if(i>=coreSlotsMax())return '<div class="bind-slot off-disabled" title="'+escAttr(t('coreLockHint'))+'"><span class="bs-empty">'+t('coreLockHint')+'</span></div>';
   const id=S.cores[i];
-  if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-no">'+no+'</span><span class="bs-empty">'+t('coreSlotEmpty')+'</span></button>';
+  if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-empty">'+t('coreSlotEmpty')+'</span></button>';
   const c=CORE_BY_ID[id];
   return '<div class="bind-slot filled" data-act="openSlot" data-kind="core" data-i="'+i+'">'
-    +'<div class="bs-head"><span class="bs-no">'+no+'</span><button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="core" data-i="'+i+'">'+t('removeGem')+'</button></div>'
-    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-name"><span>'+escHtml(c[2])+'</span></span><span class="bs-sub">'+escHtml(c[1]+' · '+t('coreCapTag',{v:c[3]}))+'</span><span class="bs-desc">'+hl(c[4])+'</span></button>'
+    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-line"><span class="bs-name"><span>'+escHtml(c[2])+'</span></span><span class="bs-sub">'+escHtml(c[1]+' · '+t('coreCapTag',{v:c[3]}))+'</span></span><span class="bs-desc">'+hl(c[4])+'</span></button>'
+    +'<button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="core" data-i="'+i+'">'+t('removeGem')+'</button>'
     +'</div>';
 }
 function renderCores(){
