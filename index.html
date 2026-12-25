@@ -94,6 +94,22 @@ h3.forge-sec{margin-top:14px}
 .btn.ec-add{width:100%;border-style:dashed;color:var(--ink3);justify-content:center}
 .ench-col .ench-card{padding:6px 8px}
 .ench-col{display:block}
+.srow{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);padding:3px 8px;margin-bottom:4px;min-width:0}
+.srow.empty{border-style:dashed;background:transparent;padding:0}
+.srow.empty .gemfield.empty{border:0;background:transparent}
+.srow .gemfield{border:0;background:transparent;padding:0;flex:none;width:auto}
+.srow-q{flex:none;display:flex;align-items:center;gap:4px}
+.srow-q .seg.sock-q{display:inline-flex}
+.srow-q .ex-auto{font-size:10.5px;color:var(--ink3);white-space:nowrap}
+.srow-val{flex:1;min-width:0;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow-val b{color:var(--ink);font-variant-numeric:tabular-nums}
+.srow-rm{flex:none}
+.sfus{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line2);background:var(--panel2);padding:3px 8px;margin-bottom:4px;font-size:12px;color:var(--ink2);cursor:pointer;text-align:left;min-width:0}
+.sfus.on{color:var(--ink);border-color:var(--gold2)}
+.sfus.empty{cursor:default;color:var(--ink3);border-style:dashed;background:transparent}
+.sfus-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfus-lv{flex:none;font-variant-numeric:tabular-nums}
+.sfus-tip{margin-left:auto;flex:none;font-size:10.5px;color:var(--ink3)}
 .rar-seg .on{background:linear-gradient(180deg,#f9dc98,#dba650);border-color:#ffe8b0;color:#1b1206;font-weight:700}
 .rar-seg button{font-size:12px;padding:3px 10px}
 .dark .rar-seg button,.rar-seg button{background:rgba(255,255,255,.06)}
@@ -1203,6 +1219,7 @@ const ZH={
  rarNoFuse:'蓝 / 紫装不支持融合', enchSlotsTitle:'附魔槽（普通 {n} / 共 {m}）', enchPurple:'受苦', enchSlotN:'附魔 {n}', enchPick:'选择附魔词条…', enchNote:'词条数值在区间内随机骰出（模拟器显示区间）；同名词条每件装备限 1 条；紫装的 2 条受苦词条为负面/代价词条。',
  affixBtn:'附魔词条', affixTitle:'附魔词条', affixFacet:'职业专属词条', affixDropLv:'掉落等级 {n}', affixFreq:'掉落概率 {p}',
  affixNote:'数据：trainer forge_rules（公测 1,010 条词条全量汉化，本列表按当前部位过滤）；[数值] 为掉落等级 0→10 的随机区间，装备上实际骰出其中之一；「职业专属词条」为派系特质解锁的 facet 词条。',
+ pairNeedOne:'还差一颗——相邻两孔放入不同宝石即可触发融合，点击上一行可反推',
  offNoFuse:'副手不支持融合（实测）', offNoSocketHint:'当前副手不支持打孔', offCapShield:'盾牌：最多 4 孔', offCapPipe:'烟斗：最多 3 孔', offCapNone:'其他副手：不可打孔',
  gemDupTag:'同件已镶', gemDupBlock:'同一件装备不能镶嵌同名宝石（实测规则）——请换一颗或换一件。',
  corePickTitle:'选择核心', coreSlotN:'核心 {n}', coreCapTag:'容量 {v}', coreOff:'当前不可用', coreWorn:'已装备', coreUnlock:'解锁', corePickNote:'数据源：norestforthewicked.gg PTR（公测 63 核心条目 + 进度表）；中文名与说明为暂译，以游戏内为准。Lv30 全点核心为 5 槽 / 8 容量；装备总容量每超 1 点，受到伤害 +10%。',
@@ -1369,6 +1386,7 @@ const EN={
  rarNoFuse:'Blue / Purple gear cannot fuse', enchSlotsTitle:'Enchant slots (normal {n} / {m} total)', enchPurple:'cursed', enchSlotN:'Enchant {n}', enchPick:'Pick an affix…', enchNote:'Affix values roll within the range (the simulator shows the span); one affix per name per item; purple gear adds 2 cursed slots with downside affixes.',
  affixBtn:'Affixes', affixTitle:'Affixes', affixFacet:'facet', affixDropLv:'drop level {n}', affixFreq:'drop rate {p}',
  affixNote:'Data: trainer forge_rules (all 1,010 Open Beta affixes, fully localized; filtered by current slot); [range] is the roll span across drop levels 0→10; facet affixes unlock via faction traits.',
+ pairNeedOne:'One more gem — socket two different gems in adjacent slots to fuse (click above to reverse-look-up)',
  offNoFuse:'Off-hand does not fuse (verified)', offNoSocketHint:'This off-hand cannot be socketed', offCapShield:'Shield: up to 4 sockets', offCapPipe:'Pipe: up to 3 sockets', offCapNone:'Other off-hands: no sockets',
  gemDupTag:'already on this item', gemDupBlock:'The same gem cannot be socketed twice on one item (verified in game) — pick another gem or another item.',
  corePickTitle:'Pick a core', coreSlotN:'Core {n}', coreCapTag:'cap {v}', coreOff:'unavailable', coreWorn:'equipped', coreUnlock:'unlock', corePickNote:'Data: norestforthewicked.gg PTR (63 cores + progression, Open Beta); translations provisional; in-game values prevail. At Lv30 with all points in cores: 5 slots / 8 capacity; each point of capacity over the limit adds +10% damage taken.',
@@ -1884,22 +1902,52 @@ function pairLinkHtml(sl,key,M,a){
   return '<div class="pair-link"><button type="button" class="pair-fx idle" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'"><div class="pf-title">'+hint+'</div><div class="pf-hint">'+t('frevOpen')+'</div></button></div>';
 }
 
+function socketRowHtml(sl,idx,M,key){
+  const sock=sl.gems[idx];
+  const rm='<button type="button" class="linkbtn" data-act="rmGem" data-i="'+idx+'">'+t('removeGem')+'</button>';
+  if(!sock){
+    return '<div class="srow empty"><button type="button" class="gemfield empty" data-act="openGem" data-i="'+idx+'" aria-label="'+t('socketN',{n:idx+1})+'"><span class="gf-empty">＋ '+t('pickGem')+'</span></button></div>';
+  }
+  const lv=socketLv(sock), e=E[sock.gem];
+  const pct=e.curve.indexOf('%')>=0;
+  const base=scaled(sock.gem,lv,0);
+  const baseT=display(base===null?null:mult(base,Q),pct,true);
+  const ex=(M.exMap&&M.exMap[key])?M.exMap[key][idx]:0;
+  const finT=display(singleX(sock,M.counts,ex),pct,true);
+  let val='';
+  if(baseT!==finT)val='<span class="was">'+baseT+'</span> → ';
+  val+=finT;
+  return '<div class="srow">'
+    +'<button type="button" class="gemfield" data-act="openGem" data-i="'+idx+'" aria-label="'+t('socketN',{n:idx+1})+'">'+dotHtml(sock.gem)+'<span class="gf-name">'+gemName(sock.gem)+'</span><small class="gfx">['+escHtml(gemShortLabel(sock.gem,lv))+']</small></button>'
+    +'<span class="srow-q">'+sockQHtml(idx,sock,M,key)+'</span>'
+    +'<span class="srow-val">= <b>'+val+'</b></span>'
+    +'<span class="srow-rm">'+rm+'</span>'
+    +'</div>';
+}
+function pairFusRowHtml(sl,key,M,a){
+  const fusN=slotFusN(key,sl.gems.length);
+  if((a>>1)>=fusN)return '';
+  let fus=null;
+  M.lines.forEach(function(l){if(l.kind==='fusion'&&l.slot===key&&l.pair===a)fus=l;});
+  const A=sl.gems[a],B=sl.gems[a+1];
+  if(!fus){
+    if(!A&&!B)return '';
+    return '<div class="sfus empty">'+t('pairNeedOne')+'</div>';
+  }
+  const e=E[fus.k];
+  return '<button type="button" class="sfus on" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'">'
+    +'<span class="sfus-name">'+(e.flag?'⚠ ':'')+escHtml(e.title)+'</span>'
+    +valSpans(fus)
+    +'<span class="sfus-lv">Lv.'+fus.lv+'</span>'
+    +'<span class="sfus-tip">'+t('frevOpenTip')+'</span></button>';
+}
 function socketHtml(sl,M,key){
   const out=[], n=sl.gems.length;
   if(!n)return '<p class="empty">'+t(key==='offhand'?'offNoSocketHint':'noSockets')+'</p>';
-  if(key==='offhand'){
-    for(let a=0;a<n;a++)out.push('<div class="sock-pair solo">'+socketCardHtml(sl,a,M,key)+'</div>');
-    out.push('<p class="micro">'+t('offNoFuse')+'</p>');
-    return out.join('');
-  }
-  const fusN=slotFusN(key,n);
   for(let a=0;a<n;a+=2){
-    if(a+1<n){
-      const cut=(a>>1)>=fusN;
-      out.push('<div class="sock-pair'+(cut?' cut':'')+'">'+socketCardHtml(sl,a,M,key)+pairLinkHtml(sl,key,M,a)+socketCardHtml(sl,a+1,M,key)+'</div>');
-    }else{
-      out.push('<div class="sock-pair solo">'+socketCardHtml(sl,a,M,key)+'</div>');
-    }
+    out.push(socketRowHtml(sl,a,M,key));
+    if(a+1<n)out.push(socketRowHtml(sl,a+1,M,key));
+    out.push(pairFusRowHtml(sl,key,M,a));
   }
   return out.join('');
 }
