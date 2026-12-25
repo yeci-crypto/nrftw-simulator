@@ -90,6 +90,10 @@ h3{font:700 14px/1.4 var(--font-serif);letter-spacing:.8px;margin:0 0 6px}
 .ench-card .ec-txt{font-size:12px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
 .ench-card .ec-x{position:absolute;top:4px;right:4px}
 .ench-card .btn.ec-pick{border:0;background:transparent;padding:4px 0;text-align:left;color:var(--ink3)}
+h3.forge-sec{margin-top:14px}
+.btn.ec-add{width:100%;border-style:dashed;color:var(--ink3);justify-content:center}
+.ench-col .ench-card{padding:6px 8px}
+.ench-col{display:block}
 .rar-seg .on{background:linear-gradient(180deg,#f9dc98,#dba650);border-color:#ffe8b0;color:#1b1206;font-weight:700}
 .rar-seg button{font-size:12px;padding:3px 10px}
 .dark .rar-seg button,.rar-seg button{background:rgba(255,255,255,.06)}
@@ -1195,7 +1199,8 @@ const ZH={
  addTrait:'加入特质栏', inBar:'已选', traitBar:'特质栏', traitFull:'特质栏已满（最多 {max} 个）',
  traitEmpty:'尚未选择特质。不同职业的特质可自由混用（Wiki）。', traitMaxNote:'栏位上限 3 为模拟设定',
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
- tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（Lv30）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', rarNoFuse:'蓝 / 紫装不支持融合', enchSlotsTitle:'附魔槽（普通 {n} / 共 {m}）', enchPurple:'受苦', enchSlotN:'附魔 {n}', enchPick:'选择附魔词条…', enchNote:'词条数值在区间内随机骰出（模拟器显示区间）；同名词条每件装备限 1 条；紫装的 2 条受苦词条为负面/代价词条。',
+ tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（Lv30）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', forgeSecGems:'宝石', forgeSecAffix:'词条', enchAdd:'添加附魔词条', enchWhite:'白装不可附魔。', enchFixedNote:'金装词条固定（ innate ），不可编辑。', enchBudget:'已用 {u}/{m}',
+ rarNoFuse:'蓝 / 紫装不支持融合', enchSlotsTitle:'附魔槽（普通 {n} / 共 {m}）', enchPurple:'受苦', enchSlotN:'附魔 {n}', enchPick:'选择附魔词条…', enchNote:'词条数值在区间内随机骰出（模拟器显示区间）；同名词条每件装备限 1 条；紫装的 2 条受苦词条为负面/代价词条。',
  affixBtn:'附魔词条', affixTitle:'附魔词条', affixFacet:'职业专属词条', affixDropLv:'掉落等级 {n}', affixFreq:'掉落概率 {p}',
  affixNote:'数据：trainer forge_rules（公测 1,010 条词条全量汉化，本列表按当前部位过滤）；[数值] 为掉落等级 0→10 的随机区间，装备上实际骰出其中之一；「职业专属词条」为派系特质解锁的 facet 词条。',
  offNoFuse:'副手不支持融合（实测）', offNoSocketHint:'当前副手不支持打孔', offCapShield:'盾牌：最多 4 孔', offCapPipe:'烟斗：最多 3 孔', offCapNone:'其他副手：不可打孔',
@@ -1360,7 +1365,8 @@ const EN={
  addTrait:'Add trait', inBar:'Added', traitBar:'Trait loadout', traitFull:'Trait loadout full (max {max})',
  traitEmpty:'No traits selected yet. Traits from any class can be mixed freely (wiki).', traitMaxNote:'Slot cap 3 is a simulator assumption',
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
- tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsRunes:'Runes', hsRunesSub:'rune skills {n}/6', hsCore:'Core', hsCoreCap:'capacity {u}/{c}', coreTitle:'Cores (Celim)', coreStats:'cores {n}/{sm} · capacity {u}/{c}', coreIchorToggle:'Plague Ichor cores unlocked', coreIchorHint:'With all 6 Plague Ichor cores: slots 5→6, capacity 8→10 (Lv30)', coreOver:'⚠ Overloaded by {d} capacity: damage taken +{p}% (+10% per point)', coreSlotsTitle:'Core slots', coreSlotsHint:'Each core takes one slot and consumes capacity; cores are unique', coreSlotEmpty:'＋ pick a core', coreLockHint:'Requires Plague Ichor cores unlocked (6 slots)', rarNoFuse:'Blue / Purple gear cannot fuse', enchSlotsTitle:'Enchant slots (normal {n} / {m} total)', enchPurple:'cursed', enchSlotN:'Enchant {n}', enchPick:'Pick an affix…', enchNote:'Affix values roll within the range (the simulator shows the span); one affix per name per item; purple gear adds 2 cursed slots with downside affixes.',
+ tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsRunes:'Runes', hsRunesSub:'rune skills {n}/6', hsCore:'Core', hsCoreCap:'capacity {u}/{c}', coreTitle:'Cores (Celim)', coreStats:'cores {n}/{sm} · capacity {u}/{c}', coreIchorToggle:'Plague Ichor cores unlocked', coreIchorHint:'With all 6 Plague Ichor cores: slots 5→6, capacity 8→10 (Lv30)', coreOver:'⚠ Overloaded by {d} capacity: damage taken +{p}% (+10% per point)', coreSlotsTitle:'Core slots', coreSlotsHint:'Each core takes one slot and consumes capacity; cores are unique', coreSlotEmpty:'＋ pick a core', coreLockHint:'Requires Plague Ichor cores unlocked (6 slots)', forgeSecGems:'Gems', forgeSecAffix:'Affixes', enchAdd:'Add affix', enchWhite:'White items cannot be enchanted.', enchFixedNote:'Unique gear has fixed affixes and cannot be edited.', enchBudget:'{u}/{m} used',
+ rarNoFuse:'Blue / Purple gear cannot fuse', enchSlotsTitle:'Enchant slots (normal {n} / {m} total)', enchPurple:'cursed', enchSlotN:'Enchant {n}', enchPick:'Pick an affix…', enchNote:'Affix values roll within the range (the simulator shows the span); one affix per name per item; purple gear adds 2 cursed slots with downside affixes.',
  affixBtn:'Affixes', affixTitle:'Affixes', affixFacet:'facet', affixDropLv:'drop level {n}', affixFreq:'drop rate {p}',
  affixNote:'Data: trainer forge_rules (all 1,010 Open Beta affixes, fully localized; filtered by current slot); [range] is the roll span across drop levels 0→10; facet affixes unlock via faction traits.',
  offNoFuse:'Off-hand does not fuse (verified)', offNoSocketHint:'This off-hand cannot be socketed', offCapShield:'Shield: up to 4 sockets', offCapPipe:'Pipe: up to 3 sockets', offCapNone:'Other off-hands: no sockets',
@@ -1486,7 +1492,7 @@ function freshState(){
     rings:[null,null,null],
     cores:[null,null,null,null,null,null],ichor:false,
     rar:{weapon:0,head:0,chest:0,hands:0,legs:0,offhand:0},
-    ench:{weapon:[],head:[],chest:[],hands:[],legs:[],offhand:[]}};
+    ench:{weapon:{n:[],c:[null,null]},head:{n:[],c:[null,null]},chest:{n:[],c:[null,null]},hands:{n:[],c:[null,null]},legs:{n:[],c:[null,null]},offhand:{n:[],c:[null,null]}}};
 }
 let S=freshState();
 function activeKeys(){return ORDER_1H;}
@@ -1703,6 +1709,29 @@ function enchSlots(key){
   const normal=(r===1)?Math.max(0,4-cap):((r===2)?Math.max(0,4-cap):0);
   const purple=(r===2)?2:0;
   return {normal:normal,purple:purple,total:normal+purple};
+}
+
+/* 词条添加余量：蓝/紫 预算(4-孔数) 减去已添加条数 */
+function enchCanAdd(key){
+  const r=(S.rar&&S.rar[key])||0;
+  if(r!==1&&r!==2)return false;
+  const ec=enchSlots(key);
+  const n=(S.ench[key]&&S.ench[key].n)?S.ench[key].n.length:0;
+  return n<ec.normal;
+}
+/* 词条区数据统一形态：{n:[],c:[null,null]}；兼容旧数组快照 */
+function enchShape(key){
+  const v=S.ench[key];
+  if(!v||typeof v!=='object'||!('n' in v))return {n:Array.isArray(v)?v.slice():[],c:[null,null]};
+  return v;
+}
+function trimEnch(key){
+  const r=(S.rar&&S.rar[key])||0, cap=S.slots[key]?S.slots[key].cap:0;
+  const maxN=(r===1||r===2)?Math.max(0,4-cap):0;
+  const v=enchShape(key);
+  if(v.n.length>maxN)v.n.length=maxN;
+  if(r!==2)v.c=[null,null];
+  S.ench[key]=v;
 }
 
 /* ==== 05b_doll.js ==== */
@@ -2049,35 +2078,57 @@ function renderForge(M){
   }else{
     out.push('<span class="micro">'+t('rarNoFuse')+'</span>');
   }
-  out.push('<button type="button" class="btn sm ghost" data-act="openAffix">'+t('affixBtn')+'</button><button type="button" class="btn sm ghost" data-act="clearSlot">'+t('clearSlot')+'</button></div></div>');
+  out.push('<button type="button" class="btn sm ghost" data-act="clearSlot">'+t('clearSlot')+'</button></div></div>');
   out.push(gearSelHtml());
+  out.push('<h3 class="forge-sec">'+t('forgeSecGems')+'</h3>');
   out.push('<div class="sockets">'+socketHtml(sl,M,key)+'</div>');
-  /* 附魔槽：蓝 = 4-孔；紫 = (4-孔) + 2 受苦；白/金 无 */
+  /* 词条区：蓝/紫按预算(4-孔数)用「添加」按钮逐条追加；紫装另有 2 条受苦槽；白/金 不可编辑 */
   const ec=enchSlots(key);
-  if(ec.total>0){
-    const arr=S.ench[key]||[];
-    while(arr.length<ec.total)arr.push(null);
-    out.push('<div class="ench-block"><span class="ench-title">'+t('enchSlotsTitle',{n:ec.normal,m:ec.total})+'</span>');
-    out.push('<div class="ench-row">');
-    for(let i=0;i<ec.total;i++){
-      const pur=i>=ec.normal;
-      const e0=arr[i];
-      const no=t('enchSlotN',{n:i+1});
-      if(!e0){
-        out.push('<div class="ench-card empty'+(pur?' purple':'')+'"><span class="ec-no">'+no+(pur?' · '+t('enchPurple'):'')+'</span>'
-          +'<button type="button" class="btn ec-pick" data-act="openEnch" data-i="'+i+'"'+(pur?' data-p="1"':'')+'>＋ '+t('enchPick')+'</button></div>');
-      }else{
-        const c=AFFIX_BY_NAME[e0.id];
+  const arr=enchShape(key).n;
+  const maxN=ec.normal;
+  out.push('<h3 class="forge-sec">'+t('forgeSecAffix')
+    +'<button type="button" class="btn sm ghost" data-act="openAffix">'+t('affixBtn')+'</button>'
+    +'<span class="fx-hint">'+t('enchBudget',{u:arr.length,m:maxN})+'</span></h3>');
+  out.push('<div class="fx-col ench-col">');
+  if(rar===0){out.push('<p class="micro">'+t('enchWhite')+'</p>');}
+  else if(rar===3){out.push('<p class="micro">'+t('enchFixedNote')+'</p>');}
+  else{
+    if(arr.length){
+      out.push('<div class="ench-row">');
+      arr.forEach(function(e0,i){
+        const c=e0?AFFIX_BY_NAME[e0.id]:null;
         const rng=c?c[6]:'';
-        const zh=c?(c[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':''):escHtml(e0.id);
-        out.push('<div class="ench-card'+(pur?' purple':'')+'">'
-          +'<span class="ec-no">'+no+(pur?' · '+t('enchPurple'):'')+'</span>'
+        const zh=c?(c[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':''):escHtml(e0?e0.id:'');
+        out.push('<div class="ench-card"><span class="ec-no">'+t('enchSlotN',{n:i+1})+'</span>'
           +'<span class="ec-txt">'+zh+'</span>'
           +'<button type="button" class="linkbtn ec-x" data-act="rmEnch" data-i="'+i+'">'+t('removeGem')+'</button></div>');
-      }
+      });
+      out.push('</div>');
     }
-    out.push('</div><p class="micro">'+t('enchNote')+'</p></div>');
+    if(arr.length<maxN)out.push('<button type="button" class="btn ec-add" data-act="addEnch">＋ '+t('enchAdd')+'</button>');
+    if(ec.purple>0){
+      const curs=enchShape(key).c;
+      out.push('<div class="ench-row" style="margin-top:6px">');
+      for(let i=0;i<2;i++){
+        const e0=curs[i];
+        const no=t('enchSlotN',{n:i+1})+' · '+t('enchPurple');
+        if(!e0){
+          out.push('<div class="ench-card empty purple"><span class="ec-no">'+no+'</span>'
+            +'<button type="button" class="btn ec-pick" data-act="openEnch" data-kind="c" data-i="'+i+'" data-p="1">＋ '+t('enchPick')+'</button></div>');
+        }else{
+          const c=AFFIX_BY_NAME[e0.id];
+          const rng=c?c[6]:'';
+          const zh=c?(c[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':''):escHtml(e0.id);
+          out.push('<div class="ench-card purple"><span class="ec-no">'+no+'</span>'
+            +'<span class="ec-txt">'+zh+'</span>'
+            +'<button type="button" class="linkbtn ec-x" data-act="rmEnch" data-kind="c" data-i="'+i+'">'+t('removeGem')+'</button></div>');
+        }
+      }
+      out.push('</div>');
+    }
+    out.push('<p class="micro">'+t('enchNote')+'</p>');
   }
+  out.push('</div>');
 
   out.push('<div class="fx-col"><h3>'+t('singles')+' <span class="badge">'+singles.length+'</span>'
     +'<span class="fx-hint">'+t('singlesHint')+'</span></h3>');
@@ -2481,8 +2532,7 @@ document.addEventListener('click',function(ev){
     const sl=S.slots[S.sel];
     if(sl.cap>rarGemMax(r)){sl.cap=rarGemMax(r);if(sl.gems.length>sl.cap)sl.gems.length=sl.cap;}
     if(slotFusN(S.sel,sl.cap)<Math.floor(sl.cap/2))delete S.fuse[S.sel];
-    const ec=enchSlots(S.sel);
-    if(S.ench[S.sel].length>ec.total)S.ench[S.sel].length=ec.total;
+    trimEnch(S.sel);
     render();
     return;
   }
@@ -2494,6 +2544,7 @@ document.addEventListener('click',function(ev){
     if(n>sl.cap){for(let i=sl.cap;i<n;i++)sl.gems.push(null);}
     else if(n<sl.cap){sl.gems.length=n;}
     sl.cap=n;
+    trimEnch(S.sel);
     /* 融合数上限随孔数变化 */
     const fmax=Math.floor(n/2);
     if(typeof S.fuse[S.sel]==='number'&&S.fuse[S.sel]>fmax)S.fuse[S.sel]=fmax;
@@ -2626,8 +2677,18 @@ document.addEventListener('click',function(ev){
     if(inpAX&&inpAX.focus)inpAX.focus();
     return;
   }
+  else if(act==='addEnch'){
+    if(!enchCanAdd(S.sel))return;
+    const v=enchShape(S.sel);
+    S.picker={type:'ench',slot:S.sel,idx:v.n.length,purple:false};
+    S.pickQ='';
+    renderPicker();
+    var inpE3=document.getElementById('pickSearch');
+    if(inpE3&&inpE3.focus)inpE3.focus();
+    return;
+  }
   else if(act==='openEnch'){
-    S.picker={type:'ench',slot:S.sel,idx:+el.dataset.i,purple:el.dataset.p==='1'};
+    S.picker={type:'ench',slot:S.sel,kind:el.dataset.kind||'n',idx:+el.dataset.i,purple:el.dataset.p==='1'};
     S.pickQ='';
     renderPicker();
     var inpE2=document.getElementById('pickSearch');
@@ -2635,18 +2696,21 @@ document.addEventListener('click',function(ev){
     return;
   }
   else if(act==='rmEnch'){
-    const arr=S.ench[S.sel];
-    if(arr)arr[+el.dataset.i]=null;
+    const v=enchShape(S.sel);
+    if(el.dataset.kind==='c'){if(v.c)if(v.c[+el.dataset.i]!==undefined)v.c[+el.dataset.i]=null;}
+    else v.n.splice(+el.dataset.i,1);
     render();
     return;
   }
   else if(act==='pickEnch'){
     if(S.picker&&S.picker.type==='ench'){
-      const name=el.dataset.id, idx=S.picker.idx;
-      const used=(S.ench[S.sel]||[]).some(function(e,i){return i!==idx&&e&&e.id===name;});
+      const name=el.dataset.id, kind=S.picker.kind||'n', idx=S.picker.idx;
+      const v=enchShape(S.sel);
+      const pool=(kind==='c')?v.c:v.n;
+      const used=pool.some(function(e,i){return i!==idx&&e&&e.id===name;});
       if(used)return;
-      while(S.ench[S.sel].length<=idx)S.ench[S.sel].push(null);
-      S.ench[S.sel][idx]={id:name};
+      if(kind==='n'){while(v.n.length<=idx)v.n.push(null);v.n[idx]={id:name};}
+      else {while(v.c.length<=idx)v.c.push(null);v.c[idx]={id:name};}
       closePicker();render();
     }
     return;
@@ -4177,8 +4241,10 @@ function updatePickerList(){
       return (a[3]&bit)&&hit((a[1]+' '+a[2]).toLowerCase());
     });
     if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    const vE=enchShape(pk.slot);
+    const usedPool=(pk.purple||pk.kind==='c')?(vE.c||[]):(vE.n||[]);
     pool.forEach(function(a){
-      const used=(S.ench[pk.slot]||[]).some(function(e,i){return i!==pk.idx&&e&&e.id===a[0];});
+      const used=usedPool.some(function(e,i){return i!==pk.idx&&e&&e.id===a[0];});
       const rng=a[6];
       const zh=(a[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':'');
       out.push('<button type="button" class="pick-row'+(used?' used':'')+'" data-act="pickEnch" data-id="'+escAttr(a[0])+'"'+(used?' disabled':'')+'>'
@@ -4372,7 +4438,7 @@ function snapshotState(){
   return {
     v:1,ts:Date.now(),
     gems:{slots:JSON.parse(JSON.stringify(S.slots)),fuse:JSON.parse(JSON.stringify(S.fuse||{}))},
-    loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts)),gear:JSON.parse(JSON.stringify(S.gear||{})),rings:S.rings.slice(),cores:S.cores.slice(),ichor:!!S.ichor,rar:JSON.parse(JSON.stringify(S.rar||{})),ench:JSON.parse(JSON.stringify(S.ench||{}))}
+    loadout:{mainW:S.mainW,offW:S.offW,cls:S.cls,rm:S.rm.slice(),ro:S.ro.slice(),ts:JSON.parse(JSON.stringify(S.ts)),gear:JSON.parse(JSON.stringify(S.gear||{})),rings:S.rings.slice(),cores:S.cores.slice(),ichor:!!S.ichor,rar:JSON.parse(JSON.stringify(S.rar||{})),ench:JSON.parse(JSON.stringify(S.ench||{},function(k,v){return v==='__hole__'?v:v;}))}
   };
 }
 function openSaveDlg(){
@@ -4538,9 +4604,13 @@ function applyPresetObject(d){
     }
     if(l.ench&&typeof l.ench==='object'){
       ['weapon','head','chest','hands','legs','offhand'].forEach(function(k){
-        const arr=Array.isArray(l.ench[k])?l.ench[k].filter(Boolean):[];
-        S.ench[k]=arr.map(function(e){return (e&&typeof e.id==='string'&&AFFIX_BY_NAME[e.id])?{id:e.id}:null;}).slice(0,6);
+        const src=l.ench[k];
+        const norm=Array.isArray(src)?{n:src.slice(),c:[null,null]}:{n:Array.isArray(src&&src.n)?src.n.slice():[],c:Array.isArray(src&&src.c)?src.c.slice():[null,null]};
+        const conv=function(e){return (e&&typeof e.id==='string'&&AFFIX_BY_NAME[e.id])?{id:e.id}:null;};
+        S.ench[k]={n:norm.n.map(conv).filter(Boolean),c:(norm.c||[null,null]).slice(0,2).map(conv)};
+        while(S.ench[k].c.length<2)S.ench[k].c.push(null);
       });
+      Object.keys(S.ench).forEach(function(k){trimEnch(k);});
     }
   }
   S.sel='chest';
