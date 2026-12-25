@@ -973,7 +973,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 <main class="layout">
   <section class="panel doll-panel" aria-label="Paper doll">
     <div class="panel-head">
-      <h2 data-t="dollTitle">纸娃娃</h2>
+      <h2 data-t="dollTitle" id="dollTitleH">塞利姆</h2>
     </div>
     <div class="doll" id="doll">
       <svg class="doll-svg" viewBox="0 0 320 520" aria-hidden="true" focusable="false">
@@ -2074,6 +2074,8 @@ function render(){
   TBD=t('tbdTxt');
   document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.dataset.t);});
   document.querySelectorAll('[data-tip]').forEach(function(el){el.title=t(el.dataset.tip);});
+  const dh=document.getElementById('dollTitleH');
+  if(dh)dh.textContent=t('dollTitle')+' · '+clsName(CLASSES[S.cls]);
   $('#rulesBody').innerHTML=t('rulesHtml');
   const M=bodyModel();
   renderDoll(M);
