@@ -99,6 +99,8 @@ h3{font:700 14px/1.4 var(--font-serif);letter-spacing:.8px;margin:0 0 6px}
 .hs-weapon{left:0;top:61%}
 .hs-offhand{right:0;top:61%}
 .hs-rings{left:0;top:43%}
+.hs-traits{left:0;top:79%}
+.hs-core{right:0;top:79%}
 .ring-grid{display:grid;grid-template-columns:1fr;gap:6px;margin:2px 0 8px}
 .ring-grid .bind-slot{width:100%}
 .ring-slot{position:relative;min-width:0}
@@ -959,10 +961,6 @@ html.modal-open,html.modal-open body{overflow:hidden}
 
 <section class="preset-banner" id="presetBanner" aria-live="polite" hidden></section>
 <div class="tabs-bar">
-  <nav class="top-tabs" role="tablist">
-    <button type="button" class="top-tab" role="tab" data-act="view" data-v="doll" data-t="tabDoll">宝石融合</button>
-    <button type="button" class="top-tab" role="tab" data-act="view" data-v="traits" data-t="tabTraits">符文技能</button>
-  </nav>
   <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
   <button type="button" class="btn ghost icon-btn" id="saveCurBtn" data-act="saveCurPreset" data-tip="saveBtn" title="保存" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button>
   <button type="button" class="btn ghost icon-btn" data-act="forkPreset" data-tip="forkBtn" title="继承"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
@@ -1013,15 +1011,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
 
   <section class="panel work-panel">
     <div id="forge"></div>
+    <div id="build" hidden></div>
   </section>
 </main>
 
 <section class="panel summary-panel" id="summary" aria-live="polite"></section>
 </div>
 
-<div id="viewTraits" hidden>
-<section class="panel build-panel" id="build" aria-label="Class and traits"></section>
-</div>
 
 <div id="picker" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
 <div id="presets" class="picker-overlay" hidden role="dialog" aria-modal="true"></div>
@@ -1116,7 +1112,7 @@ const ZH={
  title:'恶意不息模拟器', subtitle:'恶意不息 · 宝石图鉴 + 职业图鉴 BUILD 36880',
  ghRepoLink:'GitHub 仓库', ghWelcome:'欢迎使用「投稿」功能把你的配装分享到 GitHub 仓库，方便其他玩家直接导入使用',
  demo:'示例配装', reset:'新建配装（清空当前）', dollTitle:'纸娃娃', weapon1:'单手武器', weapon2:'双手武器',
- dollHint:'点击部位切换镶嵌对象；墨底描金为当前选中。',
+ dollHint:'点击部位切换镶嵌对象；「特质」打开符文技能与特质搭配（右侧显示），「核心」暂未实现；墨底描金为当前选中。',
  lockedTag:'封存', fusTag:'融合 ×{n}', socketN:'{n} 孔', socketCount:'孔位 {n}',
  tabForge:'镶嵌模拟', tabReverse:'效果反推',
  singles:'单颗效果', fusions:'融合效果', fusionCount:'融合 {n}', noSockets:'该部位无孔位——用上方「孔位」加孔后才能镶嵌宝石。', fusionHint:'上限为孔数的一半；未达上限的孔对只出单颗效果',
@@ -1181,7 +1177,7 @@ const ZH={
  addTrait:'加入特质栏', inBar:'已选', traitBar:'特质栏', traitFull:'特质栏已满（最多 {max} 个）',
  traitEmpty:'尚未选择特质。不同职业的特质可自由混用（Wiki）。', traitMaxNote:'栏位上限 3 为模拟设定',
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
- tabDoll:'装备', tabTraits:'特质',
+ tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsCore:'核心', hsCoreSub:'暂未实现', coreTodo:'核心面板暂未实现，敬请期待。',
  saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
  saveBtn:'保存', forkBtn:'继承', presetTabUser:'自用', presetTabBuiltin:'内置',
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部 UUID 标识、不允许重名（存在浏览器本地）。',
@@ -1258,7 +1254,7 @@ const ZH={
   +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的卡片即可打开反推选择器：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 Lv.1）。分类由效果标题语义判定，仅供查找。</li>'
   +'<li><b>模拟假设（非图鉴原文）</b>：图鉴不提供各装备实际孔位数，本模拟器默认主手 4 孔、副手 2 孔（各部位均可调 1–4 孔，副手 1–3 孔）；纸娃娃已移除单手 / 双手切换，六个部位始终全部生效。同一件装备的孔位按相邻两孔成对融合（1+2、3+4；四孔即两次融合，单数末尾一孔不融合），每对放两颗不同种宝石触发一条融合效果，且与单颗效果并存累加。以上为模拟口径，用于估算与对比。</li>'
   +'<li><b>职业与特质数据</b>：取自 WCKD 职业图鉴 BUILD 36880 —— 24 个职业、每职业 16 条特质（阶级 T1–T4、费用与进攻 / 防御 / 辅助 / 升华分类）、职业专属 Cerim 技能与 221 条符文（中英文名称与说明、适配武器）。机制据 Wiki（Development Insights / 2025-11 Q&amp;A）：职业由当前武器原型决定、无锁定；升级职业解锁特质，可跨职业自由混用。</li>'
-  +'<li><b>特质页布局（按游戏界面）</b>：① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 右侧为搭配汇总（武器与职业、已激活符文 / 技能、已激活特质）及名词解释。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。</li>'
+  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 右侧为搭配汇总（武器与职业、已激活符文 / 技能、已激活特质）及名词解释。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。「核心」面板（右下）暂未实现，点击提示占位。</li>'
   +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
@@ -1337,7 +1333,7 @@ const EN={
  addTrait:'Add trait', inBar:'Added', traitBar:'Trait loadout', traitFull:'Trait loadout full (max {max})',
  traitEmpty:'No traits selected yet. Traits from any class can be mixed freely (wiki).', traitMaxNote:'Slot cap 3 is a simulator assumption',
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
- tabDoll:'Gear', tabTraits:'Traits',
+ tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsCore:'Core', hsCoreSub:'not yet', coreTodo:'The Core panel is not implemented yet.',
  saveFav:'Favorite', saveBtn:'Save', forkBtn:'Inherit', presetList:'Loadouts', presetTitle:'Loadouts', presetTabUser:'Mine', presetTabBuiltin:'Built-in',
  presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); 💾 Save stores the current build — it appears after New / Inherit / Import (saved as a new loadout when there is no matching record) and whenever there are changes; ⎘ Inherit creates a new loadout from the current build; built-ins are read-only (Inherit only); loadouts are identified by an internal UUID and names must be unique (stored in browser storage).',
  presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Fast-hitting bleed rapier · Fencer: take hits on purpose to stack Savagery / Fervor / Carapace; keep stamina under half for the standing damage bonus, double bleed buildup grinds enemies down; Heart Demon full-stack burst with a 20% mitigation window.',
@@ -1449,7 +1445,7 @@ function gemName(i){return LANG==='en'?G[i].en:G[i].name;}
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function mkSlot(cap){return {cap:cap,gems:new Array(cap).fill(null)};}
 function freshState(){
-  return {view:'doll',sel:'chest',flash:null,fuse:{},
+  return {view:'doll',dollPane:'gems',sel:'chest',flash:null,fuse:{},
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
     picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,presetTab:'user',aiCfgOpen:false,aiDlg:null,aiCfg:null,shareDlg:null,prBusy:false,
@@ -1657,6 +1653,27 @@ function renderDoll(M){
     +'<span class="hs-dots">'+dots+'</span>'
     +'<span class="hs-sub">'+t('ringCount',{n:nr})+'</span>';
   $('#hotspots').appendChild(rb);
+  /* traits panel (bottom-left): opens the traits loadout in the work panel */
+  const tb=document.createElement('button');
+  tb.type='button';
+  tb.className='hotspot hs-traits'+(S.dollPane==='traits'?' selected':'');
+  tb.setAttribute('data-slot','traits');
+  tb.setAttribute('aria-pressed',String(S.dollPane==='traits'));
+  tb.title=t('traitsTitle');
+  tb.innerHTML='<span class="hs-name">'+t('hsTraits')+'</span>'
+    +'<span class="hs-dots">'+activeTraitIds().length+'/'+TRAIT_TOTAL+'</span>'
+    +'<span class="hs-sub">'+t('hsTraitsSub',{n:activeTraitIds().length})+'</span>';
+  $('#hotspots').appendChild(tb);
+  /* core panel (bottom-right): placeholder, not implemented yet */
+  const cb=document.createElement('button');
+  cb.type='button';
+  cb.className='hotspot hs-core locked';
+  cb.setAttribute('data-slot','core');
+  cb.title=t('hsCore');
+  cb.innerHTML='<span class="hs-name">'+t('hsCore')+'</span>'
+    +'<span class="hs-dots"><i class="dot empty"></i></span>'
+    +'<span class="hs-sub">'+t('hsCoreSub')+'</span>';
+  $('#hotspots').appendChild(cb);
 }
 
 /* ==== 05c_socket.js ==== */
@@ -2003,17 +2020,13 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.dataset.t);});
   document.querySelectorAll('[data-tip]').forEach(function(el){el.title=t(el.dataset.tip);});
   $('#rulesBody').innerHTML=t('rulesHtml');
-  const inDoll=(S.view!=='traits');
-  document.querySelectorAll('.top-tab').forEach(function(b){
-    const on=(b.dataset.v===S.view);
-    b.classList.toggle('on',on);
-    b.setAttribute('aria-selected',String(on));
-  });
-  $('#viewDoll').hidden=!inDoll;
-  $('#viewTraits').hidden=inDoll;
-  if(inDoll){
-    const M=bodyModel();
-    renderDoll(M);
+  const M=bodyModel();
+  renderDoll(M);
+  const gems=(S.dollPane!=='traits');
+  $('#forge').hidden=!gems;
+  $('#build').hidden=gems;
+  $('#summary').hidden=!gems;
+  if(gems){
     renderForge(M);
     renderSummary(M);
   }else{
@@ -2172,7 +2185,13 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='aiDlg'){S.aiDlg=null;render();return;}
   if(ev.target&&ev.target.id==='shareDlg'){S.shareDlg=null;render();return;}
   const hs=ev.target.closest('.hotspot');
-  if(hs){S.sel=hs.dataset.slot;render();return;}
+  if(hs){
+    const sl=hs.dataset.slot;
+    if(sl==='traits'){S.dollPane='traits';}
+    else if(sl==='core'){toast(t('coreTodo'));return;}
+    else{S.sel=sl;S.dollPane='gems';}
+    render();return;
+  }
   const el=ev.target.closest('[data-act]');
   if(!el)return;
   const act=el.dataset.act;
@@ -2212,7 +2231,6 @@ document.addEventListener('click',function(ev){
   else if(act==='rmPreset'){deletePreset(el.dataset.id);return;}
   if(act==='loadBuiltin'){loadBuiltin(+el.dataset.bi||0);}
   else if(act==='reset'){resetAll();}
-  else if(act==='view'){S.view=(el.dataset.v==='traits'?'traits':'doll');}
   else if(act==='sockQ'){
     const sg=S.slots[S.sel].gems[+el.dataset.i];
     if(sg){sg.tier=((+el.dataset.q)===1)?1:0;render();}
@@ -2434,7 +2452,7 @@ document.addEventListener('click',function(ev){
   else if(act==='kwPick'){
     const kwid=el.dataset.kw;
     const term=(kwid&&KW[kwid])?KW[kwid].pat[0]:'';
-    S.view='doll';
+    S.dollPane='gems';
     S.picker={type:'frev',slot:S.sel||'chest',pair:0,stage:'effect',k:null,sort:'default'};
     S.pickQ=term;
     render();
