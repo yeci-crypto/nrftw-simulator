@@ -1892,7 +1892,7 @@ function pairLinkHtml(sl,key,M,a){
       +'</button></div>';
   }
   let hint=t('pairEmpty'), body='';
-  const fusN=(typeof S.fuse[key]==='number')?S.fuse[key]:Math.floor(sl.gems.length/2);
+  const fusN=slotFusN(key,sl.gems.length);
   if((a>>1)>=fusN){
     /* 被融合数裁掉：连接隐藏，两孔贴近 */
     return '<div class="pair-link none"></div>';
@@ -1944,10 +1944,19 @@ function pairFusRowHtml(sl,key,M,a){
 function socketHtml(sl,M,key){
   const out=[], n=sl.gems.length;
   if(!n)return '<p class="empty">'+t(key==='offhand'?'offNoSocketHint':'noSockets')+'</p>';
+  const fusN=slotFusN(key,n);
   for(let a=0;a<n;a+=2){
-    out.push(socketRowHtml(sl,a,M,key));
-    if(a+1<n)out.push(socketRowHtml(sl,a+1,M,key));
-    out.push(pairFusRowHtml(sl,key,M,a));
+    if(a+1<n&&fusN>0){
+      /* 左中右三栏：孔位 | 融合卡片（可反推） | 孔位 */
+      out.push('<div class="sock-pair">'
+        +socketRowHtml(sl,a,M,key)
+        +pairLinkHtml(sl,key,M,a)
+        +socketRowHtml(sl,a+1,M,key)
+        +'</div>');
+    }else{
+      out.push('<div class="sock-pair solo">'+socketRowHtml(sl,a,M,key)+'</div>');
+      if(a+1<n)out.push('<div class="sock-pair solo">'+socketRowHtml(sl,a+1,M,key)+'</div>');
+    }
   }
   return out.join('');
 }
