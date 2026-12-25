@@ -83,16 +83,17 @@ h3{font:700 14px/1.4 var(--font-serif);letter-spacing:.8px;margin:0 0 6px}
 .ench-block{margin-top:10px;border-top:1px dashed var(--line2);padding-top:8px}
 .ench-title{font:700 12px/1 var(--font-serif);letter-spacing:1.5px;color:var(--ink2)}
 .ench-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
-.ench-card{border:1px solid var(--line2);background:var(--card);padding:6px 8px;display:flex;flex-direction:column;gap:3px;min-width:0;position:relative}
+.ench-row.solo{grid-template-columns:minmax(0,1fr)}
+.ench-card{display:block;border:1px solid var(--line2);background:var(--card);padding:6px 8px;min-width:0;position:relative;cursor:pointer}
+.ench-card:hover{border-color:rgba(240,195,108,.55);background:rgba(240,195,108,.07)}
 .ench-card.purple{border-color:rgba(176,122,255,.55)}
-.ench-card.empty{border-style:dashed;background:transparent}
-.ench-card .ec-no{font:700 11px/1 var(--font-serif);letter-spacing:1px;color:var(--ink3)}
+.ench-card.empty{border-style:dashed;background:transparent;appearance:none;text-align:left;font:inherit;width:100%;color:var(--ink2)}
+.ench-card.empty:hover{border-color:rgba(240,195,108,.5);background:rgba(240,195,108,.06)}
 .ench-card .ec-txt{font-size:12px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
-.ench-card .ec-x{position:absolute;top:4px;right:4px}
-.ench-card .btn.ec-pick{border:0;background:transparent;padding:4px 0;text-align:left;color:var(--ink3)}
-h3.forge-sec{margin-top:14px}
-.btn.ec-add{width:100%;border-style:dashed;color:var(--ink3);justify-content:center}
-.ench-col .ench-card{padding:6px 8px}
+.ench-card.empty .ec-txt{color:var(--ink2)}
+.ench-card .ec-x{float:right;margin:0 0 2px 8px;font-size:11px;line-height:1.45}
+h3.forge-sec{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h3.forge-sec .sec-act{margin-left:auto}
 .ench-col{display:block}
 .srow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;border:1px solid var(--line2);background:var(--card);padding:4px 8px;min-width:0;cursor:pointer}
 .srow:hover{border-color:rgba(240,195,108,.55);background:rgba(240,195,108,.07)}
@@ -1247,7 +1248,7 @@ const ZH={
  traitEmpty:'尚未选择特质。不同职业的特质可自由混用（Wiki）。', traitMaxNote:'栏位上限 3 为模拟设定',
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
  tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（Lv30）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', forgeSecGems:'宝石', forgeSecAffix:'词条', enchAdd:'添加附魔词条', enchWhite:'白装不可附魔。', enchFixedNote:'金装词条固定（ innate ），不可编辑。', enchBudget:'已用 {u}/{m}',
- rarNoFuse:'蓝 / 紫装不支持融合', enchSlotsTitle:'附魔槽（普通 {n} / 共 {m}）', enchPurple:'受苦', enchSlotN:'附魔 {n}', enchPick:'选择附魔词条…', enchNote:'词条数值在区间内随机骰出（模拟器显示区间）；同名词条每件装备限 1 条；紫装的 2 条受苦词条为负面/代价词条。',
+ rarNoFuse:'蓝 / 紫装不支持融合', enchSlotsTitle:'附魔槽（普通 {n} / 共 {m}）', enchTitle:'选择附魔词条', enchPurple:'受苦', enchSlotN:'附魔 {n}', enchPick:'选择附魔词条…', enchNote:'词条数值在区间内随机骰出（模拟器显示区间）；同名词条每件装备限 1 条；紫装的 2 条受苦词条为负面/代价词条。',
  affixBtn:'附魔词条', affixTitle:'附魔词条', affixFacet:'职业专属词条', affixDropLv:'掉落等级 {n}', affixFreq:'掉落概率 {p}',
  affixNote:'数据：trainer forge_rules（公测 1,010 条词条全量汉化，本列表按当前部位过滤）；[数值] 为掉落等级 0→10 的随机区间，装备上实际骰出其中之一；「职业专属词条」为派系特质解锁的 facet 词条。',
  pairNeedOne:'还差一颗——相邻两孔放入不同宝石即可触发融合，点击上一行可反推',
@@ -1335,7 +1336,7 @@ const ZH={
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
   +'<li><b>稀有度与附魔槽（实测规则建模 2026-12-25）</b>：每件装备可切换 白 / 蓝 / 紫 / 金 稀有度——白：4 孔 + 2 融合链、无附魔；蓝：最多 3 孔、附魔槽 = 4−孔数、无融合；紫：最多 3 孔、附魔槽 = (4−孔数) 普通 + 2 条受苦（诅咒）槽、无融合；金（独特）：1–4 孔、仅 1 条融合链、词条固定不可编辑。调整宝石孔位数即实时改变剩余附魔槽上限；附魔从当前部位可用词条池选择（同名每件限 1 条），数值随机骰出、模拟器显示区间，不参与宝石数值计算。</li>'
-  +'<li><b>附魔词条查询</b>：forge 面板「附魔词条」按钮可查当前部位的全部可用词条（数据：trainer 公测 forge_rules，1,010 条全量汉化；按槽位掩码过滤）。每条含说明（{0} 为掉落等级 0→10 的随机数值区间）、适用部位、掉落等级与概率；「职业专属词条」（facet）由派系特质解锁。装备上每个词条数值随机骰出，模拟器不做附魔模拟、仅作配装参考。</li>'
+  +'<li><b>词条区（蓝 / 紫稀有度）</b>：词条标题栏右侧「＋ 添加附魔词条」按预算（4 − 宝石孔数）逐条添加，预算用尽或宝石占满总槽位时不显示；词条槽位与其它槽位同风格——卡片无序号、整卡点击打开词条选择器更换（同名词条每件限 1 条，当前词条自动滚动并高亮），右上角「取出」移除；两栏排布（奇数最后一张横向铺满）。紫装另有 2 条紫色边框的「受苦」槽（负面词条池，同样整卡点击选择 / 取出）。选择器按当前部位掩码过滤（数据：trainer 公测 forge_rules，1,010 条全量汉化）；每条含说明（{0} 为掉落等级 0→10 的随机数值区间）、适用部位、掉落等级与概率；「职业专属词条」（facet）由派系特质解锁。装备上每个词条数值随机骰出，模拟器不做附魔模拟、仅作配装参考。</li>'
   +'<li><b>同件装备不可镶嵌同名宝石（实测补充 2026-12-25）</b>：图鉴与 Wiki 均未记载、由游戏内实测确认——同一件装备的孔位不能插入同名宝石（跨装备不受限，同种保留比例照常计算）。选择器对同件已镶宝石置灰，融合反推装入同样校验；内置配装已按「融合对跨部位再分配」逻辑重排：全部融合效果保留、每件装备内宝石互不相同。</li>'
   +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（Cerim Cores，数据取自 norestforthewicked.gg PTR 公测数据：63 条核心条目与进度表）。Lv30 全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。核心槽按两栏排布（每行两槽，奇数时末尾一槽横向铺满）；槽位卡无序号，名称与英文名 / 容量同行显示；整卡点击更换、右上角「取出」移除，选择器打开时自动滚动到当前核心。配装快照会保存核心与脓液解锁状态。</li>'
   +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
@@ -1414,7 +1415,7 @@ const EN={
  traitEmpty:'No traits selected yet. Traits from any class can be mixed freely (wiki).', traitMaxNote:'Slot cap 3 is a simulator assumption',
  clsRelKw:'Suggested keywords', clsKwHint:'Maps the class role to gem-effect keywords (simulator mapping); click to look up effects on the Paper Doll tab.', clsFindFx:'Find related effects →',
  tabDoll:'Gear', tabTraits:'Traits', hsTraits:'Traits', hsTraitsSub:'loadout {n}/6', hsRunes:'Runes', hsRunesSub:'rune skills {n}/6', hsCore:'Core', hsCoreCap:'capacity {u}/{c}', coreTitle:'Cores (Celim)', coreStats:'cores {n}/{sm} · capacity {u}/{c}', coreIchorToggle:'Plague Ichor cores unlocked', coreIchorHint:'With all 6 Plague Ichor cores: slots 5→6, capacity 8→10 (Lv30)', coreOver:'⚠ Overloaded by {d} capacity: damage taken +{p}% (+10% per point)', coreSlotsTitle:'Core slots', coreSlotsHint:'Each core takes one slot and consumes capacity; cores are unique', coreSlotEmpty:'＋ pick a core', coreLockHint:'Requires Plague Ichor cores unlocked (6 slots)', forgeSecGems:'Gems', forgeSecAffix:'Affixes', enchAdd:'Add affix', enchWhite:'White items cannot be enchanted.', enchFixedNote:'Unique gear has fixed affixes and cannot be edited.', enchBudget:'{u}/{m} used',
- rarNoFuse:'Blue / Purple gear cannot fuse', enchSlotsTitle:'Enchant slots (normal {n} / {m} total)', enchPurple:'cursed', enchSlotN:'Enchant {n}', enchPick:'Pick an affix…', enchNote:'Affix values roll within the range (the simulator shows the span); one affix per name per item; purple gear adds 2 cursed slots with downside affixes.',
+ rarNoFuse:'Blue / Purple gear cannot fuse', enchSlotsTitle:'Enchant slots (normal {n} / {m} total)', enchTitle:'Pick an affix', enchPurple:'cursed', enchSlotN:'Enchant {n}', enchPick:'Pick an affix…', enchNote:'Affix values roll within the range (the simulator shows the span); one affix per name per item; purple gear adds 2 cursed slots with downside affixes.',
  affixBtn:'Affixes', affixTitle:'Affixes', affixFacet:'facet', affixDropLv:'drop level {n}', affixFreq:'drop rate {p}',
  affixNote:'Data: trainer forge_rules (all 1,010 Open Beta affixes, fully localized; filtered by current slot); [range] is the roll span across drop levels 0→10; facet affixes unlock via faction traits.',
  pairNeedOne:'One more gem — socket two different gems in adjacent slots to fuse (click above to reverse-look-up)',
@@ -2171,46 +2172,43 @@ function renderForge(M){
   out.push(gearSelHtml());
   out.push('<h3 class="forge-sec">'+t('forgeSecGems')+'</h3>');
   out.push('<div class="sockets">'+socketHtml(sl,M,key)+'</div>');
-  /* 词条区：蓝/紫按预算(4-孔数)用「添加」按钮逐条追加；紫装另有 2 条受苦槽；白/金 不可编辑 */
+  /* 词条区：蓝/紫按预算(4-孔数)在标题栏「添加」逐条追加；紫装另有 2 条受苦槽；白/金 不可编辑。
+     词条槽位与其它槽位同风格：卡内无序号、整卡点击更换（弹出选择器）、右上角「取出」移除。 */
   const ec=enchSlots(key);
   const arr=enchShape(key).n;
   const maxN=ec.normal;
-  out.push('<h3 class="forge-sec">'+t('forgeSecAffix')
-    +'<button type="button" class="btn sm ghost" data-act="openAffix">'+t('affixBtn')+'</button>'
-    +'<span class="fx-hint">'+t('enchBudget',{u:arr.length,m:maxN})+'</span></h3>');
+  const canAdd=((rar===1||rar===2)&&arr.length<maxN);
+  out.push('<h3 class="forge-sec"><span>'+t('forgeSecAffix')+'</span>'
+    +(canAdd?'<button type="button" class="btn sm ghost sec-act" data-act="addEnch">＋ '+t('enchAdd')+'</button>':'')
+    +'</h3>');
   out.push('<div class="fx-col ench-col">');
   if(rar===0){out.push('<p class="micro">'+t('enchWhite')+'</p>');}
   else if(rar===3){out.push('<p class="micro">'+t('enchFixedNote')+'</p>');}
   else{
-    if(arr.length){
-      out.push('<div class="ench-row">');
-      arr.forEach(function(e0,i){
-        const c=e0?AFFIX_BY_NAME[e0.id]:null;
-        const rng=c?c[6]:'';
-        const zh=c?(c[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':''):escHtml(e0?e0.id:'');
-        out.push('<div class="ench-card"><span class="ec-no">'+t('enchSlotN',{n:i+1})+'</span>'
-          +'<span class="ec-txt">'+zh+'</span>'
-          +'<button type="button" class="linkbtn ec-x" data-act="rmEnch" data-i="'+i+'">'+t('removeGem')+'</button></div>');
-      });
-      out.push('</div>');
+    const affixZh=function(e0){
+      const c=e0?AFFIX_BY_NAME[e0.id]:null;
+      const rng=c?c[6]:'';
+      return c?(c[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':''):escHtml(e0?e0.id:'');
+    };
+    const affixCard=function(e0,i,kind,purple){
+      return '<div class="ench-card'+(purple?' purple':'')+'" data-act="openEnch" data-kind="'+kind+'" data-i="'+i+'"'+(purple?' data-p="1"':'')+'>'
+        +'<button type="button" class="linkbtn ec-x" data-act="rmEnch" data-kind="'+kind+'" data-i="'+i+'">'+t('removeGem')+'</button>'
+        +'<span class="ec-txt">'+affixZh(e0)+'</span></div>';
+    };
+    /* 两栏排布，奇数最后一张横向铺满（与其它槽位一致） */
+    for(let a=0;a<arr.length;a+=2){
+      const two=a+1<arr.length;
+      out.push('<div class="ench-row'+(two?'':' solo')+'">'+affixCard(arr[a],a,'n',false)+(two?affixCard(arr[a+1],a+1,'n',false):'')+'</div>');
     }
-    if(arr.length<maxN)out.push('<button type="button" class="btn ec-add" data-act="addEnch">＋ '+t('enchAdd')+'</button>');
     if(ec.purple>0){
       const curs=enchShape(key).c;
       out.push('<div class="ench-row" style="margin-top:6px">');
       for(let i=0;i<2;i++){
         const e0=curs[i];
-        const no=t('enchSlotN',{n:i+1})+' · '+t('enchPurple');
         if(!e0){
-          out.push('<div class="ench-card empty purple"><span class="ec-no">'+no+'</span>'
-            +'<button type="button" class="btn ec-pick" data-act="openEnch" data-kind="c" data-i="'+i+'" data-p="1">＋ '+t('enchPick')+'</button></div>');
+          out.push('<button type="button" class="ench-card empty purple" data-act="openEnch" data-kind="c" data-i="'+i+'" data-p="1"><span class="ec-txt">＋ '+t('enchPick')+'</span></button>');
         }else{
-          const c=AFFIX_BY_NAME[e0.id];
-          const rng=c?c[6]:'';
-          const zh=c?(c[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':''):escHtml(e0.id);
-          out.push('<div class="ench-card purple"><span class="ec-no">'+no+'</span>'
-            +'<span class="ec-txt">'+zh+'</span>'
-            +'<button type="button" class="linkbtn ec-x" data-act="rmEnch" data-kind="c" data-i="'+i+'">'+t('removeGem')+'</button></div>');
+          out.push(affixCard(e0,i,'c',true));
         }
       }
       out.push('</div>');
@@ -4336,14 +4334,17 @@ function updatePickerList(){
     if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
     const vE=enchShape(pk.slot);
     const usedPool=(pk.purple||pk.kind==='c')?(vE.c||[]):(vE.n||[]);
+    const curE=usedPool[pk.idx];
+    const curId=curE&&curE.id?curE.id:null;
     pool.forEach(function(a){
       const used=usedPool.some(function(e,i){return i!==pk.idx&&e&&e.id===a[0];});
+      const on=!used&&curId===a[0];
       const rng=a[6];
       const zh=(a[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':'');
-      out.push('<button type="button" class="pick-row'+(used?' used':'')+'" data-act="pickEnch" data-id="'+escAttr(a[0])+'"'+(used?' disabled':'')+'>'
+      out.push('<button type="button" class="pick-row'+(on?' on':'')+(used?' used':'')+'" data-act="pickEnch" data-id="'+escAttr(a[0])+'"'+(used?' disabled':'')+'>'
         +'<span class="pr-top"><b>'+zh+'</b><span class="pr-tags">'
         +'<span class="pr-tag">'+escHtml(a[8])+'</span>'
-        +(used?'<span class="pr-tag cur">'+t('alreadyPicked')+'</span>':'')+'</span></span>'
+        +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':(used?'<span class="pr-tag cur">'+t('alreadyPicked')+'</span>':''))+'</span></span>'
         +'<span class="pr-desc">'+escHtml(a[2])+'</span></button>');
     });
     if(pool.length)out.push('<p class="rev-pick-note">'+t('enchNote')+'</p>');
