@@ -77,6 +77,7 @@ h3{font:700 14px/1.4 var(--font-serif);letter-spacing:.8px;margin:0 0 6px}
 .arm-ui{fill:none;stroke:#f9f0dc;stroke-width:18;stroke-linecap:round}
 .li{fill:none;stroke:#f9f0dc;stroke-width:12;stroke-linecap:round}
 .aura{fill:none;stroke:#d8be8c;stroke-width:1;stroke-dasharray:2 7}
+.doll-cls{display:block;flex:0 0 100%;font-size:12.5px;letter-spacing:1.5px;color:var(--ink3);margin-top:0}
 .glyph{opacity:.85}
 .doll .g2h{display:none}
 #hotspots{position:absolute;inset:0}
@@ -973,7 +974,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 <main class="layout">
   <section class="panel doll-panel" aria-label="Paper doll">
     <div class="panel-head">
-      <h2 data-t="dollTitle" id="dollTitleH">塞利姆</h2>
+      <h2 data-t="dollTitle" id="dollTitleH">塞利姆</h2><span class="doll-cls" id="dollCls"></span>
     </div>
     <div class="doll" id="doll">
       <svg class="doll-svg" viewBox="0 0 320 520" aria-hidden="true" focusable="false">
@@ -2075,7 +2076,9 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.dataset.t);});
   document.querySelectorAll('[data-tip]').forEach(function(el){el.title=t(el.dataset.tip);});
   const dh=document.getElementById('dollTitleH');
-  if(dh)dh.textContent=t('dollTitle')+' · '+clsName(CLASSES[S.cls]);
+  if(dh)dh.textContent=t('dollTitle');
+  const dc=document.getElementById('dollCls');
+  if(dc)dc.textContent=clsName(CLASSES[S.cls]);
   $('#rulesBody').innerHTML=t('rulesHtml');
   const M=bodyModel();
   renderDoll(M);
