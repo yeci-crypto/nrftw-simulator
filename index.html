@@ -94,14 +94,19 @@ h3.forge-sec{margin-top:14px}
 .btn.ec-add{width:100%;border-style:dashed;color:var(--ink3);justify-content:center}
 .ench-col .ench-card{padding:6px 8px}
 .ench-col{display:block}
-.srow{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);padding:3px 8px;margin-bottom:4px;min-width:0}
-.srow.empty{border-style:dashed;background:transparent;padding:0}
-.srow.empty .gemfield.empty{border:0;background:transparent}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;border:1px solid var(--line2);background:var(--card);padding:4px 8px;min-width:0;cursor:pointer}
+.srow:hover{border-color:rgba(240,195,108,.55);background:rgba(240,195,108,.07)}
+.srow.empty{border-style:dashed;background:transparent;padding:0;align-items:stretch}
+.srow.empty:hover{border-color:rgba(240,195,108,.55);background:rgba(240,195,108,.05)}
+.srow.empty .gemfield.empty{border:0;background:transparent;flex:1 1 100%;width:100%;min-height:38px;padding:8px;justify-content:flex-start}
+.srow.empty:hover .gemfield.empty{background:transparent}
 .srow .gemfield{border:0;background:transparent;padding:0;flex:none;width:auto}
-.srow-q{flex:none;display:flex;align-items:center;gap:4px}
+.srow .gemfield:hover{background:transparent}
+.srow-q{flex:none;display:flex;align-items:center;gap:4px;min-width:0}
+.srow-q .sock-qrow{flex:1 1 auto;min-width:0}
 .srow-q .seg.sock-q{display:inline-flex}
 .srow-q .ex-auto{font-size:10.5px;color:var(--ink3);white-space:nowrap}
-.srow-val{flex:1;min-width:0;font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow-val{flex:1 1 auto;min-width:0;font-size:12px;color:var(--ink2);white-space:normal;overflow-wrap:anywhere}
 .srow-val b{color:var(--ink);font-variant-numeric:tabular-nums}
 .srow-rm{flex:none}
 .sfus{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line2);background:var(--panel2);padding:3px 8px;margin-bottom:4px;font-size:12px;color:var(--ink2);cursor:pointer;text-align:left;min-width:0}
@@ -168,11 +173,29 @@ h3.forge-sec{margin-top:14px}
 .banner{border:1px solid var(--red2);background:#f8e3c8;color:var(--red2);padding:6px 10px;font-size:12.5px;margin:0 0 10px;
   display:flex;justify-content:space-between;gap:8px;align-items:center;line-height:1.5}
 .sockets{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
-.sock-pair{display:grid;grid-template-columns:minmax(0,1fr) 176px minmax(0,1fr);align-items:stretch;min-width:0}
+/* 槽位两栏布局：成对两孔各占一栏，融合卡片骑在两栏中缝上；奇数剩余单孔横向铺满（.solo） */
+.sock-pair{--fus-w:150px;--fus-gap:10px;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--fus-gap);align-items:stretch;min-width:0}
 .sock-pair.solo{grid-template-columns:minmax(0,1fr)}
-.pair-link{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px}
-.pair-link::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--gold);transform:translateY(-50%)}
+.sock-pair>.srow:first-child{grid-column:1;grid-row:1}
+.sock-pair>.srow:last-child{grid-column:2;grid-row:1}
+.sock-pair.solo>.srow{grid-column:1 / -1;grid-row:1}
+.sock-pair>.pair-link{grid-column:1 / -1;grid-row:1;justify-self:center;align-self:center;width:var(--fus-w);z-index:2}
+.pair-link{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0}
+.pair-link[data-act]{cursor:pointer}
+.pair-link.none{display:none}
+.pair-link::before{content:'';position:absolute;left:-14px;right:-14px;top:50%;border-top:2px solid var(--gold);transform:translateY(-50%)}
 .pair-link:not(.on)::before{border-top-style:dashed;border-color:var(--line2)}
+/* 半宽槽位（非横向铺满）：内容折行，内缘给融合卡片留位，避免横向溢出 */
+.sock-pair.fus:not(.solo)>.srow:first-child{padding-right:calc(var(--fus-w)/2 + var(--fus-gap) + 6px)}
+.sock-pair.fus:not(.solo)>.srow:last-child{padding-left:calc(var(--fus-w)/2 + var(--fus-gap) + 6px)}
+.sock-pair:not(.solo)>.srow:not(.empty){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:3px;padding-top:5px;padding-bottom:5px}
+.sock-pair:not(.solo)>.srow:not(.empty) .gemfield{grid-column:1;grid-row:1;min-width:0;flex-wrap:wrap;white-space:normal}
+.sock-pair:not(.solo)>.srow:not(.empty) .gemfield .gfx{min-width:0}
+.sock-pair:not(.solo)>.srow:not(.empty) .srow-q{grid-column:1 / -1;grid-row:2;flex-wrap:wrap}
+.sock-pair:not(.solo)>.srow:not(.empty) .srow-q .sock-qrow{flex-wrap:wrap;row-gap:2px}
+.sock-pair:not(.solo)>.srow:not(.empty) .srow-q .ex-auto{white-space:normal}
+.sock-pair:not(.solo)>.srow:not(.empty) .srow-val{grid-column:1 / -1;grid-row:3;min-width:0}
+.sock-pair:not(.solo)>.srow:not(.empty) .srow-rm{grid-column:2;grid-row:1;align-self:start}
 .pair-fx{position:relative;z-index:1;background:var(--card);border:1px solid var(--gold);padding:4px 6px;text-align:center;font-size:11px;line-height:1.4;max-width:100%;min-width:0;box-shadow:2px 2px 0 rgba(42,28,18,.12)}
 .pair-fx.idle{background:var(--panel2);border:1px dashed var(--line2);color:var(--ink3);font-size:10.5px}
 .pair-fx{appearance:none;display:block;width:100%;cursor:pointer;font-family:inherit;color:var(--ink)}
@@ -548,9 +571,7 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 @media (max-width:640px){
   body{padding:14px 10px 40px}
   .mast{align-items:flex-start;flex-direction:column;gap:10px}
-  .sock-pair{grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr)}
-  .sock-pair.solo{grid-template-columns:1fr}
-  .pair-link{padding:0 3px}
+  .sock-pair{--fus-w:112px;--fus-gap:8px}
   .pair-fx{font-size:10px;padding:3px 4px}
   .pair-fx .pf-val{font-size:11px}
   .pair-fx .pf-hint{font-size:9px;letter-spacing:0}
@@ -659,11 +680,11 @@ h2,h3{color:#f7f2e8}
 .banner .linkbtn{color:#ffd7cd}
 .pair-link::before{border-top-color:rgba(240,195,108,.55)}
 .pair-link:not(.on)::before{border-top-color:rgba(255,255,255,.16)}
-.pair-fx{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid rgba(240,195,108,.5);color:var(--ink);
+.pair-fx{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.035)),#171b21;border:1px solid rgba(240,195,108,.5);color:var(--ink);
   box-shadow:0 10px 22px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.13)}
-.pair-fx:hover,.pair-fx:focus-visible{background:linear-gradient(180deg,rgba(240,195,108,.2),rgba(240,195,108,.08));border-color:var(--gold2);box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 16px rgba(240,195,108,.22), inset 0 1px 0 rgba(255,255,255,.18)}
-.pair-fx.idle{background:rgba(255,255,255,.028);border:1px dashed rgba(255,255,255,.18);color:var(--ink3);box-shadow:none}
-.pair-fx.idle:hover{background:rgba(240,195,108,.08);border-color:rgba(240,195,108,.45);color:var(--ink2);box-shadow:none}
+.pair-fx:hover,.pair-fx:focus-visible{background:linear-gradient(180deg,rgba(240,195,108,.2),rgba(240,195,108,.08)),#1a1e26;border-color:var(--gold2);box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 16px rgba(240,195,108,.22), inset 0 1px 0 rgba(255,255,255,.18)}
+.pair-fx.idle{background:#14171d;border:1px dashed rgba(255,255,255,.18);color:var(--ink3);box-shadow:none}
+.pair-fx.idle:hover{background:linear-gradient(180deg,rgba(240,195,108,.14),rgba(240,195,108,.06)),#14171d;border-color:rgba(240,195,108,.45);color:var(--ink2);box-shadow:none}
 .pair-fx .pf-title{color:#f8f3e9}
 .pair-fx.idle .pf-title{color:var(--ink3)}
 .pair-fx.idle:hover .pf-title{color:var(--gold2)}
@@ -1295,8 +1316,8 @@ const ZH={
   +'<li><b>融合数值</b>：同一件装备按 1+2、3+4 成对，两颗不同种宝石按各自孔位所选品质取等级平均值向下取整（每孔 Lv.1 或 Lv.21；头骨的低档按原生「小型头骨 Lv.11」计，与 Lv.1 / Lv.21 搭配分别为 Lv.6 / Lv.16）；四孔 = 两条融合，在孔位之间的横向连线上显示效果；升华只提高单颗，不改变融合数值。</li>'
   +'<li><b>花岗石</b>：与黑珍珠、兽牙、陨石、头骨的「对敌人造成的韧性伤害增加」融合，按全身花岗石数量对应的保留比例衰减。</li>'
   +'<li><b>槽位升华（自动计算）</b>：游戏中装备升华时随机强化一个附魔或宝石槽，整件装备共用 3 层上限、同一槽位可重复，玩家不能逐孔选择。本模拟器不提供手动档位，按「整件 3 层自动均分到该件已镶宝石的孔位（余数给靠前孔位，未镶孔不占层）」计入单颗数值：1 孔 3 层×2；2 孔 2 层×1.5＋1 层×1.2；3 孔各 1 层×1.2；4 孔 3 个×1.2、1 个未升华。固定值词条（黑珍珠/陨石/头骨）不吃升华；融合效果不受升华影响。此为模拟口径，游戏内为随机分配。</li>'
-  +'<li><b>每孔品质（Lv.1 / Lv.21）</b>：每个已镶宝石的孔位自带一组品质按钮，只有 Lv.1 与 Lv.21 两档，新镶宝石默认 Lv.1；所有单颗效果、孔位简略效果与融合数值都按各孔自己的品质实时计算。依据图鉴「品质说明」：公测可获取的成品品质只有 Lv.1（碎片）与 Lv.21（杂色），Lv.41 净透与大型头骨仅供试算、不产出，故不再提供该档；头骨为特例，低档为原生「小型头骨 Lv.11」、高档为「中型头骨 Lv.21」。已移除标签栏的全局品质按钮。内置「鬼人流」22 颗宝石按 Lv.21 保存，可在孔位中逐一切回 Lv.1。</li>'
-  +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的卡片即可打开反推选择器：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 Lv.1）。分类由效果标题语义判定，仅供查找。</li>'
+  +'<li><b>每孔品质（Lv.1 / Lv.21）</b>：每个已镶宝石的孔位自带一组品质按钮，只有 Lv.1 与 Lv.21 两档，新镶宝石默认 Lv.1；所有单颗效果、孔位简略效果与融合数值都按各孔自己的品质实时计算。依据图鉴「品质说明」：公测可获取的成品品质只有 Lv.1（碎片）与 Lv.21（杂色），Lv.41 净透与大型头骨仅供试算、不产出，故不再提供该档；头骨为特例，低档为原生「小型头骨 Lv.11」、高档为「中型头骨 Lv.21」。已移除标签栏的全局品质按钮。内置「鬼人流」22 颗宝石按 Lv.21 保存，可在孔位中逐一切回 Lv.1。槽位按两栏排布（奇数时剩余一个横向铺满），半宽卡片内容自动折行、不横向溢出；点击槽位卡任意一处都会弹出宝石选择器（只有点品质切换按钮只切品质、点「取出」只取出，均不弹选择）。</li>'
+  +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的融合卡片任意一处即可打开反推选择器（与孔位卡一样整卡可点）：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 Lv.1）。分类由效果标题语义判定，仅供查找。</li>'
   +'<li><b>模拟假设（非图鉴原文）</b>：图鉴不提供各装备实际孔位数，本模拟器默认主手 4 孔、副手 2 孔（各部位均可调 1–4 孔，副手孔位由所选装备决定：盾牌最多 4 孔、烟斗最多 3 孔、其他副手不可打孔——副手也不支持融合（均为实测补充 2026-12-25））；纸娃娃已移除单手 / 双手切换，六个部位始终全部生效。同一件装备的孔位按相邻两孔成对融合（1+2、3+4；四孔即两次融合，单数末尾一孔不融合），每对放两颗不同种宝石触发一条融合效果，且与单颗效果并存累加。以上为模拟口径，用于估算与对比。</li>'
   +'<li><b>职业与特质数据</b>：取自 WCKD 职业图鉴 BUILD 36880 —— 24 个职业、每职业 16 条特质（阶级 T1–T4、费用与进攻 / 防御 / 辅助 / 升华分类）、职业专属 Cerim 技能与 221 条符文（中英文名称与说明、适配武器）。机制据 Wiki（Development Insights / 2025-11 Q&amp;A）：职业由当前武器原型决定、无锁定；升级职业解锁特质，可跨职业自由混用。</li>'
   +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。「核心」面板（右下）暂未实现，点击提示占位。</li>'
@@ -1884,7 +1905,7 @@ function pairLinkHtml(sl,key,M,a){
     const e=E[fus.k], meta=[];
     if(fus.parts.some(function(p){return p.gd;}))meta.push(t('graniteDecay',{n:M.counts[12],pct:display(fus.gret,true,false)}));
     if(e.note)meta.push((e.flag?'⚠ ':'')+e.note);
-    return '<div class="pair-link on"><button type="button" class="pair-fx" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(meta.length?meta.join(' · '):t('frevOpenTip'))+'">'
+    return '<div class="pair-link on" data-act="openFrev" data-pair="'+a+'"><button type="button" class="pair-fx" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(meta.length?meta.join(' · '):t('frevOpenTip'))+'">'
       +'<div class="pf-top"><span class="pf-lv">Lv.'+fus.lv+'</span>'+dotHtml(A.gem)+' ＋ '+dotHtml(B.gem)+'</div>'
       +'<div class="pf-title">'+(e.flag?'⚠ ':'')+hl(e.title)+'</div>'
       +'<div class="pf-val">'+valSpans(fus)+'</div>'
@@ -1899,14 +1920,14 @@ function pairLinkHtml(sl,key,M,a){
   }
   if(A&&B&&A.gem===B.gem)hint=t('pairSame');
   else if(A||B)hint=t('pairNeed');
-  return '<div class="pair-link"><button type="button" class="pair-fx idle" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'"><div class="pf-title">'+hint+'</div><div class="pf-hint">'+t('frevOpen')+'</div></button></div>';
+  return '<div class="pair-link" data-act="openFrev" data-pair="'+a+'"><button type="button" class="pair-fx idle" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'"><div class="pf-title">'+hint+'</div><div class="pf-hint">'+t('frevOpen')+'</div></button></div>';
 }
 
 function socketRowHtml(sl,idx,M,key){
   const sock=sl.gems[idx];
   const rm='<button type="button" class="linkbtn" data-act="rmGem" data-i="'+idx+'">'+t('removeGem')+'</button>';
   if(!sock){
-    return '<div class="srow empty"><button type="button" class="gemfield empty" data-act="openGem" data-i="'+idx+'" aria-label="'+t('socketN',{n:idx+1})+'"><span class="gf-empty">＋ '+t('pickGem')+'</span></button></div>';
+    return '<div class="srow empty" data-act="openGem" data-i="'+idx+'"><button type="button" class="gemfield empty" data-act="openGem" data-i="'+idx+'" aria-label="'+t('socketN',{n:idx+1})+'"><span class="gf-empty">＋ '+t('pickGem')+'</span></button></div>';
   }
   const lv=socketLv(sock), e=E[sock.gem];
   const pct=e.curve.indexOf('%')>=0;
@@ -1917,7 +1938,7 @@ function socketRowHtml(sl,idx,M,key){
   let val='';
   if(baseT!==finT)val='<span class="was">'+baseT+'</span> → ';
   val+=finT;
-  return '<div class="srow">'
+  return '<div class="srow" data-act="openGem" data-i="'+idx+'">'
     +'<button type="button" class="gemfield" data-act="openGem" data-i="'+idx+'" aria-label="'+t('socketN',{n:idx+1})+'">'+dotHtml(sock.gem)+'<span class="gf-name">'+gemName(sock.gem)+'</span><small class="gfx">['+escHtml(gemShortLabel(sock.gem,lv))+']</small></button>'
     +'<span class="srow-q">'+sockQHtml(idx,sock,M,key)+'</span>'
     +'<span class="srow-val">= <b>'+val+'</b></span>'
@@ -1946,16 +1967,17 @@ function socketHtml(sl,M,key){
   if(!n)return '<p class="empty">'+t(key==='offhand'?'offNoSocketHint':'noSockets')+'</p>';
   const fusN=slotFusN(key,n);
   for(let a=0;a<n;a+=2){
-    if(a+1<n&&fusN>0){
-      /* 左中右三栏：孔位 | 融合卡片（可反推） | 孔位 */
-      out.push('<div class="sock-pair">'
+    if(a+1<n){
+      /* 两栏槽位：两孔各占一栏；可融合的这一对，融合卡片骑在中缝上（整卡可点反推） */
+      const fusOn=(fusN>0&&(a>>1)<fusN);
+      out.push('<div class="sock-pair'+(fusOn?' fus':'')+'">'
         +socketRowHtml(sl,a,M,key)
-        +pairLinkHtml(sl,key,M,a)
+        +(fusOn?pairLinkHtml(sl,key,M,a):'')
         +socketRowHtml(sl,a+1,M,key)
         +'</div>');
     }else{
+      /* 奇数槽位：剩下一个横向铺满 */
       out.push('<div class="sock-pair solo">'+socketRowHtml(sl,a,M,key)+'</div>');
-      if(a+1<n)out.push('<div class="sock-pair solo">'+socketRowHtml(sl,a+1,M,key)+'</div>');
     }
   }
   return out.join('');
