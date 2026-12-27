@@ -2734,9 +2734,7 @@ document.addEventListener('click',function(ev){
       S.gear.weapon=null;
       const cs=WEAPON_CLASSES[w]||[];
       if(cs.indexOf(S.cls)<0&&cs.length)S.cls=cs[0];
-      S.rm=[null,null,null,null];
-      S.ro=[null,null];
-      if(!S.offW||W_SHIELDS.indexOf(+S.offW)<0)S.offW='38';
+      S.rm=[null,null,null,null]; /* 跨武器类型只清主手 4 符文：副手符文跟副手武器走，保留 */
     }
     S.picker=null;S.pickQ='';
   }
@@ -2748,9 +2746,7 @@ document.addEventListener('click',function(ev){
         S.mainW=w.c;
         const cs=WEAPON_CLASSES[w.c]||[];
         if(cs.indexOf(S.cls)<0&&cs.length)S.cls=cs[0];
-        S.rm=[null,null,null,null];
-        S.ro=[null,null];
-        if(!S.offW||W_SHIELDS.indexOf(+S.offW)<0)S.offW='38';
+        S.rm=[null,null,null,null]; /* 跨武器类型只清主手 4 符文；副手符文与副手物品不动 */
       }
       S.gear.weapon=w.n;
     }
@@ -2797,8 +2793,7 @@ document.addEventListener('click',function(ev){
     const w=+el.dataset.w, ci=+el.dataset.c;
     if(WEAPON_CLASSES[w]&&WEAPON_CLASSES[w].indexOf(ci)>=0){
       if(S.mainW!==w){
-        S.mainW=w;S.rm=[null,null,null,null];S.ro=[null,null];
-        if(!S.offW||W_SHIELDS.indexOf(+S.offW)<0)S.offW='38';
+        S.mainW=w;S.rm=[null,null,null,null]; /* 跨武器类型只清主手 4 符文 */
       }
       S.cls=ci;
       S.rm=S.rm.map(function(id){return (id&&ABILITY[id]&&ABILITY[id].cerim)?null:id;});
