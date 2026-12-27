@@ -2375,6 +2375,7 @@ function render(){
   }
   const sb=document.getElementById('saveCurBtn');
   if(sb)sb.hidden=!canSaveCur();
+  enhanceKeywords(document.body);
   saveLast();
 }
 
@@ -2957,10 +2958,10 @@ kw('physical',['物理伤害','物理'],'物理','武器默认伤害类型，受
 kw('elemental',['元素伤害','元素'],'元素','火焰 / 冰霜 / 闪电 / 瘟疫四类（流血不计）。按对应抗性百分比减免，上限 70%。','Elements');
 kw('buildup',['积累'],'异常积累','元素命中会填充目标血条下的状态条，填充量取决于该次伤害；状态持续伤害不吃命中增伤，通用增伤只提高积累量；满条触发对应状态。','Elements');
 kw('stagger',['韧性伤害','韧性','硬直','失衡','打断'],'韧性 / 失衡（硬直）','韧性（Poise）打空即进入硬直/失衡；已失衡目标不再承受韧性伤害；在敌人出招中途命中更能打断动作（韧性伤害＝削减韧性）。','The Breach / 图鉴注');
-kw('crit',['暴击率','暴击伤害','暴击'],'暴击','暴击率决定触发概率，暴击伤害决定倍率；部分词条只对特定状态目标提高暴击伤害。');
+kw('crit',['暴击率','暴击伤害','暴击几率','暴击概率','暴击'],'暴击','暴击率决定触发概率，暴击伤害决定倍率；部分词条只对特定状态目标提高暴击伤害。');
 kw('barrier',['屏障'],'屏障（Barrier）','临时吸收伤害的护盾；部分词条在拥有屏障时生效，或在脱战时获得屏障。');
 kw('focus',['专注'],'专注（Focus）','施放符文 / 技能的消耗资源；词条可改变上限、获取量、消耗与恢复。');
-kw('stamina',['耐力'],'耐力（Stamina）','攻击、闪避、招架、格挡消耗的体力；词条可改变上限、消耗与恢复。');
+kw('stamina',['耐力','体力'],'耐力（Stamina）','攻击、闪避、招架、格挡消耗的体力；词条可改变上限、消耗与恢复。');
 kw('lifesteal',['生命偷取','偷取'],'生命偷取（Lifesteal）','按造成伤害的一定比例回复生命；感染状态会临时赋予攻击者生命偷取。','Elements');
 kw('retaliation',['反击'],'反击（Retaliation）','招架 / 格挡成功后的回击类伤害；「反击附加…」词条作用于该次反击。');
 kw('parry',['招架'],'招架（Parry）','受击瞬间的精准防御，成功可触发招架类词条并消耗耐力。');
@@ -3040,6 +3041,56 @@ function hl(text){
     if(!id)return m;
     const tip=(kwName(id)+': '+kwDef(id)).replace(/"/g,'&quot;');
     return '<mark class="kw" title="'+tip+'">'+m+'</mark>';
+  });
+}
+/* 统一关键词解释：渲染后扫描全部可见文本节点，自动包上同款 .kw 高亮与释义（主界面 / 弹层选项 / 规则说明通用）。
+   已由 hl() 生成的 mark.kw 与词汇解释盒 .kw-box 不重复处理；表单控件 / 脚本等非文本节点跳过。 */
+function enhanceKeywords(root){
+  root=root||document.body;
+  if(!root||!document.createTreeWalker)return;
+  const SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,OPTGROUP:1,CANVAS:1};
+  function blocked(node){
+    let el=node.parentElement;
+    while(el){
+      if(SKIP[el.tagName])return true;
+      if(el.ownerSVGElement||String(el.tagName).toLowerCase()==='svg')return true;
+      if(el.classList&&(el.classList.contains('kw')||el.classList.contains('kw-box')||el.classList.contains('kw-chip')))return true;
+      if(el===root)break;
+      el=el.parentElement;
+    }
+    return false;
+  }
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(node){
+      if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      if(blocked(node))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes=[]; let n;
+  while((n=walker.nextNode()))nodes.push(n);
+  nodes.forEach(function(node){
+    const text=node.nodeValue;
+    if(!text||!text.trim())return;
+    KW_RE.lastIndex=0;
+    let m,last=0,has=false;
+    const frag=document.createDocumentFragment();
+    while((m=KW_RE.exec(text))){
+      const id=KW_MAP[m[0]];
+      if(!id)continue;
+      has=true;
+      if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+      const mark=document.createElement('mark');
+      mark.className='kw';
+      mark.title=kwName(id)+': '+kwDef(id);
+      mark.textContent=m[0];
+      frag.appendChild(mark);
+      last=m.index+m[0].length;
+    }
+    KW_RE.lastIndex=0;
+    if(!has)return;
+    if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
+    if(node.parentNode)node.parentNode.replaceChild(frag,node);
   });
 }
 function kwIds(text){
@@ -4185,6 +4236,7 @@ function renderPicker(){
   ov.innerHTML=out.join('');
   ov.hidden=false;
   syncScrollLock();
+  enhanceKeywords(ov);
   updatePickerList();
 }
 
@@ -4202,7 +4254,7 @@ function frevEffectList(out,hit,q){
   ks.forEach(function(k){
     const e=E[k], pc=(effPairs.get(k)||[]).length;
     out.push('<button type="button" class="pick-row frev-fx" data-act="pickFrevEffect" data-k="'+k+'">'
-      +'<span class="pr-top"><b>'+(e.flag?'⚠ ':'')+sh(e.title)+'</b><span class="pr-tags"><span class="pr-tag gold">'+t('frevPairsN',{n:pc})+'</span></span></span>'
+      +'<span class="pr-top"><b><span>'+(e.flag?'⚠ ':'')+sh(e.title)+'</span></b><span class="pr-tags"><span class="pr-tag gold">'+t('frevPairsN',{n:pc})+'</span></span></span>'
       +'<span class="pr-desc">'+escHtml(e.value||e.curve)+'</span></button>');
   });
 }
@@ -4268,7 +4320,7 @@ function updatePickerList(){
     ['p','m','l','c'].forEach(function(m){
       const grp=pool.filter(function(a){return a.m===m;});
       if(!grp.length)return;
-      out.push('<div class="pick-group">'+escHtml(armorMatName(m))+' <span class="badge">'+grp.length+'</span></div>');
+      out.push('<div class="pick-group"><span>'+escHtml(armorMatName(m))+'</span><span class="badge">'+grp.length+'</span></div>');
       grp.forEach(function(a){
         const on=curN===a.n;
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickArmor" data-n="'+escAttr(a.n)+'">'
@@ -4291,7 +4343,7 @@ function updatePickerList(){
     [1,0].forEach(function(hh){
       const grp=pool.filter(function(w){return w.h===hh;});
       if(!grp.length)return;
-      out.push('<div class="pick-group">'+(hh?t('h2h'):t('h1h'))+' <span class="badge">'+grp.length+'</span></div>');
+      out.push('<div class="pick-group"><span>'+(hh?t('h2h'):t('h1h'))+'</span><span class="badge">'+grp.length+'</span></div>');
       grp.forEach(function(w){
         const on=curN===w.n;
         const cs=WEAPON_CLASSES[w.c]||[];
@@ -4320,7 +4372,7 @@ function updatePickerList(){
       });
       if(!grp.length)return;
       any=true;
-      out.push('<div class="pick-group">'+escHtml(wName(tid))+' <span class="badge">'+grp.length+'</span></div>');
+      out.push('<div class="pick-group"><span>'+escHtml(wName(tid))+'</span><span class="badge">'+grp.length+'</span></div>');
       grp.forEach(function(s){
         const on=curN===s.n;
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickOffItem" data-n="'+escAttr(s.n)+'">'
@@ -4335,7 +4387,7 @@ function updatePickerList(){
     });
     if(trk.length){
       any=true;
-      out.push('<div class="pick-group">'+t('trkGroup')+' <span class="badge">'+trk.length+'</span></div>');
+      out.push('<div class="pick-group"><span>'+t('trkGroup')+'</span><span class="badge">'+trk.length+'</span></div>');
       trk.forEach(function(x){
         const on=curN===x.n;
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickOffItem" data-n="'+escAttr(x.n)+'">'
@@ -4375,7 +4427,7 @@ function updatePickerList(){
       const seg=(a[1]||'').split('{0}');
       const zh=sh(seg[0])+(seg.length>1?'<b class="gfx">['+escHtml(rng)+']</b>'+sh(seg.slice(1).join('{0}')):'');
       out.push('<div class="pick-row">'
-        +'<span class="pr-top"><b>'+zh+'</b><span class="pr-tags">'
+        +'<span class="pr-top"><b><span>'+zh+'</span></b><span class="pr-tags">'
         +(a[7]?'<span class="pr-tag gold">'+t('affixFacet')+'</span>':'')
         +'<span class="pr-tag">'+escHtml(a[8])+'</span></span></span>'
         +'<span class="pr-tags">'
@@ -4403,7 +4455,7 @@ function updatePickerList(){
       const seg=(a[1]||'').split('{0}');
       const zh=sh(seg[0])+(seg.length>1?'<b class="gfx">['+escHtml(rng)+']</b>'+sh(seg.slice(1).join('{0}')):'');
       out.push('<button type="button" class="pick-row'+(on?' on':'')+(used?' used':'')+'" data-act="pickEnch" data-id="'+escAttr(a[0])+'"'+(used?' disabled':'')+'>'
-        +'<span class="pr-top"><b>'+zh+'</b><span class="pr-tags">'
+        +'<span class="pr-top"><b><span>'+zh+'</span></b><span class="pr-tags">'
         +'<span class="pr-tag">'+escHtml(a[8])+'</span>'
         +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':(used?'<span class="pr-tag cur">'+t('alreadyPicked')+'</span>':''))+'</span></span>'
         +'</button>');
@@ -4443,7 +4495,7 @@ function updatePickerList(){
     ids.forEach(function(id){
       const a=ABILITY[id];
       if(a.cerim&&a.ci>=0&&a.ci!==lastCls){
-        out.push('<div class="pick-group">'+clsIconHtml(a.ci)+' '+clsName(CLASSES[a.ci])+'</div>');
+        out.push('<div class="pick-group">'+clsIconHtml(a.ci)+'<span>'+clsName(CLASSES[a.ci])+'</span></div>');
         lastCls=a.ci;
       }
       const tag=a.cerim?('<span class="pr-tag gold">'+escHtml(abLabel(id))+'</span>'):('<span class="pr-tag">'+escHtml(abLabel(id))+'</span>')+skillCostTag(a.cost);
@@ -4464,7 +4516,7 @@ function updatePickerList(){
       const ci=p[0], ti=p[1], tr=CLASSES[ci].traits[ti], id=traitId(ci,ti);
       const isCur=(id===cur);
       const isUsed=!isCur&&(used.indexOf(id)>=0);
-      if(ci!==last){out.push('<div class="pick-group">'+clsIconHtml(ci)+' '+clsName(CLASSES[ci])+'</div>');last=ci;}
+      if(ci!==last){out.push('<div class="pick-group">'+clsIconHtml(ci)+'<span>'+clsName(CLASSES[ci])+'</span></div>');last=ci;}
       out.push('<button type="button" class="pick-row'+(isCur?' on':'')+(isUsed?' used':'')+'" data-act="pickTrait" data-id="'+id+'"'+(isUsed?' disabled':'')+'>'
         +'<span class="pr-top"><b>'+clsIconHtml(ci)+'<span>'+sh(traitName(ci,ti))+'</span></b><span class="pr-tags">'
         +'<span class="pr-tag">'+tr.tier+' 阶</span><span class="pr-tag">'+catName(tr.cat)+'</span><span class="pr-tag">'+t('costShort')+' '+tr.cost+'</span>'
@@ -4516,6 +4568,7 @@ function updatePickerList(){
     }
   }
   box.innerHTML=out.join('');
+  enhanceKeywords(box);
   updatePickCount(box);
   scrollPickList(box,q);
 }
@@ -4821,7 +4874,7 @@ function updatePresetList(){
     out.push('<div class="pick-group">'+t('presetTabBuiltin')+' <span class="badge">'+bis.length+'</span></div>');
     bis.forEach(function(x){
       out.push('<div class="preset-row"><button type="button" class="pick-row preset-main'+(x.cur?' on':'')+'" data-act="loadBuiltin" data-bi="'+x.bi+'">'
-        +'<span class="pr-top"><b>'+sh(x.b18.name)+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(x.bp))+'</span></span></span>'
+        +'<span class="pr-top"><b><span>'+sh(x.b18.name)+'</span></b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(x.bp))+'</span></span></span>'
         +'<span class="pr-desc">'+sh(x.b18.desc)+'</span>'
         +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+sh(x.b18.notes)+'</span></button></div>');
     });
@@ -4838,7 +4891,7 @@ function updatePresetList(){
       const p=x.p;
       out.push('<div class="preset-row">'
         +'<button type="button" class="pick-row preset-main'+(x.cur?' on':'')+'" data-act="loadPreset" data-id="'+escAttr(p.uuid)+'">'
-        +'<span class="pr-top"><b>★ '+sh(p.name)+'</b><span class="pr-tags"><span class="pr-tag">'+escHtml(fmtPresetTime(p.ts))+'</span></span></span>'
+        +'<span class="pr-top"><b><span>★ '+sh(p.name)+'</span></b><span class="pr-tags"><span class="pr-tag">'+escHtml(fmtPresetTime(p.ts))+'</span></span></span>'
         +'<span class="pr-desc">'+escHtml(presetMetaHTML(p.data))+'</span>'
         +(p.desc?'<span class="pr-desc preset-desc-txt"><b class="pb-k">'+escHtml(t('pbDesc'))+'</b>'+sh(p.desc)+'</span>':'')
         +(p.notes?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+sh(p.notes)+'</span>':'')
@@ -4852,6 +4905,7 @@ function updatePresetList(){
   }
   if(!bis.length&&!us.length)out.push(pickEmptyHtml(qtrim));
   box.innerHTML=out.join('');
+  enhanceKeywords(box);
   updatePickCount(box);
   scrollPickList(box,q);
 }
@@ -4867,6 +4921,7 @@ function renderPresets(){
   ov.innerHTML=out.join('');
   ov.hidden=false;
   syncScrollLock();
+  enhanceKeywords(ov);
   updatePresetList();
 }
 function renderPresetBanner(){
@@ -5532,7 +5587,7 @@ function renderCores(){
   const out=[];
   out.push('<div class="panel-head"><h2>'+t('coreTitle')+'</h2>');
   out.push('<div class="sum-stats">'+t('coreStats',{n:n,sm:coreSlotsMax(),u:used,c:cap})+'</div></div>');
-  out.push('<div class="core-tools"><button type="button" class="cls-chip'+(S.ichor?' on':'')+'" data-act="coreIchor">'+t('coreIchorToggle')+'</button><span class="fx-hint">'+t('coreIchorHint')+'</span></div>');
+  out.push('<div class="core-tools"><button type="button" class="cls-chip'+(S.ichor?' on':'')+'" data-act="coreIchor"><span>'+t('coreIchorToggle')+'</span></button><span class="fx-hint">'+t('coreIchorHint')+'</span></div>');
   if(used>cap)out.push('<p class="core-over">'+t('coreOver',{d:used-cap,p:(used-cap)*10})+'</p>');
   out.push('<h3>'+t('coreSlotsTitle')+' <span class="fx-hint">'+t('coreSlotsHint')+'</span></h3>');
   /* 两栏槽位：每行两槽；奇数时最后一个横向铺满（与宝石槽位同布局） */
