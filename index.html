@@ -329,6 +329,19 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 .sr-note{font-size:11.5px;color:var(--ink3);margin-top:1px;line-height:1.45}
 .gemcell{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .gemcell small{font-weight:400;color:var(--ink3);font-size:11px}
+/* character overview */
+.ov-wrap{margin-bottom:18px}
+.ov-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.ov-head h3{margin:0}
+.ov-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.ov-tbl th,.ov-tbl td{padding:5px 8px 5px 0;border-bottom:1px dashed var(--line);vertical-align:top;text-align:left}
+.ov-tbl th{color:var(--ink3);font-size:11.5px;letter-spacing:.5px;white-space:nowrap}
+.ov-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:10px;font-weight:700}
+.ov-sub{display:block;font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.45;font-weight:400}
+.ov-note{font-size:11.5px;color:var(--ink3);line-height:1.55;margin:6px 0 0}
+.ov-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.ov-chip{font-size:11px;border:1px solid var(--line2);background:var(--panel2);padding:1px 6px;border-radius:2px}
+.ov-sep{margin-top:18px;padding-top:14px;border-top:2px solid var(--line2)}
 
 /* top tabs */
 .top-tabs{display:flex;gap:6px;border-bottom:2px solid var(--ink);margin:-2px 0 16px}
@@ -977,6 +990,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
   /* 汇总与效果行紧凑化 */
   .sum-col{min-width:0}
   .sum-grid .tbl{font-size:12px}
+  .ov-tbl{font-size:11px;display:block;overflow-x:auto;white-space:nowrap}
+  .ov-tbl th,.ov-tbl td{padding:4px 6px 4px 0}
+  .ov-sub{white-space:normal}
   .fx-row{font-size:12.5px}
   .sum-stats{font-size:12px}
   /* 模态占满宽度 */
@@ -1247,6 +1263,15 @@ const ZH={
  sumStats:'已镶 {n} 颗 · 生效部位 {a}/6 · 单颗 {s} 条 · 融合 {f} 条',
  gemStats:'同种宝石统计', effectTotals:'效果总览', tblGem:'宝石', tblCount:'数量', tblRet:'保留比例',
  srcCount:'来源 {n}', emptyAll:'尚未镶嵌任何宝石。',
+ ovTitle:'角色属性总览', ovColMetric:'指标', ovColGem:'宝石合计', ovColAffix:'附魔（区间）', ovColTotal:'合计（宝石＋附魔）', ovColOther:'核心 / 装备 / 说明',
+ ovDR:'总减伤', ovDmg:'总伤害（常驻通用）', ovCritC:'暴击几率', ovCritD:'暴击伤害', ovStam:'耐力上限加成', ovHealth:'体力上限加成', ovFocus:'专注上限加成',
+ ovArmor:'总护甲', ovDef:'总防御力', ovCond:'条件增伤 / 条件暴伤', ovWpn:'武器基础伤害',
+ ovAffixNote:'附魔为图鉴随机区间，合计按「下限 ~ 上限」给出，实际以游戏内 roll 为准；核心与特质为文本描述，仅列来源、不折算进合计。',
+ ovGemGap:'宝石缺口', ovGapStats:'共 {all} 孔 · 已镶 {filled} 颗 · 还差 {miss} 颗 · 未满级 {low} 颗',
+ ovGapEmpty:'空孔明细', ovGapNone:'孔位已全部镶满。', ovLow:'未满级宝石', ovLowNone:'全部为 21 级。',
+ ovUnused:'未使用的宝石种类', ovUnusedNone:'21 种宝石均已使用。',
+ ovGapNote:'以「满孔 + 21 级」为基准；未指定目标配装，不推算应补宝石的具体种类。',
+ ovNotNum:'图鉴未给数值', ovNone:'—', ovCondNote:'宝石列为条件增伤 / 条件暴伤合计；附魔条件条目仅列来源、不折算。',
  revFusionTab:'融合效果反推', revSingleTab:'单颗效果反推', revTier:'品质', revSearch:'搜索效果或宝石…',
  revNoMatch:'没有匹配的效果，换个关键词试试。',
  revPick:'从左侧选择一个效果，查看能产生它的宝石组合。',
@@ -1415,6 +1440,15 @@ const EN={
  sumStats:'{n} gems · {a}/6 slots active · {s} singles · {f} fusions',
  gemStats:'Same-Gem Counts', effectTotals:'Combined Effects', tblGem:'Gem', tblCount:'Count', tblRet:'Retention',
  srcCount:'{n} source(s)', emptyAll:'No gems socketed yet.',
+ ovTitle:'Character Totals', ovColMetric:'Metric', ovColGem:'Gems', ovColAffix:'Affixes (range)', ovColTotal:'Total (Gems + Affixes)', ovColOther:'Cores / Gear / Notes',
+ ovDR:'Damage Reduction', ovDmg:'Damage (generic)', ovCritC:'Crit Chance', ovCritD:'Crit Damage', ovStam:'Stamina Cap Bonus', ovHealth:'Health Cap Bonus', ovFocus:'Focus Cap Bonus',
+ ovArmor:'Total Armor', ovDef:'Total Defense', ovCond:'Conditional Damage / Crit', ovWpn:'Base Weapon Damage',
+ ovAffixNote:'Affix values are randomized ranges from the atlas; totals show min ~ max. Cores and traits are descriptive text and are not folded into totals.',
+ ovGemGap:'Gem Shortfall', ovGapStats:'{all} sockets · {filled} filled · {miss} missing · {low} below Lv.21',
+ ovGapEmpty:'Empty Sockets', ovGapNone:'All sockets are filled.', ovLow:'Below Lv.21', ovLowNone:'All are Lv.21.',
+ ovUnused:'Unused Gem Types', ovUnusedNone:'All 21 gem types used.',
+ ovGapNote:'Baseline: all sockets filled at Lv.21. No target build is specified, so specific gem types are not inferred.',
+ ovNotNum:'No value in atlas', ovNone:'—', ovCondNote:'Gems column sums conditional damage / crit damage; conditional affixes are listed as sources only.',
  revFusionTab:'Reverse: Fusion', revSingleTab:'Reverse: Single', revTier:'Quality', revSearch:'Search effect or gem…',
  revNoMatch:'No effect matches. Try another keyword.',
  revPick:'Pick an effect on the left to see which gem pairs produce it.',
@@ -2253,6 +2287,220 @@ function renderForge(M){
   $('#forge').innerHTML=out.join('');
 }
 
+/* ==== 07b0_overview.js ==== */
+/* 角色属性总览：宝石精确合计 + 附魔图鉴区间 + 核心/装备文本来源；不折算未结构化数值 */
+function ovAffixVal(c){
+  const s=String(c&&c[6]||'');
+  let m=s.match(/([+-]?\d+(?:\.\d+)?)\s*%\s*~\s*([+-]?\d+(?:\.\d+)?)\s*%/);
+  if(m)return {lo:Math.min(+m[1],+m[2]),hi:Math.max(+m[1],+m[2]),pct:true};
+  m=s.match(/([+-]?\d+(?:\.\d+)?)\s*~\s*([+-]?\d+(?:\.\d+)?)/);
+  if(m){
+    let lo=+m[1],hi=+m[2];
+    if(/暴击/.test(c[1]||'')&&Math.max(Math.abs(lo),Math.abs(hi))<2){lo*=100;hi*=100;}
+    return {lo:Math.min(lo,hi),hi:Math.max(lo,hi),pct:/暴击/.test(c[1]||'')&&Math.max(Math.abs(+m[1]),Math.abs(+m[2]))<2};
+  }
+  return null;
+}
+function ovGemSum(M,ks){
+  const set=new Set(ks), a={pct:0,pt:0,n:0};
+  M.lines.forEach(function(L){
+    if(!set.has(L.k))return;
+    a.n++;
+    L.parts.forEach(function(p){if(p.x!=null)a[p.pct?'pct':'pt']+=p.x;});
+  });
+  return a;
+}
+function ovFmtAcc(a){
+  if(!a||(!a.pct&&!a.pt))return t('ovNone');
+  const out=[];
+  if(a.pct)out.push(display(a.pct,true,true));
+  if(a.pt)out.push(display(a.pt,false,true));
+  return out.join(' / ');
+}
+function ovFmtRange(r,pct){
+  if(!r)return t('ovNone');
+  const f=pct?Q/100:Q;
+  return display(Math.round(r.lo*f),pct,true)+' ~ '+display(Math.round(r.hi*f),pct,true);
+}
+function ovFmtTotal(a,r,unit){
+  const g=a?a[unit]:0, f=unit==='pct'?Q/100:Q;
+  if(!r)return display(g,unit==='pct',true);
+  return display(g+Math.round(r.lo*f),unit==='pct',true)+' ~ '+display(g+Math.round(r.hi*f),unit==='pct',true);
+}
+function ovFmtTotalBoth(a,b){
+  const out=[];
+  ['pct','pt'].forEach(function(u){
+    const g=a?a[u]:0, r=b?b[u]:null;
+    if(!g&&!r)return;
+    out.push(r?ovFmtTotal(a,r,u):display(g,u==='pct',true));
+  });
+  return out.join(' / ')||t('ovNone');
+}
+function ovAffixGroups(){
+  const g={dr:[],dmg:[],critC:[],critD:[],stam:[],health:[],focus:[],armor:[],def:[],cond:[]};
+  activeKeys().forEach(function(sk){
+    const sh=enchShape(sk);
+    (sh.n||[]).concat(sh.c||[]).forEach(function(e0){
+      if(!e0)return;
+      const c=AFFIX_BY_NAME[e0.id]; if(!c)return;
+      const txt=c[1]||'', rec={txt:txt,v:ovAffixVal(c),slot:slotName(sk)};
+      if(/^(伤害抗性增加|元素抗性增加|物理抗性增加|火焰抗性增加|闪电抗性增加|寒冷抗性增加|灼热抗性增加|瘟疫抗性增加)/.test(txt))g.dr.push(rec);
+      else if(/^(伤害增加|攻击伤害增加|技能伤害增加|符文伤害增加|物理伤害增加|火焰伤害增加|闪电伤害增加|冰霜伤害增加|瘟疫伤害增加|法术伤害增加)/.test(txt))g.dmg.push(rec);
+      else if(/^暴击几率增加/.test(txt))g.critC.push(rec);
+      else if(/^暴击伤害增加/.test(txt))g.critD.push(rec);
+      else if(/^(最大耐力增加|耐力上限增加)/.test(txt))g.stam.push(rec);
+      else if(/^(最大体力增加|最大生命值增加)/.test(txt))g.health.push(rec);
+      else if(/^(最大专注增加|专注上限增加)/.test(txt))g.focus.push(rec);
+      else if(/^护甲增加/.test(txt))g.armor.push(rec);
+      else if(/^韧性防御增加/.test(txt))g.def.push(rec);
+      else g.cond.push(rec);
+    });
+  });
+  return g;
+}
+function ovSumByUnit(arr){
+  const o={pct:null,pt:null};
+  ['pct','pt'].forEach(function(u){
+    let lo=0,hi=0,n=0;
+    arr.forEach(function(r){if(r.v&&r.v.pct===(u==='pct')){lo+=r.v.lo;hi+=r.v.hi;n++;}});
+    if(n)o[u]={lo:lo,hi:hi};
+  });
+  return o;
+}
+function ovAffixCell(arr){
+  const b=ovSumByUnit(arr), out=[];
+  if(b.pct)out.push(ovFmtRange(b.pct,true));
+  if(b.pt)out.push(ovFmtRange(b.pt,false));
+  return out.join(' / ')||t('ovNone');
+}
+function ovEquipObj(k){
+  const v=S.gear[k];
+  if(!v)return null;
+  return WEAPON_ITEM_BY_EN[v]||SHIELD_ITEM_BY_EN[v]||TRINKET_ITEM_BY_EN[v]||ARMOR_BY_NAME[v]||null;
+}
+function ovGearBase(){
+  const o={armor:0,wpn:0,wpnParts:[],defTxt:[]};
+  function scan(obj){
+    const b=obj&&obj.b; if(!b)return;
+    let m=b.match(/护甲\s*(\d+)/); if(m)o.armor+=+m[1];
+    m=b.match(/伤害\s*(\d+)\s*·\s*([^\s·]+)/);
+    if(m){o.wpn+=+m[1];o.wpnParts.push(m[2]+' '+m[1]);}
+    if(/抗性|防御/.test(b))o.defTxt.push(b);
+  }
+  ['weapon','offhand','head','chest','hands','legs'].forEach(function(k){scan(ovEquipObj(k));});
+  (S.rings||[]).forEach(function(n){scan(RING_BY_EN[n]||n);});
+  return o;
+}
+function ovTextSources(coreRe,traitRe){
+  const out=[];
+  (S.cores||[]).forEach(function(id){
+    if(!id)return; const c=CORE_BY_ID[id];
+    if(c&&coreRe&&coreRe.test(c[4]))out.push(c[2]+'：'+c[4]);
+  });
+  if(traitRe){
+    ['off','def','utl','asc'].forEach(function(g){
+      (S.ts[g]||[]).forEach(function(id){
+        if(!id)return;
+        const p=parseTrait(id), ci=p[0], ti=p[1], tr=CLASSES[ci]&&CLASSES[ci].traits[ti];
+        if(tr&&traitRe.test(traitDesc(ci,ti)))out.push(traitName(ci,ti));
+      });
+    });
+  }
+  return out;
+}
+function ovChips(arr){
+  return arr.length?'<div class="ov-chips">'+arr.map(function(s){return '<span class="ov-chip">'+escHtml(s)+'</span>';}).join('')+'</div>':'';
+}
+function characterOverviewHtml(M){
+  const ag=ovAffixGroups(), gb=ovGearBase();
+  const condDmg=ovGemSum(M,[23,26,30,31,32,33,34]);
+  const condCrit=ovGemSum(M,[24,41,45,49,72]);
+  const rows=[
+    {label:t('ovDR'),ks:[28,51],af:ag.dr,unit:'pct',core:/抗性|减伤/,trait:/减伤|抗性|护甲|铠甲|防御|护盾|不屈/},
+    {label:t('ovDmg'),ks:[21],af:ag.dmg,unit:'pct',core:/伤害|威力/,trait:/伤害|威力/},
+    {label:t('ovCritC'),ks:[37],af:ag.critC,unit:'pct',core:/暴击/,trait:/暴击/},
+    {label:t('ovCritD'),ks:[7],af:ag.critD,unit:'pct',core:/暴击/,trait:/暴击/},
+    {label:t('ovStam'),ks:[13,94,5],af:ag.stam,unit:'pt',core:/耐力/,trait:/耐力/},
+    {label:t('ovHealth'),ks:[15,60,19],af:ag.health,unit:'pct',core:/生命/,trait:/生命|体力/},
+    {label:t('ovFocus'),ks:[14,62,16],af:ag.focus,unit:'pt',core:/专注/,trait:/专注/},
+    {label:t('ovArmor'),ks:[],af:ag.armor,unit:'pct',core:/护甲/,trait:/护甲|铠甲/},
+    {label:t('ovDef'),ks:[],af:ag.def,unit:'pt',core:/韧性防御|防御/,trait:/防御|韧性|护盾|不屈/}
+  ];
+  const out=[];
+  out.push('<div class="ov-wrap"><div class="ov-head"><h3>'+t('ovTitle')+'</h3></div>');
+  out.push('<table class="tbl ov-tbl"><thead><tr><th>'+t('ovColMetric')+'</th><th class="num">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th><th>'+t('ovColOther')+'</th></tr></thead><tbody>');
+  rows.forEach(function(r){
+    const a=ovGemSum(M,r.ks), b=ovSumByUnit(r.af), main=b[r.unit];
+    const gemTxt=ovFmtAcc(a), affTxt=ovAffixCell(r.af);
+    let totalTxt=ovFmtTotalBoth(a,b);
+    let extra=ovTextSources(r.core,r.trait);
+    let sub='';
+    if(r.label===t('ovDR')){
+      if(ag.dr.length)sub=ag.dr.length+' 条常驻抗性';
+    }else if(r.label===t('ovStam')){
+      if(a.pct)sub=display(a.pct,true,true)+' '+t('ovColGem');
+      if(b.pct)sub+=(sub?' · ':'')+ovFmtRange(b.pct,true)+' '+t('ovColAffix');
+    }else if(r.label===t('ovHealth')){
+      if(b.pt)sub=ovFmtRange(b.pt,false)+' '+t('ovColAffix');
+      else if(a.pt)sub=display(a.pt,false,true)+' '+t('ovColGem');
+    }else if(r.label===t('ovFocus')){
+      if(a.pct)sub=display(a.pct,true,true)+' '+t('ovColGem');
+      if(b.pct)sub+=(sub?' · ':'')+ovFmtRange(b.pct,true)+' '+t('ovColAffix');
+    }else if(r.label===t('ovArmor')){
+      totalTxt=gb.armor+(main?' ('+ovFmtRange(main,true)+')':'');
+      if(b.pt)sub=ovFmtRange(b.pt,false)+' '+t('ovColAffix');
+      extra=extra.concat(gb.defTxt.filter(function(x){return /护甲/.test(x);}));
+    }else if(r.label===t('ovDef')){
+      totalTxt=ovAffixCell(r.af);
+      if(gb.defTxt.length)sub=t('ovNotNum')+'：'+gb.defTxt.join(' / ');
+    }else if(r.label===t('ovDmg')){
+      sub=display(condDmg.pct,true,true)+' '+t('ovCond');
+    }else if(r.label===t('ovCritD')){
+      sub=display(condCrit.pct,true,true)+' '+t('ovCond');
+    }
+    out.push('<tr><td><b>'+escHtml(r.label)+'</b>'+(sub?'<span class="ov-sub">'+escHtml(sub)+'</span>':'')+'</td>'
+      +'<td class="num">'+gemTxt+'</td><td class="num">'+affTxt+'</td><td class="num">'+totalTxt+'</td>'
+      +'<td>'+ovChips(extra.slice(0,6))+(extra.length>6?'<span class="ov-sub">+'+(extra.length-6)+'</span>':'')+'</td></tr>');
+  });
+  out.push('<tr><td><b>'+t('ovCond')+'</b></td><td class="num">'+display(condDmg.pct,true,true)+' / '+display(condCrit.pct,true,true)+'</td>'
+    +'<td class="num">'+escHtml(ag.cond.length+' 条')+'</td><td class="num">—</td><td>'
+    +ovChips(ag.cond.slice(0,6).map(function(r){return r.txt.replace('{0}','[…]');}))
+    +(ag.cond.length>6?'<span class="ov-sub">+'+(ag.cond.length-6)+'</span>':'')
+    +'<span class="ov-sub">'+escHtml(t('ovCondNote'))+'</span></td></tr>');
+  out.push('<tr><td><b>'+t('ovWpn')+'</b></td><td class="num">—</td><td class="num">—</td><td class="num">'+gb.wpn+'</td>'
+    +'<td>'+(gb.wpnParts.length?'<span class="ov-sub">'+escHtml(gb.wpnParts.join(' · '))+'</span>':'')+'</td></tr>');
+  out.push('</tbody></table>');
+  out.push('<p class="ov-note">'+escHtml(t('ovAffixNote'))+'</p>');
+
+  /* 宝石缺口：按「满孔 + 21 级」基准，列空孔与未满级孔位 */
+  let all=0,filled=0,low=0;
+  const missList=[],lowList=[];
+  activeKeys().forEach(function(sk){
+    const gs=S.slots[sk].gems;
+    all+=gs.length;
+    gs.forEach(function(sock,i){
+      if(!sock)missList.push(slotName(sk)+' 第 '+(i+1)+' 孔');
+      else{
+        filled++;
+        if(socketLv(sock)<21){low++;lowList.push(slotName(sk)+' 第 '+(i+1)+' 孔（'+gemName(sock.gem)+' '+gemLv(sock.gem,sock.tier)+' 级）');}
+      }
+    });
+  });
+  const unused=[];
+  for(let i=0;i<21;i++)if(!M.counts[i])unused.push(gemName(i));
+  out.push('<div class="ov-sep"><div class="ov-head"><h3>'+t('ovGemGap')+'</h3>'
+    +'<span class="sum-stats">'+escHtml(t('ovGapStats',{all:all,filled:filled,miss:missList.length,low:low}))+'</span></div>');
+  out.push('<div class="ov-sub"><b>'+t('ovGapEmpty')+'</b>：'+(missList.length?escHtml(missList.join('、')):escHtml(t('ovGapNone')))+'</div>');
+  out.push('<div class="ov-sub"><b>'+t('ovLow')+'</b>：'+(lowList.length?escHtml(lowList.join('、')):escHtml(t('ovLowNone')))+'</div>');
+  out.push('<div class="ov-sub"><b>'+t('ovUnused')+'</b>：'+(unused.length?escHtml(unused.join('、')):escHtml(t('ovUnusedNone')))+'</div>');
+  out.push('<p class="ov-note">'+escHtml(t('ovGapNote'))+'</p></div>');
+
+  /* 技能与特质：直接复用搭配汇总 */
+  out.push('<div class="ov-sep">'+summaryHtml()+'</div>');
+  out.push('</div>');
+  return out.join('');
+}
+
 /* ==== 07b_summary.js ==== */
 function renderSummary(M){
   const counts=M.counts, lines=M.lines;
@@ -2263,6 +2511,7 @@ function renderSummary(M){
   const out=[];
   out.push('<div class="panel-head"><h2>'+t('summaryTitle')+'</h2>');
   out.push('<div class="sum-stats">'+t('sumStats',{n:total,a:used,s:sN,f:fN})+'</div></div>');
+  out.push(characterOverviewHtml(M));
   out.push('<div class="sum-grid"><div class="sum-col"><h3>'+t('gemStats')+'</h3>');
 
   const trows=['<table class="tbl"><thead><tr><th>'+t('tblGem')+'</th><th class="num">'+t('tblCount')+'</th><th>'+t('tblRet')+'</th></tr></thead><tbody>'];
