@@ -2411,11 +2411,12 @@ function ovTextSources(coreRe,traitRe){
 function ovChips(arr){
   return arr.length?'<div class="ov-chips">'+arr.map(function(s){return '<span class="ov-chip">'+escHtml(s)+'</span>';}).join('')+'</div>':'';
 }
-function characterOverviewHtml(M){
+/* 汇总数据：页面渲染与分享文案共用同一份口径，避免两套结果漂移 */
+function overviewData(M){
   const ag=ovAffixGroups(), gb=ovGearBase();
   const condDmg=ovGemSum(M,[23,26,30,31,32,33,34]);
   const condCrit=ovGemSum(M,[24,41,45,49,72]);
-  const rows=[
+  const defs=[
     {label:t('ovDR'),ks:[28,51],af:ag.dr,unit:'pct',core:/抗性|减伤/,trait:/减伤|抗性|护甲|铠甲|防御|护盾|不屈/},
     {label:t('ovDmg'),ks:[21],af:ag.dmg,unit:'pct',core:/伤害|威力/,trait:/伤害|威力/},
     {label:t('ovCritC'),ks:[37],af:ag.critC,unit:'pct',core:/暴击/,trait:/暴击/},
@@ -2426,14 +2427,11 @@ function characterOverviewHtml(M){
     {label:t('ovArmor'),ks:[],af:ag.armor,unit:'pct',core:/护甲/,trait:/护甲|铠甲/},
     {label:t('ovDef'),ks:[],af:ag.def,unit:'pt',core:/韧性防御|防御/,trait:/防御|韧性|护盾|不屈/}
   ];
-  const out=[];
-  out.push('<div class="ov-wrap"><div class="ov-head"><h3>'+t('ovTitle')+'</h3></div>');
-  out.push('<table class="tbl ov-tbl"><thead><tr><th>'+t('ovColMetric')+'</th><th class="num">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th><th>'+t('ovColOther')+'</th></tr></thead><tbody>');
-  rows.forEach(function(r){
+  const rows=defs.map(function(r){
     const a=ovGemSum(M,r.ks), b=ovSumByUnit(r.af), main=b[r.unit];
     const gemTxt=ovFmtAcc(a), affTxt=ovAffixCell(r.af);
     let totalTxt=ovFmtTotalBoth(a,b);
-    let extra=ovTextSources(r.core,r.trait);
+    const sources=ovTextSources(r.core,r.trait);
     let sub='';
     if(r.label===t('ovDR')){
       if(ag.dr.length)sub=ag.dr.length+' 条常驻抗性';
@@ -2449,7 +2447,7 @@ function characterOverviewHtml(M){
     }else if(r.label===t('ovArmor')){
       totalTxt=gb.armor+(main?' ('+ovFmtRange(main,true)+')':'');
       if(b.pt)sub=ovFmtRange(b.pt,false)+' '+t('ovColAffix');
-      extra=extra.concat(gb.defTxt.filter(function(x){return /护甲/.test(x);}));
+      sources.push.apply(sources,gb.defTxt.filter(function(x){return /护甲/.test(x);}));
     }else if(r.label===t('ovDef')){
       totalTxt=ovAffixCell(r.af);
       if(gb.defTxt.length)sub=t('ovNotNum')+'：'+gb.defTxt.join(' / ');
@@ -2458,19 +2456,12 @@ function characterOverviewHtml(M){
     }else if(r.label===t('ovCritD')){
       sub=display(condCrit.pct,true,true)+' '+t('ovCond');
     }
-    out.push('<tr><td><b>'+escHtml(r.label)+'</b>'+(sub?'<span class="ov-sub">'+escHtml(sub)+'</span>':'')+'</td>'
-      +'<td class="num">'+gemTxt+'</td><td class="num">'+affTxt+'</td><td class="num">'+totalTxt+'</td>'
-      +'<td>'+ovChips(extra.slice(0,6))+(extra.length>6?'<span class="ov-sub">+'+(extra.length-6)+'</span>':'')+'</td></tr>');
+    return {label:r.label,sub:sub,gem:gemTxt,affix:affTxt,total:totalTxt,sources:sources};
   });
-  out.push('<tr><td><b>'+t('ovCond')+'</b></td><td class="num">'+display(condDmg.pct,true,true)+' / '+display(condCrit.pct,true,true)+'</td>'
-    +'<td class="num">'+escHtml(ag.cond.length+' 条')+'</td><td class="num">—</td><td>'
-    +ovChips(ag.cond.slice(0,6).map(function(r){return r.txt.replace('{0}','[…]');}))
-    +(ag.cond.length>6?'<span class="ov-sub">+'+(ag.cond.length-6)+'</span>':'')
-    +'<span class="ov-sub">'+escHtml(t('ovCondNote'))+'</span></td></tr>');
-  out.push('<tr><td><b>'+t('ovWpn')+'</b></td><td class="num">—</td><td class="num">—</td><td class="num">'+gb.wpn+'</td>'
-    +'<td>'+(gb.wpnParts.length?'<span class="ov-sub">'+escHtml(gb.wpnParts.join(' · '))+'</span>':'')+'</td></tr>');
-  out.push('</tbody></table>');
-  out.push('<p class="ov-note">'+escHtml(t('ovAffixNote'))+'</p>');
+  const cond={gem:display(condDmg.pct,true,true)+' / '+display(condCrit.pct,true,true),
+    affixN:ag.cond.length,affixNames:ag.cond.slice(0,6).map(function(r){return r.txt.replace('{0}','[…]');}),
+    more:Math.max(0,ag.cond.length-6),note:t('ovCondNote')};
+  const wpn={total:gb.wpn,parts:gb.wpnParts.join(' · ')};
 
   /* 宝石缺口：按「满孔 + 21 级」基准，列空孔与未满级孔位 */
   let all=0,filled=0,low=0;
@@ -2488,12 +2479,48 @@ function characterOverviewHtml(M){
   });
   const unused=[];
   for(let i=0;i<21;i++)if(!M.counts[i])unused.push(gemName(i));
+  const gap={all:all,filled:filled,low:low,missList:missList,lowList:lowList,unused:unused,
+    stats:t('ovGapStats',{all:all,filled:filled,miss:missList.length,low:low})};
+
+  /* 技能与特质清单：与「搭配汇总」同源 */
+  const skills=[],traits=[];
+  S.rm.forEach(function(id,i){if(id)skills.push(t('mainTag')+' '+(i+1)+' '+abName(id));});
+  S.ro.forEach(function(id,i){if(id)skills.push(t('offTag')+' '+(i+1)+' '+abName(id));});
+  ['off','def','utl','asc'].forEach(function(g){
+    S.ts[g].forEach(function(id){
+      if(!id)return;
+      const p=parseTrait(id);
+      if(CLASSES[p[0]]&&CLASSES[p[0]].traits[p[1]])traits.push(((g==='utl'||g==='asc')?t('grp_uti'):t('grp_'+g))+' '+traitName(p[0],p[1]));
+    });
+  });
+  return {rows:rows,cond:cond,wpn:wpn,gap:gap,skills:skills,traits:traits,
+    affixNote:t('ovAffixNote'),gapNote:t('ovGapNote')};
+}
+function characterOverviewHtml(M){
+  const O=overviewData(M), out=[];
+  out.push('<div class="ov-wrap"><div class="ov-head"><h3>'+t('ovTitle')+'</h3></div>');
+  out.push('<table class="tbl ov-tbl"><thead><tr><th>'+t('ovColMetric')+'</th><th class="num">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th><th>'+t('ovColOther')+'</th></tr></thead><tbody>');
+  O.rows.forEach(function(r){
+    out.push('<tr><td><b>'+escHtml(r.label)+'</b>'+(r.sub?'<span class="ov-sub">'+escHtml(r.sub)+'</span>':'')+'</td>'
+      +'<td class="num">'+r.gem+'</td><td class="num">'+r.affix+'</td><td class="num">'+r.total+'</td>'
+      +'<td>'+ovChips(r.sources.slice(0,6))+(r.sources.length>6?'<span class="ov-sub">+'+(r.sources.length-6)+'</span>':'')+'</td></tr>');
+  });
+  out.push('<tr><td><b>'+t('ovCond')+'</b></td><td class="num">'+O.cond.gem+'</td>'
+    +'<td class="num">'+escHtml(O.cond.affixN+' 条')+'</td><td class="num">—</td><td>'
+    +ovChips(O.cond.affixNames)+(O.cond.more?'<span class="ov-sub">+'+O.cond.more+'</span>':'')
+    +'<span class="ov-sub">'+escHtml(O.cond.note)+'</span></td></tr>');
+  out.push('<tr><td><b>'+t('ovWpn')+'</b></td><td class="num">—</td><td class="num">—</td><td class="num">'+O.wpn.total+'</td>'
+    +'<td>'+(O.wpn.parts?'<span class="ov-sub">'+escHtml(O.wpn.parts)+'</span>':'')+'</td></tr>');
+  out.push('</tbody></table>');
+  out.push('<p class="ov-note">'+escHtml(O.affixNote)+'</p>');
+
+  const g=O.gap;
   out.push('<div class="ov-sep"><div class="ov-head"><h3>'+t('ovGemGap')+'</h3>'
-    +'<span class="sum-stats">'+escHtml(t('ovGapStats',{all:all,filled:filled,miss:missList.length,low:low}))+'</span></div>');
-  out.push('<div class="ov-sub"><b>'+t('ovGapEmpty')+'</b>：'+(missList.length?escHtml(missList.join('、')):escHtml(t('ovGapNone')))+'</div>');
-  out.push('<div class="ov-sub"><b>'+t('ovLow')+'</b>：'+(lowList.length?escHtml(lowList.join('、')):escHtml(t('ovLowNone')))+'</div>');
-  out.push('<div class="ov-sub"><b>'+t('ovUnused')+'</b>：'+(unused.length?escHtml(unused.join('、')):escHtml(t('ovUnusedNone')))+'</div>');
-  out.push('<p class="ov-note">'+escHtml(t('ovGapNote'))+'</p></div>');
+    +'<span class="sum-stats">'+escHtml(g.stats)+'</span></div>');
+  out.push('<div class="ov-sub"><b>'+t('ovGapEmpty')+'</b>：'+(g.missList.length?escHtml(g.missList.join('、')):escHtml(t('ovGapNone')))+'</div>');
+  out.push('<div class="ov-sub"><b>'+t('ovLow')+'</b>：'+(g.lowList.length?escHtml(g.lowList.join('、')):escHtml(t('ovLowNone')))+'</div>');
+  out.push('<div class="ov-sub"><b>'+t('ovUnused')+'</b>：'+(g.unused.length?escHtml(g.unused.join('、')):escHtml(t('ovUnusedNone')))+'</div>');
+  out.push('<p class="ov-note">'+escHtml(O.gapNote)+'</p></div>');
 
   /* 技能与特质：直接复用搭配汇总 */
   out.push('<div class="ov-sep">'+summaryHtml()+'</div>');
@@ -2600,15 +2627,11 @@ function render(){
   const gems=(S.dollPane==='gems');
   $('#forge').hidden=!gems;
   $('#build').hidden=gems;
-  $('#summary').hidden=!gems;
-  if(gems){
-    renderForge(M);
-    renderSummary(M);
-  }else if(S.dollPane==='cores'){
-    renderCores();
-  }else{
-    renderTraits();
-  }
+  $('#summary').hidden=false;
+  if(gems)renderForge(M);
+  else if(S.dollPane==='cores')renderCores();
+  else renderTraits();
+  renderSummary(M);
   renderPicker();
   renderPresets();
   renderSaveDlg();
@@ -5521,43 +5544,39 @@ function shareOffText(){
   }
   return +S.offW?wName(+S.offW):t('offNone');
 }
+/* 分享文案与卡片统一以「汇总」为准：与页面共用 overviewData，不再另列逐孔宝石清单 */
 function shareBuildLines(){
-  const M=bodyModel();
-  const L=[];
+  const M=bodyModel(), O=overviewData(M), L=[];
   L.push({h:t('shareSecLoad'),t:shareWeaponText()});
+  const ov=O.rows.map(function(r){
+    return r.label+'：'+r.gem+' / '+r.affix+' → '+r.total
+      +(r.sources.length?'（'+r.sources.slice(0,4).join('、')+(r.sources.length>4?'…':'')+'）':'');
+  });
+  ov.push(t('ovCond')+'：'+O.cond.gem+'（'+t('ovColAffix')+' '+O.cond.affixN+' 条）');
+  ov.push(t('ovWpn')+'：'+O.wpn.total+(O.wpn.parts?'（'+O.wpn.parts+'）':''));
+  ov.push(O.affixNote);
+  L.push({h:t('ovTitle'),t:ov.join('\n')});
+  const g=O.gap;
+  L.push({h:t('ovGemGap'),t:[g.stats,
+    t('ovGapEmpty')+'：'+(g.missList.length?g.missList.join('、'):t('ovGapNone')),
+    t('ovLow')+'：'+(g.lowList.length?g.lowList.join('、'):t('ovLowNone')),
+    t('ovUnused')+'：'+(g.unused.length?g.unused.join('、'):t('ovUnusedNone')),
+    O.gapNote].join('\n')});
+  L.push({h:t('sumRunes'),t:O.skills.length?O.skills.join(' / '):'—'});
+  L.push({h:t('sumTraits'),t:O.traits.length?O.traits.join(' / '):'—'});
   const gearArr=[];
-  gearArr.push(t('offhandPick')+'：'+shareOffText());
+  {
+    const go=S.gear.offhand&&(SHIELD_ITEM_BY_EN[S.gear.offhand]||TRINKET_ITEM_BY_EN[S.gear.offhand]);
+    gearArr.push(slotName('offhand')+'：'+(go?itemZh(go)+'（'+(+S.offW?wName(+S.offW):t('trkTag'))+'）':(+S.offW?wName(+S.offW):t('offNone'))));
+  }
   ORDER_1H.forEach(function(sk){
     if(sk==='weapon'||sk==='offhand')return;
-    const g=S.gear[sk];
-    gearArr.push(slotName(sk)+'：'+(g?itemZh(ARMOR_BY_NAME[g]||g):'—'));
+    const gg=S.gear[sk];
+    gearArr.push(slotName(sk)+'：'+(gg?itemZh(ARMOR_BY_NAME[gg]||gg):'—'));
   });
   const rg=S.rings.filter(Boolean).map(function(n){return itemZh(RING_BY_EN[n]||n);});
   gearArr.push(t('ringsTitle')+'（'+rg.length+'/3）：'+(rg.length?rg.join(' / '):'—'));
   L.push({h:t('shareSecGear'),t:gearArr.join('\n')});
-  const rl=[];
-  S.rm.forEach(function(id){if(id)rl.push(abName(id)+(ABILITY[id].cost?'（'+skillCostTxt(ABILITY[id].cost)+'）':''));});
-  S.ro.forEach(function(id){if(id)rl.push(abName(id)+(ABILITY[id].cost?'（'+skillCostTxt(ABILITY[id].cost)+'）':''));});
-  L.push({h:t('sumRunes'),t:rl.length?rl.join(' / '):'—'});
-  const tl=[];
-  ['off','def','utl','asc'].forEach(function(g){
-    S.ts[g].forEach(function(id){
-      if(!id)return;
-      const p=parseTrait(id);
-      if(CLASSES[p[0]]&&CLASSES[p[0]].traits[p[1]])tl.push(traitName(p[0],p[1]));
-    });
-  });
-  L.push({h:t('sumTraits'),t:tl.length?tl.join(' / '):'—'});
-  ORDER_1H.forEach(function(sk){
-    const parts=[];
-    S.slots[sk].gems.forEach(function(g){
-      if(g)parts.push(gemName(g.gem)+'['+gemShortLabel(g.gem,socketLv(g))+']');
-    });
-    if(parts.length)L.push({h:slotName(sk),t:parts.join('　')});
-  });
-  M.lines.filter(function(l){return l.kind==='fusion';}).forEach(function(l){
-    L.push({h:slotName(l.slot)+' '+(l.pair+1)+'+'+(l.pair+2),t:(E[l.k].flag?'⚠ ':'')+gemName(l.A.gem)+'+'+gemName(l.B.gem)+' → '+E[l.k].title});
-  });
   return L;
 }
 function shareText(){
