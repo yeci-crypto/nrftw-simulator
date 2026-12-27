@@ -1012,6 +1012,21 @@ html.modal-open,html.modal-open body{overflow:hidden}
   .tabs-bar .btn.icon-btn{width:36px;height:36px;font-size:18px}
   .tabs-bar .btn.icon-btn:hover{transform:none}
 }
+
+/* ===== 统一交互：取出按钮 / 搜索高亮 / 计数 / 配装行对齐 ===== */
+.slot-rm{appearance:none;border:0;background:transparent;color:var(--red2);font-size:11px;line-height:1.45;padding:2px 4px;cursor:pointer;text-decoration:underline;border-radius:2px;white-space:nowrap;z-index:2}
+.slot-rm:hover{background:rgba(255,255,255,.1)}
+.gear-cur{position:relative}
+.gear-cur>.slot-rm,.ench-card>.slot-rm,.bind-slot>.slot-rm,.trait-slot>.slot-rm,.ring-slot>.slot-rm{position:absolute;top:4px;right:4px}
+.gear-cur .bind-slot.gear,.ring-slot .bind-slot.gear{padding-right:40px}
+.ench-card:not(.empty){padding-right:40px}
+.bind-slot.filled:not(.gear) .bs-main,.trait-slot.filled .bs-main{padding-right:40px}
+.s-hit{background:rgba(240,195,108,.30);color:#fff;border-radius:2px;padding:0 1px}
+.pick-count{font-size:11px;color:var(--ink3);white-space:nowrap;flex:none;margin-left:2px}
+.preset-row{align-items:flex-start}
+.preset-row .btn{align-self:flex-start;height:26px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center}
+.preset-row .btn[data-act="rmPreset"]{color:var(--red2);border-color:rgba(255,155,134,.35)}
+.preset-row .preset-main.on{border-color:rgba(240,195,108,.6);background:rgba(240,195,108,.10)}
 </style>
 </head>
 <body>
@@ -1026,20 +1041,20 @@ html.modal-open,html.modal-open body{overflow:hidden}
     </div>
   </div>
   <div class="mast-actions">
-    <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建">✚</button>
+    <button type="button" class="btn ghost icon-btn" data-act="reset" data-tip="reset" title="新建"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <button type="button" class="btn ghost icon-btn" id="saveCurBtn" data-act="saveCurPreset" data-tip="saveBtn" title="保存" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button>
     <button type="button" class="btn ghost icon-btn" data-act="forkPreset" data-tip="forkBtn" title="继承"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-    <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享">⤴</button>
+    <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></button>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
-    <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 优化">✦</button>
-    <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置">⚙</button>
+    <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="智能优化"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg></button>
+    <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 0 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </div>
 </header>
 
 <section class="preset-banner" id="presetBanner" aria-live="polite" hidden></section>
 <div id="viewDoll">
 <main class="layout">
-  <section class="panel doll-panel" aria-label="Paper doll">
+  <section class="panel doll-panel" aria-label="角色装备区">
     <div class="panel-head">
       <h2 data-t="dollTitle" id="dollTitleH">塞利姆</h2><span class="doll-cls" id="dollCls"></span>
     </div>
@@ -1112,6 +1127,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 const DATA={"G":[{"name":"紫水晶","en":"Amethyst","items":[["紫水晶碎片","Chipped Amethyst",1,"chippedAmethyst"],["杂色紫水晶","Mottled Amethyst",21,"mottledAmethyst"],["净透紫水晶*","Clear Amethyst",41,"clearAmethyst"]]},{"name":"石英","en":"Quartz","items":[["石英碎片","Chipped Quartz",1,"chippedQuartz"],["杂色石英","Mottled Quartz",21,"mottledQuartz"],["净透石英*","Clear Quartz",41,"clearQuartz"]]},{"name":"红宝石","en":"Ruby","items":[["红宝石碎片","Chipped Ruby",1,"chippedRuby"],["杂色红宝石","Mottled Ruby",21,"mottledRuby"],["净透红宝石*","Clear Ruby",41,"clearRuby"]]},{"name":"蓝宝石","en":"Sapphire","items":[["蓝宝石碎片","Chipped Sapphire",1,"chippedSapphire"],["杂色蓝宝石","Mottled Sapphire",21,"mottledSapphire"],["净透蓝宝石*","Clear Sapphire",41,"clearSapphire"]]},{"name":"金属钉","en":"Spike","items":[["金属钉碎片","Chipped Spike",1,"smallSpike"],["杂色金属钉","Mottled Spike",21,"mediumSpike"],["净透金属钉*","Clear Spike",41,"largeSpike"]]},{"name":"黑珍珠","en":"Black Pearl","items":[["黑珍珠碎片","Chipped Black Pearl",1,"chippedBlackPearl"],["杂色黑珍珠","Mottled Black Pearl",21,"mottledBlackPearl"],["净透黑珍珠*","Clear Black Pearl",41,"clearBlackPearl"]]},{"name":"血石","en":"Blood Stone","items":[["血石碎片","Chipped Blood Stone",1,"chippedBloodStone"],["杂色血石","Mottled Blood Stone",21,"mottledBloodStone"],["净透血石*","Clear Blood Stone",41,"clearBloodStone"]]},{"name":"钻石","en":"Diamond","items":[["钻石碎片","Chipped Diamond",1,"chippedDiamond"],["杂色钻石","Mottled Diamond",21,"mottledDiamond"],["净透钻石*","Clear Diamond",41,"clearDiamond"]]},{"name":"蓝玉","en":"Dianite","items":[["蓝玉碎片","Chipped Dianite",1,"chippedDianite"],["杂色蓝玉","Mottled Dianite",21,"mottledDianite"],["净透蓝玉*","Clear Dianite",41,"clearDianite"]]},{"name":"翡翠","en":"Emerald","items":[["翡翠碎片","Chipped Emerald",1,"chippedEmerald"],["杂色翡翠","Mottled Emerald",21,"mottledEmerald"],["净透翡翠*","Clear Emerald",41,"clearEmerald"]]},{"name":"兽牙","en":"Fang","items":[["小颗兽牙","Tiny Fang",1,"tinyFang"],["杂色兽牙","Mottled Fang",21,"mottledFang"],["净透兽牙*","Clear Fang",41,"clearFang"]]},{"name":"羽毛","en":"Feather","items":[["小片羽毛","Tiny Feather",1,"tinyFeather"],["杂色羽毛","Mottled Feather",21,"mottledFeather"],["净透羽毛*","Clear Feather",41,"clearFeather"]]},{"name":"花岗石","en":"Granite","items":[["花岗石碎片","Chipped Granite",1,"chippedGranite"],["杂色花岗石","Mottled Granite",21,"mottledGranite"],["净透花岗石*","Clear Granite",41,"clearGranite"]]},{"name":"玉石","en":"Jade","items":[["玉石碎片","Chipped Jade",1,"chippedJade"],["杂色玉石","Mottled Jade",21,"mottledJade"],["净透玉石*","Clear Jade",41,"clearJade"]]},{"name":"宝石","en":"Jewel","items":[["宝石碎片","Chipped Jewel",1,"chippedJewel"],["杂色宝石","Mottled Jewel",21,"mottledJewel"],["净透宝石*","Clear Jewel",41,"clearJewel"]]},{"name":"大理石","en":"Marble","items":[["大理石碎片","Chipped Marble",1,"chippedMarble"],["杂色大理石","Mottled Marble",21,"mottledMarble"],["净透大理石*","Clear Marble",41,"clearMarble"]]},{"name":"陨石","en":"Meteorite","items":[["陨石碎片","Chipped Meteorite",1,"chippedMeteorite"],["杂色陨石","Mottled Meteorite",21,"mottledMeteorite"],["净透陨石*","Clear Meteorite",41,"clearMeteorite"]]},{"name":"月光石","en":"Moon Stone","items":[["月光石碎片","Chipped Moon Stone",1,"chippedMoonStone"],["杂色月光石","Mottled Moon Stone",21,"mottledMoonStone"],["净透月光石*","Clear Moon Stone",41,"clearMoonStone"]]},{"name":"盾徽","en":"Shield Emblem","items":[["盾徽碎片","Chipped Shield Emblem",1,"chippedShieldEmblem"],["杂色盾徽","Mottled Shield Emblem",21,"mottledShieldEmblem"],["净透盾徽*","Clear Shield Emblem",41,"clearShieldEmblem"]]},{"name":"头骨","en":"Skull","items":[["小型头骨","Small Skull",11,"smallSkull"],["中型头骨","Medium Skull",21,"mediumSkull"],["大型头骨*","Large Skull",41,"largeSkull"]]},{"name":"黄玉","en":"Topaz","items":[["黄玉碎片","Chipped Topaz",1,"chippedTopaz"],["杂色黄玉","Mottled Topaz",21,"mottledTopaz"],["净透黄玉*","Clear Topaz",41,"clearTopaz"]]}],"P":[[0,1,21,1],[0,2,21,1],[0,3,21,1],[0,4,21,1],[0,5,22,5],[0,6,23,6],[0,7,24,7],[0,8,25,8],[0,9,26,9],[0,10,27,10],[0,11,28,11],[0,12,29,12],[0,13,30,13],[0,14,31,14],[0,15,32,15],[0,16,22,5],[0,17,33,16],[0,18,34,17],[0,19,22,5],[0,20,35,18],[1,2,21,2],[1,3,21,2],[1,4,21,2],[1,5,36,19],[1,6,23,6],[1,7,37,20],[1,8,25,8],[1,9,26,9],[1,10,38,21],[1,11,28,11],[1,12,39,22],[1,13,30,13],[1,14,31,14],[1,15,32,15],[1,16,36,19],[1,17,33,16],[1,18,34,17],[1,19,36,19],[1,20,35,18],[2,3,21,3],[2,4,21,3],[2,5,40,23],[2,6,23,6],[2,7,41,24],[2,8,25,8],[2,9,26,9],[2,10,42,25],[2,11,28,11],[2,12,43,26],[2,13,30,13],[2,14,31,14],[2,15,32,15],[2,16,40,23],[2,17,33,16],[2,18,34,17],[2,19,40,23],[2,20,35,18],[3,4,21,4],[3,5,44,27],[3,6,23,6],[3,7,45,28],[3,8,25,8],[3,9,26,9],[3,10,46,29],[3,11,28,11],[3,12,47,30],[3,13,30,13],[3,14,31,14],[3,15,32,15],[3,16,44,27],[3,17,33,16],[3,18,34,17],[3,19,44,27],[3,20,35,18],[4,5,48,31],[4,6,23,6],[4,7,49,32],[4,8,25,8],[4,9,26,9],[4,10,50,33],[4,11,51,34],[4,12,52,35],[4,13,30,13],[4,14,31,14],[4,15,32,15],[4,16,48,31],[4,17,33,16],[4,18,34,17],[4,19,48,31],[4,20,35,18],[5,6,53,36],[5,7,37,20],[5,8,54,38],[5,9,55,39],[5,10,56,41],[5,11,57,42],[5,12,58,43],[5,13,55,40],[5,14,59,44],[5,15,53,37],[5,16,60,47],[5,17,59,44],[5,18,61,48],[5,19,62,49],[5,20,63,50],[6,7,64,51],[6,8,65,52],[6,9,66,53],[6,10,67,56],[6,11,68,59],[6,12,69,60],[6,13,66,53],[6,14,66,53],[6,15,70,61],[6,16,53,36],[6,17,66,53],[6,18,67,56],[6,19,53,36],[6,20,71,62],[7,8,72,63],[7,9,73,64],[7,10,72,63],[7,11,68,59],[7,12,72,63],[7,13,73,64],[7,14,74,65],[7,15,64,51],[7,16,37,20],[7,17,74,65],[7,18,75,68],[7,19,37,20],[7,20,72,63],[8,9,76,69],[8,10,25,8],[8,11,68,59],[8,12,25,8],[8,13,76,69],[8,14,77,70],[8,15,65,52],[8,16,78,71],[8,17,77,70],[8,18,79,72],[8,19,80,73],[8,20,66,55],[9,10,81,74],[9,11,68,59],[9,12,82,75],[9,13,83,76],[9,14,84,77],[9,15,66,54],[9,16,55,39],[9,17,84,77],[9,18,85,80],[9,19,55,39],[9,20,86,81],[10,11,68,59],[10,12,58,43],[10,13,81,74],[10,14,87,82],[10,15,67,57],[10,16,56,41],[10,17,87,82],[10,18,88,83],[10,19,56,41],[10,20,35,18],[11,12,88,84],[11,13,68,59],[11,14,68,59],[11,15,68,59],[11,16,57,42],[11,17,68,59],[11,18,88,83],[11,19,57,42],[11,20,68,59],[12,13,82,75],[12,14,89,85],[12,15,69,60],[12,16,58,43],[12,17,89,85],[12,18,90,86],[12,19,58,43],[12,20,35,18],[13,14,84,78],[13,15,66,54],[13,16,55,40],[13,17,84,79],[13,18,85,80],[13,19,55,40],[13,20,86,81],[14,15,66,54],[14,16,59,45],[14,17,91,87],[14,18,92,88],[14,19,74,66],[14,20,93,89],[15,16,53,37],[15,17,66,54],[15,18,67,58],[15,19,53,37],[15,20,71,62],[16,17,59,46],[16,18,61,48],[16,19,94,90],[16,20,95,91],[17,18,92,88],[17,19,74,67],[17,20,93,89],[18,19,61,48],[18,20,96,92],[19,20,97,93]],"E":[{"title":"瘟疫伤害","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"目前实际增加的是物理伤害","flag":true,"code":"plagueDamageIncreased","stat":"PhysicalDamage","ref":"1792526894503115817"},{"title":"闪电伤害","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"目前实际增加的是物理伤害","flag":true,"code":"lightningDamageIncreased","stat":"PhysicalDamage","ref":"1245328790640186301"},{"title":"火焰伤害","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"目前实际增加的是物理伤害","flag":true,"code":"fireDamageIncreased","stat":"PhysicalDamage","ref":"677874019925330239"},{"title":"冰霜伤害","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"目前实际增加的是物理伤害","flag":true,"code":"coldDamageIncreased","stat":"PhysicalDamage","ref":"2059530824700105069"},{"title":"物理伤害","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"physicalDamageIncreased","stat":"PhysicalDamage","ref":"4523775593138212330"},{"title":"耐力可用上限","value":"-10%","curve":"0 / -10% → 10 / -10%","note":"","flag":false,"code":"maxStaminaCapReduced","stat":"StaminaCap","ref":"1305114401699563069"},{"title":"脱战生命恢复","value":"+50% 至 +100%","curve":"1 / +50% → 41 / +100%","note":"","flag":false,"code":"healthRegenIncreased","stat":"OutOfCombatHealthRegen","ref":"1262348617319653521"},{"title":"暴击伤害","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"criticalDamageIncreased","stat":"CriticalDamage","ref":"3199995505447893055"},{"title":"闪避耐力消耗","value":"-20% 至 -40%","curve":"1 / -20% → 41 / -40%","note":"","flag":false,"code":"dodgeStaminaCostReduced","stat":"DodgeStaminaCost","ref":"3607819227588292481"},{"title":"耐力恢复","value":"+5% 至 +15%","curve":"1 / +5% → 41 / +15%","note":"","flag":false,"code":"staminaRegenIncreased","stat":"StaminaRegen","ref":"2806029084747923394"},{"title":"反击伤害（Retaliation）","value":"+15% 至 +25%","curve":"1 / +15% → 41 / +25%","note":"","flag":false,"code":"retaliationIncreased","stat":"Retaliation","ref":"2284529892511425453"},{"title":"装备重量","value":"-10 至 -20","curve":"1 / -10 → 41 / -20","note":"","flag":false,"code":"weightReduced","stat":"EquippedWeight","ref":"1719274223245553918"},{"title":"韧性伤害","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"staggerDamageIncreased","stat":"StaggerDamage","ref":"2032821884834153627"},{"title":"最大耐力","value":"+10 至 +20","curve":"1 / +10 → 41 / +20","note":"","flag":false,"code":"maxStaminaIncreased","stat":"MaxStamina","ref":"384989461028037604"},{"title":"最大专注","value":"+20 至 +50","curve":"1 / +20 → 41 / +50","note":"","flag":false,"code":"maxFocusIncreased","stat":"MaxFocus","ref":"888038197490351652"},{"title":"生命值上限","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"目前实际增加的是脱战生命恢复","flag":true,"code":"maxHealthIncreased","stat":"OutOfCombatHealthRegen","ref":"2701572363625912033"},{"title":"专注可用上限","value":"-15%","curve":"0 / -15% → 10 / -15%","note":"","flag":false,"code":"maxFocusCapReduced","stat":"FocusCap","ref":"399880820570604397"},{"title":"脱战专注自动恢复上限","value":"+20% 至 +30%","curve":"1 / +20% → 41 / +30%","note":"内部名称指向专注恢复，属性字段指向脱战专注自动恢复上限","flag":true,"code":"focusRegenIncreased","stat":"OutOfCombatFocusRegenThreshold","ref":"2226729531335297458"},{"title":"脱战获得屏障","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"gainBarrierOutOfCombat","stat":"","ref":"676693287329818643"},{"title":"生命上限比例","value":"-10%","curve":"0 / -10% → 10 / -10%","note":"","flag":false,"code":"maxHealthCapReduced","stat":"HealthCap","ref":"1515060314311967538"},{"title":"招架耐力消耗","value":"-20% 至 -40%","curve":"1 / -20% → 41 / -40%","note":"","flag":false,"code":"parryStaminaCostReduced","stat":"ParryStaminaCost","ref":"1068997412570153215"},{"title":"造成的伤害增加（通用）","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"damageIncreasedModifierA","stat":"Damage","ref":"3330845481940134687"},{"title":"攻击获得瘟疫灌注，并提高瘟疫伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"plagueDamageInfusionModifierA","stat":"PlagueDamage","ref":"3884737198821473780"},{"title":"生命值全满时，造成的伤害增加","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"damageIncreasedAtFullHealthModifierA","stat":"Damage","ref":"1636159963551114063"},{"title":"对感染目标造成的暴击伤害增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"criticalDamageIncreasedAgainstInfectedModifierA","stat":"","ref":"1978653185726930507"},{"title":"成功闪避非远程攻击时，对攻击者造成伤害","value":"+15% 至 +25%","curve":"0 / +15% → 41 / +25%","note":"按预期武器伤害的比例计算","flag":false,"code":"dealDamageOnDodgedModifierA","stat":"","ref":"3410470490282294933"},{"title":"耐力全满时，造成的伤害增加","value":"+20% 至 +30%","curve":"1 / +20% → 41 / +30%","note":"","flag":false,"code":"damageIncreasedAtFullStaminaModifierA","stat":"Damage","ref":"2921702876277697560"},{"title":"反击附加瘟疫并提高瘟疫伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"plagueRetaliationDamageInfusionModifierA","stat":"PlagueDamage","ref":"834540330981805688"},{"title":"自身受到的元素伤害减少","value":"-4% 至 -8%","curve":"0 / -4% → 41 / -8%","note":"","flag":false,"code":"elementalDamageTakenReducedModifierA","stat":"ElementalDamageTaken","ref":"972626446663007863"},{"title":"对敌人造成的感染积累增加","value":"+20% 至 +40%","curve":"0 / +20% → 41 / +40%","note":"","flag":false,"code":"infectionBuildupIncreasedModifierA","stat":"InfectionBuildupDealt","ref":"1878225909515723652"},{"title":"耐力低于 50% 时，造成的伤害增加","value":"+15% 至 +30%","curve":"1 / +15% → 41 / +30%","note":"","flag":false,"code":"damageIncreasedAtLowStaminaModifierA","stat":"Damage","ref":"3538217292964083344"},{"title":"专注值低于 50% 时，造成的伤害增加","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"damageIncreasedAtLowFocusModifierA","stat":"Damage","ref":"4405896893948682582"},{"title":"生命值低于 50% 时，造成的伤害增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"damageIncreasedAtLowHealthModifierA","stat":"Damage","ref":"2061330651252092571"},{"title":"专注值全满时，造成的伤害增加","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"damageIncreasedAtFullFocusModifierA","stat":"Damage","ref":"155844357013529297"},{"title":"拥有屏障时，造成的伤害增加","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"damageIncreasedIfHaveBarrierModifierA","stat":"Damage","ref":"998940907281387548"},{"title":"成功招架非远程攻击时，对攻击者造成伤害","value":"+15% 至 +25%","curve":"1 / +15% → 41 / +25%","note":"按预期武器伤害的比例计算","flag":false,"code":"dealDamageOnParryModifierA","stat":"","ref":"1896870643663080758"},{"title":"攻击获得闪电灌注，并提高瘟疫伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"灌注类型为闪电，增伤属性指向瘟疫","flag":true,"code":"lightningDamageInfusionModifierA","stat":"PlagueDamage","ref":"694422293010122342"},{"title":"暴击率提高","value":"+5%","curve":"0 / +5% → 10 / +5%","note":"","flag":false,"code":"criticalChanceIncreasedModifierA","stat":"CriticalDamageChance","ref":"2697453422722253383"},{"title":"闪电伤害增加","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"反击未指定伤害类型，尚未确认是否附加闪电","flag":true,"code":"lightningRetaliationDamageInfusionModifierA","stat":"LightningDamage","ref":"4450768285645182031"},{"title":"对敌人造成的感电积累增加","value":"+20% 至 +40%","curve":"0 / +20% → 41 / +40%","note":"","flag":false,"code":"shockBuildupIncreasedModifierA","stat":"ShockBuildupDealt","ref":"2655996241057055878"},{"title":"攻击获得火焰灌注，并提高火焰伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"fireDamageInfusionModifierA","stat":"FireDamage","ref":"381980993129678490"},{"title":"对燃烧目标造成的暴击伤害增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"criticalDamageIncreasedAgainstBurningModifierA","stat":"","ref":"2859835317410798992"},{"title":"反击附加火焰并提高火焰伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"fireRetaliationDamageInfusionModifierA","stat":"FireDamage","ref":"3344818626078998303"},{"title":"对敌人造成的燃烧积累增加","value":"+20% 至 +40%","curve":"0 / +20% → 41 / +40%","note":"","flag":false,"code":"burnBuildupIncreasedModifierA","stat":"BurnBuildupDealt","ref":"3187004294012814682"},{"title":"攻击获得冰霜灌注，并提高冰霜伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"iceDamageInfusionModifierA","stat":"IceDamage","ref":"3108042689894519685"},{"title":"对冻结目标造成的暴击伤害增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"criticalDamageIncreasedAgainstFrozenModifierA","stat":"","ref":"2237050771415875018"},{"title":"反击附加冰霜并提高冰霜伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"iceRetaliationDamageInfusionModifierA","stat":"IceDamage","ref":"1713672577975224186"},{"title":"对敌人造成的冰霜积累增加","value":"+20% 至 +40%","curve":"0 / +20% → 41 / +40%","note":"","flag":false,"code":"frostBuildupIncreasedModifierA","stat":"FrostBuildupDealt","ref":"1315710065778839782"},{"title":"攻击获得流血灌注，并提高物理伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"bleedDamageInfusionModifierA","stat":"PhysicalDamage","ref":"1122034200790517321"},{"title":"对流血目标造成的暴击伤害增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"criticalDamageIncreasedAgainstBleedingModifierA","stat":"","ref":"129650040052179179"},{"title":"反击附加流血并提高物理伤害","value":"+5% 至 +10%","curve":"0 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"bleedRetaliationInfusionModifierA","stat":"PhysicalDamage","ref":"1733573896591957841"},{"title":"自身受到的元素伤害减少","value":"-4% 至 -8%","curve":"0 / -4% → 41 / -8%","note":"内部名称写物理减伤，实际属性指向元素减伤","flag":true,"code":"physicalDamageTakenReducedModifierA","stat":"ElementalDamageTaken","ref":"16804977912213600"},{"title":"对敌人造成的流血积累增加","value":"+20% 至 +40%","curve":"0 / +20% → 41 / +40%","note":"","flag":false,"code":"bleedBuildupIncreasedModifierA","stat":"BleedBuildupDealt","ref":"1989166613771777754"},{"title":"生命偷取提高","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"lifestealIncreasedModifierA","stat":"Lifesteal","ref":"1404471082123909833"},{"title":"闪避判定时间延长，成功闪避时获得额外耐力","value":"+15% ｜ +20% 至 +40%","curve":"0 / +15% → 10 / +15% ｜ 1 / +20% → 41 / +40%","note":"","flag":false,"code":"dodgeWindowIncreasedModifierA","stat":"DodgeWindow","ref":"253644046109361323"},{"title":"攻击消耗的耐力减少","value":"-15% 至 -30%","curve":"0 / -15% → 10 / -30%","note":"","flag":false,"code":"attackStaminaCostReducedModifierA","stat":"AttackStaminaCost","ref":"1964079515617681143"},{"title":"受伤后可通过攻击夺回的生命值增加","value":"+10% 至 +20%","curve":"0 / +10% → 41 / +20%","note":"","flag":false,"code":"healthRallyIncreasedModifierA","stat":"HealthRally","ref":"1675391419223744611"},{"title":"攻击速度提高","value":"+5% 至 +10%","curve":"1 / +5% → 41 / +10%","note":"","flag":false,"code":"attackSpeedIncreasedModifierA","stat":"AttackSpeed","ref":"4157915436703626960"},{"title":"对敌人造成的韧性伤害增加","value":"+20% 至 +30%","curve":"1 / +20% → 41 / +30%","note":"提高韧性伤害，更容易打断敌人当前动作","flag":false,"code":"interruptDamageIncreasedModifierA","stat":"InterruptionDamage","ref":"1564695679761133105"},{"title":"专注获取量增加","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"focusGainIncreasedModifierA","stat":"FocusGain","ref":"4383161508780657509"},{"title":"生命值上限提高","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"maxHealthIncreasedModifierA","stat":"MaxHealth","ref":"2826898403858466763"},{"title":"屏障获取量增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"barrierGainIncreasedModifierA","stat":"BarrierGain","ref":"3465523306743723994"},{"title":"专注上限提高","value":"+50 至 +100","curve":"1 / +50 → 41 / +100","note":"","flag":false,"code":"maxFocusIncreasedModifierA","stat":"MaxFocus","ref":"3262145613958992818"},{"title":"招架判定时间延长，成功招架时获得额外耐力","value":"+15% ｜ +20% 至 +40%","curve":"0 / +15% → 10 / +15% ｜ 1 / +20% → 41 / +40%","note":"","flag":false,"code":"parryWindowIncreasedModifierA","stat":"ParryWindow","ref":"2811747900149421237"},{"title":"击杀敌人时恢复生命值","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"gainHealthOnKillModifierA","stat":"","ref":"3024093489309351301"},{"title":"成功闪避时恢复生命值","value":"+5% 至 +15%","curve":"1 / +5% → 41 / +15%","note":"","flag":false,"code":"gainHealthOnDamageDodgedModifierA","stat":"","ref":"3776605040978069517"},{"title":"获得的经验增加","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"experienceGainIncreasedModifierA","stat":"IncomingExperience","ref":"3234421822286920849"},{"title":"饱食度上限提高","value":"+1 至 +5","curve":"1 / +1 → 41 / +5","note":"","flag":false,"code":"maxHungerIncreasedModifierA","stat":"MaxHunger","ref":"2328013335097517559"},{"title":"移动速度提高","value":"+10%","curve":"0 / +10% → 10 / +10%","note":"","flag":false,"code":"movementSpeedIncreasedModifierA","stat":"MovementSpeed","ref":"2923588054961800474"},{"title":"使敌人失衡时恢复生命值","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"gainHealthOnStaggerModifierA","stat":"","ref":"3068207228786523989"},{"title":"治疗量增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"healingIncreasedModifierA","stat":"Healing","ref":"3041524159004571555"},{"title":"成功招架时恢复生命值","value":"+5% 至 +15%","curve":"1 / +5% → 41 / +15%","note":"","flag":false,"code":"gainHealthOnParryModifierA","stat":"","ref":"2089505683600430355"},{"title":"对失衡目标造成的暴击伤害增加","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"criticalDamageIncreasedAgainstStaggeredModifierA","stat":"","ref":"3934518406488346122"},{"title":"击杀敌人时获得额外耐力","value":"+20 至 +40","curve":"1 / +20 → 41 / +40","note":"","flag":false,"code":"gainStaminaOnKillModifierA","stat":"","ref":"2355256918251492451"},{"title":"击杀敌人时获得专注","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"gainFocusOnKillModifierA","stat":"","ref":"3112522558732761317"},{"title":"击杀敌人时获得屏障","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"gainBarrierOnKillModifierA","stat":"","ref":"4477232019128725953"},{"title":"成功闪避时获得额外耐力","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"gainStaminaOnDamageDodgedModifierA","stat":"","ref":"1347079466010068891"},{"title":"成功闪避时获得专注","value":"+5% 至 +15%","curve":"1 / +5% → 41 / +15%","note":"","flag":false,"code":"gainFocusOnDamageDodgedModifierA","stat":"","ref":"2300685752529603170"},{"title":"闪避判定时间延长，成功闪避时获得专注","value":"+15% ｜ +5% 至 +15%","curve":"0 / +15% → 10 / +15% ｜ 1 / +5% → 41 / +15%","note":"","flag":false,"code":"dodgeWindowIncreasedModifierA","stat":"DodgeWindow","ref":"137398744883857510"},{"title":"成功闪避时获得屏障","value":"+5% 至 +10%","curve":"1 / +5% → 21 / +7% → 41 / +10%","note":"","flag":false,"code":"gainBarrierOnDamageDodgedModifierA","stat":"","ref":"2585920159796828883"},{"title":"闪避判定时间延长，成功闪避时恢复生命值","value":"+15% ｜ +5% 至 +15%","curve":"0 / +15% → 10 / +15% ｜ 1 / +5% → 41 / +15%","note":"","flag":false,"code":"dodgeWindowIncreasedModifierA","stat":"DodgeWindow","ref":"3501382155695849502"},{"title":"受到伤害时获得额外耐力","value":"+15 至 +25","curve":"1 / +15 → 41 / +25","note":"","flag":false,"code":"gainStaminaOnDamageTakenModifierA","stat":"","ref":"4181172450440071154"},{"title":"使敌人失衡时，立即获得额外耐力","value":"+20 至 +40","curve":"1 / +20 → 41 / +40","note":"每次触发获得对应点数，耐力上限不变","flag":false,"code":"gainStaminaOnStaggerModifierA","stat":"","ref":"4139885580804016225"},{"title":"耐力消耗减少","value":"-10%","curve":"0 / -10% → 10 / -10%","note":"","flag":false,"code":"staminaCostReducedModifierA","stat":"StaminaCost","ref":"989995290952311094"},{"title":"技能带来的专注获取量增加","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"skillFocusGainIncreasedModifierA","stat":"","ref":"2289624148526378958"},{"title":"成功格挡时获得额外耐力","value":"+20 至 +30","curve":"1 / +20 → 41 / +30","note":"","flag":false,"code":"gainStaminaOnBlockModifierA","stat":"","ref":"1659672453704281272"},{"title":"成功招架时获得额外耐力","value":"+20% 至 +40%","curve":"1 / +20% → 41 / +40%","note":"","flag":false,"code":"gainStaminaOnParryModifierA","stat":"","ref":"2130693591999511026"},{"title":"受到伤害时获得专注","value":"+5% 至 +10%","curve":"1 / +5% → 41 / +10%","note":"","flag":false,"code":"gainFocusOnDamageTakenModifierA","stat":"","ref":"837683428550556413"},{"title":"受到攻击时，自身动作更难被打断","value":"-15% 至 -25%","curve":"0 / -15% → 10 / -25%","note":"","flag":false,"code":"interruptResistanceIncreasedModifierA","stat":"InterruptionTaken","ref":"610261807189908205"},{"title":"使敌人失衡时获得专注","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"gainFocusOnStaggerModifierA","stat":"","ref":"2590469176525714024"},{"title":"使敌人失衡时获得屏障","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"gainBarrierOnStaggerModifierA","stat":"","ref":"2670980025098125915"},{"title":"专注消耗减少","value":"-5% 至 -10%","curve":"0 / -5% → 41 / -10%","note":"内部名称写增加，数值为负","flag":true,"code":"focusCostIncreasedModifierA","stat":"FocusCost","ref":"1128978548652829174"},{"title":"成功格挡时获得专注","value":"+5% 至 +10%","curve":"1 / +5% → 41 / +10%","note":"","flag":false,"code":"gainFocusOnBlockModifierA","stat":"","ref":"4293016105787673233"},{"title":"成功招架时获得专注","value":"+5% 至 +15%","curve":"1 / +5% → 41 / +15%","note":"","flag":false,"code":"gainFocusOnParryModifierA","stat":"","ref":"2824805871930894170"},{"title":"耐力上限提高","value":"+20 至 +40","curve":"1 / +20 → 41 / +40","note":"","flag":false,"code":"maxStaminaIncreasedModifierA","stat":"MaxStamina","ref":"2784939917469568365"},{"title":"招架判定时间延长，成功招架时获得专注","value":"+15% ｜ +5% 至 +15%","curve":"0 / +15% → 10 / +15% ｜ 1 / +5% → 41 / +15%","note":"","flag":false,"code":"parryWindowIncreasedModifierA","stat":"ParryWindow","ref":"3403225624173217988"},{"title":"成功招架时获得屏障","value":"+10% 至 +20%","curve":"1 / +10% → 41 / +20%","note":"","flag":false,"code":"gainBarrierOnParryModifierA","stat":"","ref":"810211882075770105"},{"title":"招架判定时间延长，成功招架时恢复生命值","value":"+15% ｜ +5% 至 +15%","curve":"0 / +15% → 10 / +15% ｜ 1 / +5% → 41 / +15%","note":"","flag":false,"code":"parryWindowIncreasedModifierA","stat":"ParryWindow","ref":"758551360757794774"}],"raw":[[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[21,4588],[41,6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[21,4588],[41,6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[21,4588],[41,6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[21,4588],[41,6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[21,4588],[41,6554]]],[[[0,-6554],[10,-6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,32768],[41,65536]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,13107],[41,26214]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,-13107],[41,-26214]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[41,9830]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,9830],[41,16384]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,-655360],[41,-1310720]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[21,4588],[41,6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,655360],[41,1310720]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,1310720],[41,3276800]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,6554],[41,13107]]],[[[0,-9830],[10,-9830]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,13107],[41,19661]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,3277],[21,4588],[41,6554]]],[[[0,-6554],[10,-6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,-13107],[41,-26214]]],[[[1,3277],[21,4588],[41,6554]]],[[[0,3277],[21,4588],[41,6554]]],[[[1,6554],[41,13107]]],[[[1,13107],[41,26214]]],[[[0,9830],[41,16384]]],[[[1,13107],[41,19661]]],[[[0,3277],[21,4588],[41,6554]]],[[[0,-2621],[41,-5242]]],[[[0,13107],[41,26214]]],[[[1,9830],[41,19661]]],[[[1,6554],[41,13107]]],[[[1,13107],[41,26214]]],[[[1,6554],[41,13107]]],[[[1,6554],[41,13107]]],[[[1,9830],[41,16384]]],[[[0,3277],[21,4588],[41,6554]]],[[[0,3277],[10,3277]]],[[[0,3277],[21,4588],[41,6554]]],[[[0,13107],[41,26214]]],[[[0,3277],[21,4588],[41,6554]]],[[[1,13107],[41,26214]]],[[[0,3277],[21,4588],[41,6554]]],[[[0,13107],[41,26214]]],[[[0,3277],[21,4588],[41,6554]]],[[[1,13107],[41,26214]]],[[[0,3277],[21,4588],[41,6554]]],[[[0,13107],[41,26214]]],[[[0,3277],[21,4588],[41,6554]]],[[[1,13107],[41,26214]]],[[[0,3277],[21,4588],[41,6554]]],[[[0,-2621],[41,-5242]]],[[[0,13107],[41,26214]]],[[[1,6553],[41,13107]]],[[[0,9830],[10,9830]],[[1,13107],[41,26214]]],[[[0,-9830],[10,-19661]]],[[[0,6554],[41,13107]]],[[[1,3277],[41,6554]]],[[[1,65536],[3,43253],[4,38010],[5,34734],[6,32768],[9,28835]],[[1,13107],[41,19661]]],[[[1,6554],[41,13107]]],[[[1,13107],[41,26214]]],[[[1,13107],[41,26214]]],[[[1,3276800],[41,6553600]]],[[[0,9830],[10,9830]],[[1,13107],[41,26214]]],[[[1,6554],[41,13107]]],[[[1,3277],[41,9830]]],[[[1,3277],[21,4588],[41,6554]]],[[[1,65536],[41,327680]]],[[[0,6554],[10,6554]]],[[[1,6554],[41,13107]]],[[[1,13107],[41,26214]]],[[[1,3277],[41,9830]]],[[[1,13107],[41,26214]]],[[[1,1310720],[41,2621440]]],[[[1,6554],[41,13107]]],[],[[[1,13107],[41,26214]]],[[[1,3277],[41,9830]]],[[[0,9830],[10,9830]],[[1,3277],[41,9830]]],[],[[[0,9830],[10,9830]],[[1,3277],[41,9830]]],[[[1,983040],[41,1638400]]],[[[1,1310720],[41,2621440]]],[[[0,-6554],[10,-6554]]],[[[1,6554],[41,13107]]],[[[1,1310720],[41,1966080]]],[[[1,13107],[41,26214]]],[[[1,3277],[41,6554]]],[[[0,-9830],[10,-16384]]],[[[1,6554],[41,13107]]],[],[[[0,-3277],[41,-6554]]],[[[1,3277],[41,6554]]],[[[1,3277],[41,9830]]],[[[1,1310720],[41,2621440]]],[[[0,9830],[10,9830]],[[1,3277],[41,9830]]],[],[[[0,9830],[10,9830]],[[1,3277],[41,9830]]]]};
 const G=DATA.G, P=DATA.P, E=DATA.E, raw=DATA.raw;
 Object.assign(E[17],{title:'固有专注',note:'脱战专注自动恢复上限',flag:false});
+(function(){const re=/\s*（[A-Za-z][^）]*）/g;E.forEach(function(e){['title','value','curve','note'].forEach(function(f){if(typeof e[f]==='string')e[f]=e[f].replace(re,'');});});})();
 E[12].title='硬直伤害（韧性伤害）';
 E[89].title='将敌人打至硬直状态时获得专注';
 E[87].title='受到伤害时恢复专注';
@@ -1179,7 +1195,11 @@ function retOf(i,counts){return exempt(i)?Q:interp(raw[i][0],counts[i]);}
 
 /* ==== 02_i18n_zh.js ==== */
 const ZH={
- presetGreat:'大剑士流', presetGreatDesc:'暴击修正版 · 骑士大剑：护甲全紫 1 孔吃 3 条词条（4 条暴击几率 + 3 条暴击伤害 + 体力/专注/生命循环），6 颗钻石 ×2.0 升华堆暴伤 +168%，武器白 4 孔锁 石英+陨石 闪电灌注 + 钻石+蓝玉 对失衡暴伤；核心换 凶猛+静息 修耐力，卸下前空翻飞踢。', presetGreatNotes:'词条（紫护甲 1 孔，数值随机骰）：头 暴击几率/专注获取率/暴击伤害；胸 暴击几率/暴击伤害/最大生命；手 暴击几率/体力恢复/暴击伤害；腿 暴击几率/体力恢复/体力消耗减少；烟斗 蓄力攻击伤害/技能伤害/专注获取率。.目标：4 条暴击几率合计骰到 60~70%（静态 85~90%，战斗 3 球封顶）；溢 100% 把最低一条换 闪电伤害 或 暴击伤害。宝石全 Lv.21（当前版本仅 Lv.21）：武器 石英+陨石｜钻石+蓝玉；头/胸/手/腿/烟斗 各 1 颗钻石（同种 6 颗保留 50% → 暴伤 +168%；对失衡 +30%；闪电 +8%；专注上限 −15%）。技能：推进 + 棱堡冲锋。核心：锋锐/修补匠/凶猛/静息/生命 = 10 容（脓液解锁）。吸血 20%（墓穴之渴 10% + 烟斗 10%）；护甲紫装各 2 条受苦留空。副手「倚翠烟斗」图鉴未收录，用「致命嗜好」烟斗占位（+10% 吸血未计入）。',
+ ariaDoll:'角色装备区', ariaMinus:'减少', ariaPlus:'增加',
+ enchPurplePick:'选择受苦词条', ringOpen:'选择戒指', presetSearch:'搜索配装名称 / 说明 / 备注…',
+ pickerEmptyQ:'未找到与「{q}」匹配的项目', pickCount:'{n} 项',
+ coreNote:'核心数据与解锁条件来自公开测试版；中文名与说明为暂译，以游戏内为准。',
+ presetGreat:'大剑士流', presetGreatDesc:'暴击修正版 · 骑士大剑：护甲全紫 1 孔吃 3 条词条（4 条暴击几率 + 3 条暴击伤害 + 体力/专注/生命循环），6 颗钻石 ×2.0 升华堆暴伤 +168%，武器白 4 孔锁 石英+陨石 闪电灌注 + 钻石+蓝玉 对失衡暴伤；核心换 凶猛+静息 修耐力，卸下前空翻飞踢。', presetGreatNotes:'词条（紫护甲 1 孔，数值随机骰）：头 暴击几率/专注获取率/暴击伤害；胸 暴击几率/暴击伤害/最大生命；手 暴击几率/体力恢复/暴击伤害；腿 暴击几率/体力恢复/体力消耗减少；烟斗 蓄力攻击伤害/技能伤害/专注获取率。.目标：4 条暴击几率合计骰到 60~70%（静态 85~90%，战斗 3 球封顶）；溢 100% 把最低一条换 闪电伤害 或 暴击伤害。宝石全 21 级（当前版本仅 21 级）：武器 石英+陨石｜钻石+蓝玉；头/胸/手/腿/烟斗 各 1 颗钻石（同种 6 颗保留 50% → 暴伤 +168%；对失衡 +30%；闪电 +8%；专注上限 −15%）。技能：推进 + 棱堡冲锋。核心：锋锐/修补匠/凶猛/静息/生命 = 10 容（脓液解锁）。吸血 20%（墓穴之渴 10% + 烟斗 10%）；护甲紫装各 2 条受苦留空。副手「倚翠烟斗」图鉴未收录，用「致命嗜好」烟斗占位（+10% 吸血未计入）。',
  title:'恶意不息模拟器', subtitle:'恶意不息 · 宝石图鉴 + 职业图鉴 BUILD 36880',
  ghRepoLink:'GitHub 仓库', ghWelcome:'欢迎使用「投稿」功能把你的配装分享到 GitHub 仓库，方便其他玩家直接导入使用',
  demo:'示例配装', reset:'新建配装（清空当前）', dollTitle:'塞利姆', weapon1:'单手武器', weapon2:'双手武器',
@@ -1203,23 +1223,23 @@ const ZH={
  shareHead:'恶意不息 · 配装分享', shareSub:'{d} 生成', shareFooter:'由 恶意不息模拟器 生成',
  shareSecLoad:'武器与职业', shareSecGear:'装备与戒指',
  shareHint:'①「下载图片」保存图文卡片 → ②「复制文案」 → ③「打开 B 站动态」登录后粘贴文字并上传图片发布（浏览器页面无法代登录 B 站，最后一步需手动完成）。',
- prBtn:'投稿', prTitle:'投稿配装（创建 PR）',
- prCfgIntro:'投稿配装：填写 GitHub Token 后，可一键把当前配装作为 Pull Request 提交到仓库（PR 描述会附带完整配装汇总）。Token 只保存在本机浏览器。',
- prTokenLab:'GitHub Token（投稿用）', prTokenPh:'fine-grained token：对本仓库开通 Contents 与 Pull requests 的 Read and write',
+ prBtn:'投稿', prTip:'把当前配装投稿到 {owner}/{repo}（创建合并请求）', prTitle:'投稿配装（创建合并请求）',
+ prCfgIntro:'投稿配装：填写 GitHub 令牌后，可一键把当前配装作为合并请求提交到仓库（请求描述会附带完整配装汇总）。令牌只保存在本机浏览器。',
+ prTokenLab:'GitHub 令牌（投稿用）', prTokenPh:'细粒度令牌：需对本仓库开启「内容」与「拉取请求」的读写权限',
  prTokenSaved:'令牌已保存到本地',
  prBusyTip:'正在投稿…',
- prNeedCfg:'请先在「配置」中填写 GitHub Token（投稿用）',
- prDescPh:'一句话介绍这套配装（可选，显示在 PR 描述里）', prSubmit:'创建 PR',
- prStepUser:'正在验证令牌…', prStepFork:'正在 fork 仓库到 {user}…', prStepBranch:'正在创建分支…', prStepFile:'正在提交配装文件…', prStepPull:'正在创建 Pull Request…',
- prDone:'PR 已创建，已打开新页面', prFail:'投稿失败', prErrNoToken:'请先在「配置」中填写 GitHub Token', prErr401:'令牌无效或已过期', prErr403:'令牌权限不足（需要本仓库 Contents 与 Pull requests 的读写权限）',
+ prNeedCfg:'请先在「配置」中填写 GitHub 令牌（投稿用）',
+ prDescPh:'一句话介绍这套配装（可选，显示在合并请求描述里）', prSubmit:'创建合并请求',
+ prStepUser:'正在验证令牌…', prStepFork:'正在派生仓库到 {user}…', prStepBranch:'正在创建分支…', prStepFile:'正在提交配装文件…', prStepPull:'正在创建合并请求…',
+ prDone:'合并请求已创建，已打开新页面', prFail:'投稿失败', prErrNoToken:'请先在「配置」中填写 GitHub 令牌', prErr401:'令牌无效或已过期', prErr403:'令牌权限不足（需要本仓库「内容」与「拉取请求」的读写权限）',
  ringsTitle:'戒指', ringCount:'{n}/3', ringSlotN:'戒指 {n}', ringWorn:'已佩戴', ringUnique:'独特',
  ringNote:'戒指没有宝石孔，最多佩戴 3 枚（不可重复）；数据来自公开测试版官方中文（BUILD 27503322）。',
  pairEmpty:'两颗相邻宝石融合', pairCut:'已断开：超出当前融合数', pairSame:'同种宝石不触发融合', pairNeed:'换一颗不同种宝石即可融合',
  noGem:'本部位尚未镶嵌宝石，从上方选择一颗开始。',
  noFusion:'融合需同件装备内两颗不同种宝石。',
  needSecond:'再镶一颗不同种宝石，即可与「{g}」触发融合（20 种搭配）。',
- pickGem:'选择宝石…', pickGemTitle:'选择宝石 · 孔位 {n}', qLv0:'Lv.1', qLv21:'Lv.21', qLv0Title:'Lv.1 · 碎片', qLv21Title:'Lv.21 · 杂色',
- frevOpen:'⇄ 反推换宝石', frevOpenTip:'融合效果反推：点此选择融合效果，再反选宝石搭配', frevTitle:'融合效果反推', frevTitlePair:'选择宝石搭配', frevPairN:'孔位 {a}＋{b}', frevBack:'← 返回效果列表', frevSearch:'搜索效果、宝石名…', frevPairsN:'{n} 组', frevPairsNote:'数值按这两个孔位的当前品质（Lv.1 / Lv.21）计算，未计花岗石全身衰减；点一组即装入这对孔位。', removeGem:'取出', clearSlot:'清空本部位', exTitle:'槽位升华',
+ pickGem:'选择宝石', pickGemTitle:'选择宝石 · 孔位 {n}', qLv0:'1 级', qLv21:'21 级', qLv0Title:'1 级 · 碎片', qLv21Title:'21 级 · 杂色',
+ frevOpen:'⇄ 反推换宝石', frevOpenTip:'融合效果反推：点此选择融合效果，再反选宝石搭配', frevTitle:'融合效果反推', frevTitlePair:'选择宝石搭配', frevPairN:'孔位 {a}＋{b}', frevBack:'← 返回效果列表', frevSearch:'搜索效果、宝石名…', frevPairsN:'{n} 组', frevPairsNote:'数值按这两个孔位的当前品质（1 级 / 21 级）计算，未计花岗石全身衰减；点一组即装入这对孔位。', removeGem:'取出', clearSlot:'清空本部位', exTitle:'槽位升华',
  lockedOffhand:'双手武器占用副手：副手宝石封存，不计入同种数量与效果。',
  metaEx:'升华 {n} 层 ×{m}（自动）', exAuto:'升华 {n} 层 ×{m}（自动）', exAuto0:'未升华 ×1（自动）', metaSame:'同种 {n} 颗 · 保留 {pct}', noDecay:'固定值 · 不衰减',
  graniteDecay:'花岗石 {n} 颗 · 保留 {pct}',
@@ -1236,68 +1256,68 @@ const ZH={
  revNeedCap:'「{slot}」当前只有 {n} 孔，至少需要 2 孔；可在「镶嵌模拟」用孔位 ＋ 增加。',
  revLoaded:'已装入「{slot}」：{a} ＋ {b}', revLoadedOne:'已装入「{slot}」：{a}',
  revListLabel:'效果列表',
- tierG0:'Lv.1 · 碎片', tierG1:'Lv.11 · 插值', tierG2:'Lv.21 · 杂色', tierG3:'Lv.41 · 净透',
+ tierG0:'1 级 · 碎片', tierG1:'11 级 · 插值', tierG2:'21 级 · 杂色', tierG3:'41 级 · 净透',
  tierInterp:'插值',
  sortLabel:'排序', sort_default:'默认顺序', sort_trigger:'按触发方式', sort_outcome:'按最终效果',
  grpTrigger:'触发', grpOutcome:'效果',
  trig0:'常驻',trig1:'攻击命中',trig2:'闪避',trig3:'招架/格挡',trig4:'反击',trig5:'暴击',trig6:'受击',trig7:'击杀',trig8:'失衡/硬直',trig9:'异常积累',trig10:'状态目标',trig11:'自身状态',
  out0:'伤害提升',out1:'暴击',out2:'异常积累',out3:'恢复与获取',out4:'屏障与防御',out5:'上限与消耗',out6:'速度',out7:'其他',
  buildTitle:'职业与特质',
- buildNote:'Wiki 机制：属性系统将被职业等级取代；职业由当前武器原型决定，使用该武器即视为该职业并累积职业经验；职业升级解锁特质，可与其他职业的特质自由混用、无锁定（灵感来自 FFT 职业系统）。本页为手动模拟，不改变宝石数值。',
+ buildNote:'维基机制：属性系统将被职业等级取代；职业由当前武器原型决定，使用该武器即视为该职业并累积职业经验；职业升级解锁特质，可与其他职业的特质自由混用、无锁定（灵感来自《最终幻想战略版》职业系统）。本页为手动模拟，不改变宝石数值。',
  clsPick:'职业', clsPickHint:'WCKD 职业图鉴 BUILD 36880 · 24 个职业',
  clsTraits:'职业特质', traitSim:'职业图鉴数据（BUILD 36880）；仅作搭配示意，不参与数值计算。',
  addTrait:'加入特质栏', inBar:'已选', traitBar:'特质栏', traitFull:'特质栏已满（最多 {max} 个）',
- traitEmpty:'尚未选择特质。不同职业的特质可自由混用（Wiki）。', traitMaxNote:'栏位上限 3 为模拟设定',
+ traitEmpty:'尚未选择特质。不同职业的特质可自由混用（维基）。', traitMaxNote:'栏位上限 3 为模拟设定',
  clsRelKw:'参考关键词', clsKwHint:'按职业定位映射到宝石效果关键词（模拟映射），点击可在纸娃娃页反推相关效果。', clsFindFx:'查看相关效果 →',
- tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（Lv30）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', forgeSecGems:'宝石', forgeSecAffix:'词条', enchAdd:'添加附魔词条', enchWhite:'白装不可附魔。', enchFixedNote:'金装词条固定（ innate ），不可编辑。', enchBudget:'已用 {u}/{m}',
- rarNoFuse:'蓝 / 紫装不支持融合', enchSlotsTitle:'附魔槽（普通 {n} / 共 {m}）', enchTitle:'选择附魔词条', enchPurple:'受苦', enchSlotN:'附魔 {n}', enchPick:'选择附魔词条…', enchNote:'词条数值在区间内随机骰出（模拟器显示区间）；同名词条每件装备限 1 条；紫装的 2 条受苦词条为负面/代价词条。',
+ tabDoll:'装备', tabTraits:'特质', hsTraits:'特质', hsTraitsSub:'搭配 {n}/6', hsRunes:'符文', hsRunesSub:'符文技能 {n}/6', hsCore:'核心', hsCoreCap:'容量 {u}/{c}', coreTitle:'核心（塞利姆）', coreStats:'核心 {n}/{sm} · 容量 {u}/{c}', coreIchorToggle:'瘟疫脓液核心已解锁', coreIchorHint:'解锁 6 枚瘟疫脓液核心后：槽位 5→6、容量 8→10（30 级）', coreOver:'⚠ 超载 {d} 点容量：受到伤害提高 {p}%（每超 1 点 +10%）', coreSlotsTitle:'核心槽', coreSlotsHint:'每个核心占用 1 个槽位并消耗容量；同名核心唯一', coreSlotEmpty:'＋ 选择核心', coreLockHint:'需解锁瘟疫脓液核心（6 槽）', forgeSecGems:'宝石', forgeSecAffix:'词条', enchAdd:'添加附魔词条', enchWhite:'白装不可附魔。', enchFixedNote:'金装词条固定，不可编辑。', enchBudget:'已用 {u}/{m}',
+ rarNoFuse:'蓝 / 紫装不支持融合', enchSlotsTitle:'附魔槽（普通 {n} / 共 {m}）', enchTitle:'选择附魔词条', enchPurple:'受苦', enchSlotN:'附魔 {n}', enchPick:'选择附魔词条', enchNote:'词条数值在区间内随机骰出（模拟器显示区间）；同名词条每件装备限 1 条；紫装的 2 条受苦词条为负面/代价词条。',
  affixBtn:'附魔词条', affixTitle:'附魔词条', affixFacet:'职业专属词条', affixDropLv:'掉落等级 {n}', affixFreq:'掉落概率 {p}',
- affixNote:'数据：trainer forge_rules（公测 1,010 条词条全量汉化，本列表按当前部位过滤）；[数值] 为掉落等级 0→10 的随机区间，装备上实际骰出其中之一；「职业专属词条」为派系特质解锁的 facet 词条。',
+ affixNote:'数据：训练器词条规则表（公测 1,010 条词条全量汉化，本列表按当前部位过滤）；[数值] 为掉落等级 0→10 的随机区间，装备上实际骰出其中之一；「职业专属词条」为派系特质解锁的专属词条。',
  pairNeedOne:'还差一颗——相邻两孔放入不同宝石即可触发融合，点击上一行可反推',
  offNoFuse:'副手不支持融合（实测）', offNoSocketHint:'当前副手不支持打孔', offCapShield:'盾牌：最多 4 孔', offCapPipe:'烟斗：最多 3 孔', offCapNone:'其他副手：不可打孔',
  gemDupTag:'同件已镶', gemDupBlock:'同一件装备不能镶嵌同名宝石（实测规则）——请换一颗或换一件。',
- corePickTitle:'选择核心', coreSlotN:'核心 {n}', coreCapTag:'容量 {v}', coreOff:'当前不可用', coreWorn:'已装备', coreUnlock:'解锁', corePickNote:'数据源：norestforthewicked.gg PTR（公测 63 核心条目 + 进度表）；中文名与说明为暂译，以游戏内为准。Lv30 全点核心为 5 槽 / 8 容量；装备总容量每超 1 点，受到伤害 +10%。',
+ corePickTitle:'选择核心', coreSlotN:'核心 {n}', coreCapTag:'容量 {v}', coreOff:'当前不可用', coreWorn:'已装备', coreUnlock:'解锁', corePickNote:'数据源：norestforthewicked.gg 公测数据（63 核心条目 + 进度表）；中文名与说明为暂译，以游戏内为准。30 级全点核心为 5 槽 / 8 容量；装备总容量每超 1 点，受到伤害 +10%。',
  saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
  saveBtn:'保存', forkBtn:'继承', presetTabUser:'自用', presetTabBuiltin:'内置',
- presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部 UUID 标识、不允许重名（存在浏览器本地）。',
+ presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部唯一标识区分、不允许重名（存在浏览器本地）。',
  presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'高频流血刺剑流 · 剑斗士：主动挨打叠野蛮 · 狂怒 · 甲壳；耐力保持半管以下吃常驻增伤，双流血积累放血磨血；心魔满层爆发并获 20% 减伤窗口，越战越勇。',
- presetBuiltinNotes:'输出手法：开局主动挨几下叠层 → 闪现打击起手触发参差伤口的嗜血窗口 → 高频普攻泄嗜血并上流血（双流血积累让 DOT 叠得更快）；耐力刻意保持半管以下吃增伤，回耐靠 攻击（玉石指环）/ 受击（手部）/ 击杀（头盔）/ 失衡（腿部）四路被动，不用刻意省；心魔满层窗口硬拼不闪避；残血用愤怒啸叫（25% 治疗）或副手「治疗」回血。副手符文：治疗（回复 25% 最大生命）+ 投掷（掷矛补远程）。戒指：凶猛（输出）· 玉石（攻击回体）· 慰藉（可恢复生命）。护甲：镀金长矛手板甲套（治疗 + 近战伤害主题，放大啸叫/副手治疗效果；护甲 44 接近寂静套）；宝石按 Lv.21 保存，可逐孔改 Lv.1。',
+ presetBuiltinNotes:'输出手法：开局主动挨几下叠层 → 闪现打击起手触发参差伤口的嗜血窗口 → 高频普攻泄嗜血并上流血（双流血积累让持续伤害叠得更快）；耐力刻意保持半管以下吃增伤，回耐靠 攻击（玉石指环）/ 受击（手部）/ 击杀（头盔）/ 失衡（腿部）四路被动，不用刻意省；心魔满层窗口硬拼不闪避；残血用愤怒啸叫（25% 治疗）或副手「治疗」回血。副手符文：治疗（回复 25% 最大生命）+ 投掷（掷矛补远程）。戒指：凶猛（输出）· 玉石（攻击回体）· 慰藉（可恢复生命）。护甲：镀金长矛手板甲套（治疗 + 近战伤害主题，放大啸叫/副手治疗效果；护甲 44 接近寂静套）；宝石按 21 级保存，可逐孔改 1 级。',
  presetBrute:'暴力推进流', presetBruteDesc:'蓄力爆发流 · 骑士大剑：输出靠蓄力「推进」单发大伤害（挨打转增伤）+ 大剑高韧伤速推失衡接失衡暴伤；保命靠积怨掉血回体、负伤野兽受伤转回复 + 韧防，心魔满层增伤减伤窗口；参差伤口让推进后的普攻吸血。',
- presetBruteNotes:'输出循环：积怨被动掉血压低血线（常驻吃 低血增伤 +20~40%）→ 碎甲突刺 / 棱堡冲锋 起手 → 蓄力「推进」砸脸（防御栏 积怨 可换 圣骑士 配重：蓄力期间挨打转 +25% 伤害）→ 大剑高韧伤速推失衡 → 失衡窗口吃 对失衡暴伤 +20~40% 收割 → 参差伤口嗜血窗口普攻回血。保命：负伤野兽 受伤转可恢复生命 + 韧防 +10；羽毛+盾徽 受击不被打断保蓄力；回耐靠 积怨掉血 / 失衡 / 击杀 / 受伤 四路被动。武器：尸水染（双手瘟疫大剑）；护甲：鸟蛋套（板甲，反击伤害 + 暴击率主题——暴击率直接喂暴击流核心，反击伤害与配重挨打玩法联动）；副手：璀璨星辰（轻盾）——双手也可佩副手，副手符文 治疗（回复 25% 最大生命）+ 投掷（掷矛补远程）。戒指：凶猛（受伤后增伤，契合挨打）· 獠牙石（伤害抗性 + 韧性防御）· 慰藉（可恢复生命，联动负伤野兽）。宝石思路：单发大伤害 → 暴击率（石英+钻石）与失衡暴伤（钻石+兽牙）利用率最高；韧性伤害加速失衡；低血增伤契合积怨主动掉血（大理石单颗实际为脱战回复，属必要代价）；蓄力耗耐大、耐满增伤吃不到，已撤；宝石 Lv.21 可逐孔改 Lv.1。',
+ presetBruteNotes:'输出循环：积怨被动掉血压低血线（常驻吃 低血增伤 +20~40%）→ 碎甲突刺 / 棱堡冲锋 起手 → 蓄力「推进」砸脸（防御栏 积怨 可换 圣骑士 配重：蓄力期间挨打转 +25% 伤害）→ 大剑高韧伤速推失衡 → 失衡窗口吃 对失衡暴伤 +20~40% 收割 → 参差伤口嗜血窗口普攻回血。保命：负伤野兽 受伤转可恢复生命 + 韧防 +10；羽毛+盾徽 受击不被打断保蓄力；回耐靠 积怨掉血 / 失衡 / 击杀 / 受伤 四路被动。武器：尸水染（双手瘟疫大剑）；护甲：鸟蛋套（板甲，反击伤害 + 暴击率主题——暴击率直接喂暴击流核心，反击伤害与配重挨打玩法联动）；副手：璀璨星辰（轻盾）——双手也可佩副手，副手符文 治疗（回复 25% 最大生命）+ 投掷（掷矛补远程）。戒指：凶猛（受伤后增伤，契合挨打）· 獠牙石（伤害抗性 + 韧性防御）· 慰藉（可恢复生命，联动负伤野兽）。宝石思路：单发大伤害 → 暴击率（石英+钻石）与失衡暴伤（钻石+兽牙）利用率最高；韧性伤害加速失衡；低血增伤契合积怨主动掉血（大理石单颗实际为脱战回复，属必要代价）；蓄力耗耐大、耐满增伤吃不到，已撤；宝石 21 级可逐孔改 1 级。',
  runeScopeHint:'列出当前可用的全部技能（技能不限职业，任何武器槽均可装配）与当前武器适配的符文；不适配武器的符文不显示。',
  presetEmpty:'还没有收藏的配装：用标签栏「⎘ 继承」把当前搭配保存为新配装。',
  presetMeta:'{g} 颗宝石 · {w} · {cls} · 符文 {r}/6 · 特质 {t}/6',
  presetSaved:'已收藏：{name}', presetUpdated:'已保存：{name}', presetForked:'已继承为新配装：{name}', presetMetaSaved:'已更新配装信息：{name}', presetLoaded:'已载入：{name}', presetRemoved:'已删除：{name}',
  presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已新建空白配装',
  curPreset:'当前配装', pbDesc:'说明', pbNotes:'输出手法 / 注意事项', pbEmpty:'尚未选择配装 — 点击此处打开配装列表', pbEmptyHint:'点击打开',
- aiCfg:'配置', aiCfgTitle:'AI 配置（DeepSeek Flash）',
- aiCfgIntro:'接入 DeepSeek 官方接口，固定使用 deepseek-flash 模型（V4.1 Flash），只需填写 API Key（platform.deepseek.com 获取）。Key 只保存在本机浏览器 localStorage，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「AI 优化」才会可用。',
- aiKey:'DeepSeek API Key', aiKeyShow:'显示 Key',
- aiCfgNeed:'请先填写 DeepSeek API Key。',
+ aiCfg:'配置', aiCfgTitle:'智能配置（DeepSeek Flash）',
+ aiCfgIntro:'接入 DeepSeek 官方接口，固定使用 deepseek-flash 模型（V4.1 Flash），只需填写接口密钥（platform.deepseek.com 获取）。密钥只保存在本机浏览器本地存储，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「智能优化」才会可用。',
+ aiKey:'DeepSeek 接口密钥', aiKeyShow:'显示密钥',
+ aiCfgNeed:'请先填写 DeepSeek 接口密钥。',
  aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（deepseek-flash）。',
  aiTest:'测试连接', aiTesting:'正在测试连接…', aiOk:'连接成功', aiFail:'连接失败', aiSave:'保存配置', aiClear:'清除配置',
- aiCfgSaved:'AI 配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 AI 配置。',
+ aiCfgSaved:'智能配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 智能配置。',
  restored:'已恢复上次浏览的配装：{name}',
  traitAggNote:'按已激活特质描述中的数值直接叠加（未考虑触发条件与上限），仅供参考；词条悬停可看释义。',
- aiReview:'AI 优化', aiReviewTip:'让 AI 分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好 AI 并测试连接',
- aiDlgTitle:'AI 优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
+ aiReview:'智能优化', aiReviewTip:'让智能助手分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好智能并测试连接',
+ aiDlgTitle:'智能优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
  saveDlgTitle:'保存配装', metaDlgTitle:'编辑配装信息', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
- saveNamePh:'给这套配装起个名字', saveDescPh:'这套配装的定位、核心思路、适用场景…（可留空）', saveNotesPh:'使用时要注意的地方：循环手法、脆皮期、对特定 Boss 的调整…（可留空）',
+ saveNamePh:'给这套配装起个名字', saveDescPh:'这套配装的定位、核心思路、适用场景…（可留空）', saveNotesPh:'使用时要注意的地方：循环手法、脆皮期、对特定首领的调整…（可留空）',
  saveDlgTip:'名称、说明与注意事项会保存在配装里，并显示在标签栏上方与配装列表中；配装名称不允许与其它配装重复。', saveCancel:'取消', saveConfirm:'保存', saveNameReq:'请先填写配装名称。', saveNameDup:'该名称已被其他配装使用，请换一个。', renameBtn:'改名', forkOf:'{name}·副本',
  traitsTitle:'特质搭配',
  loadoutStats:'{cls} · 特质 {tr}/{trm} · 技能 {sk}/{skm} · 符文 {rn}/{rnm}',
- traitsNote:'数据取自 WCKD 职业图鉴（BUILD 36880）：24 职业 / 384 条特质 / 职业 Cerim 技能与 221 条符文技能，均含中英文名称与说明。Wiki 机制：职业由当前武器原型决定；职业升级解锁特质，可与其他职业自由混用、无锁定（FFT 式职业系统）。搭配上限（特质 3 / 技能 2 / 符文 3）与参考关键词为模拟设定；搭配栏仅作示意，不参与宝石数值计算。',
+ traitsNote:'数据取自 WCKD 职业图鉴（BUILD 36880）：24 职业 / 384 条特质 / 职业专属技能与 221 条符文技能，均含中英文名称与说明。维基机制：职业由当前武器原型决定；职业升级解锁特质，可与其他职业自由混用、无锁定（《最终幻想战略版》式职业系统）。搭配上限（特质 3 / 技能 2 / 符文 3）与参考关键词为模拟设定；搭配栏仅作示意，不参与宝石数值计算。',
  loadoutTitle:'搭配栏', loadoutHint:'跨职业混搭', loadoutNote:'搭配仅作示意，不参与宝石数值计算。',
  loTraits:'职业特质', loSkills:'职业技能', loRunes:'符文技能', loEmpty:'未选',
- cerimTitle:'职业专属技能（Cerim）', cerimHint:'职业图鉴内该职业的 Cerim 技能；点「加入技能栏」。',
- traitsCardsTitle:'职业特质', traitsCardsHint:'每职业 16 条（T1–T4 / 槽 1–4 / 进攻·防御·辅助·升华）；上限 3 为模拟设定。',
+ cerimTitle:'职业专属技能', cerimHint:'职业图鉴内该职业的 职业专属技能；点「加入技能栏」。',
+ traitsCardsTitle:'职业特质', traitsCardsHint:'每职业 16 条（1–4 阶 / 槽 1–4 / 进攻·防御·辅助·升华）；上限 3 为模拟设定。',
  slotShort:'槽', costShort:'费用',
- runeTitle:'符文技能', runeHint:'职业图鉴符文 {n} 条（非 Cerim、按英文名去重）；悬停看说明，可按适配武器筛选。',
+ runeTitle:'符文技能', runeHint:'职业图鉴符文 {n} 条（非职业专属、按英文名去重）；悬停看说明，可按适配武器筛选。',
  runeSearch:'搜索符文名 / 说明 / 武器…', weaponFilter:'适配武器', runeAllWeapons:'全部武器', runeNoMatch:'没有匹配的符文。',
  costFocus:'专注 {n}', costStamina:'耐力 {n}', costHealth:'生命 {n}',
- traitsSkillsHint:'职业图鉴 Cerim 技能；仅作搭配示意。',
+ traitsSkillsHint:'职业图鉴 职业专属技能；仅作搭配示意。',
  addSkill:'加入技能栏', inSkill:'已选',
- kwTitle:'关键词释义', kwSource:'据 NRFTW Wiki 与 WCKD 职业图鉴关键词整理',
+ kwTitle:'关键词释义', kwSource:'据 恶意不息维基与 WCKD 职业图鉴关键词整理',
  compatN:'适配 {n} 种武器',
  mainWeapon:'主手武器', offSharedShort:'双手占用（副手槽用本武器符文）', weaponPickMain:'选择主手武器', offNoRune:'无适配符文', runesN:'符文 {n}',
  weaponBind:'武器绑定',
@@ -1306,14 +1326,14 @@ const ZH={
  sealed2h:'双手武器：主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。',
  offNote:'图鉴具名符文中适配盾牌的仅「轻盾」1 条（中盾 / 重盾无具名符文，已置灰）。',
  offhandPick:'副手武器', offNone:'无副手', offShared:'双手占用（副手槽用本武器符文）', offDisabled:'未装备副手',
- mainSlots:'主手符文 / 技能', mainSlotsHint:'4 槽 · 武器适配符文 + 本职业 Cerim 技能',
+ mainSlots:'主手符文 / 技能', mainSlotsHint:'4 槽 · 武器适配符文 + 本职业专属技能',
  offSlots:'副手符文 / 技能', offSlotsHint:'2 槽 · 副手武器适配符文（双手武器共用本武器）',
  traitSlotsTitle:'特质', traitSlotsHint:'按游戏界面：进攻 2 · 防御 2 · 辅助 / 升华 2（合并一行，各 1 槽，共 6）；点槽位选择，跨职业可混搭。',
  grp_off:'进攻', grp_def:'防御', grp_utl:'辅助', grp_asc:'升华', grp_uti:'辅助 / 升华',
  slotEmptyRune:'＋ 选择符文/技能', slotEmptyOff:'＋ 选择副手符文', slotEmptyTrait:'＋ 选择特质',
- mainTag:'主手', offTag:'副手', cerimTag:'职业 Cerim 技能',
+ mainTag:'主手', offTag:'副手', cerimTag:'职业专属技能',
  loadoutStats2:'{w} · {cls} · 符文 {r}/{rm} · 特质 {tr}/{tm}',
- traitsNote:'按游戏「武器绑定 + 特质」界面重排：点武器槽打开选择器（与特质同样方式）选武器，职业由武器决定；主手 4 槽默认列本职业 Cerim 技能与适配该武器的符文（选择器顶部可切「全部 Cerim / 全部技能」跨职业挑选），副手 2 槽选副手武器适配符文（双手武器主/副手同时开放、共用本武器符文）；特质 6 槽为进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽），特质使用所属职业图标。数据与图标取自 WCKD 职业图鉴 BUILD 36880（24 职业 / 384 特质 / 122 条 Cerim 技能 / 221 条符文）。特质选择器内的职业筛选为带图标的按钮条（非系统下拉）；副手选择器目前只收录盾牌系（轻/中/重盾，38–40）：两份图鉴均未收录职业公测版新增的项链、魔法书、烟斗等副手系列及其适配符文；符文可重复装配与参考关键词为模拟设定；搭配仅作示意，不参与宝石数值计算。',
+ traitsNote:'按游戏「武器绑定 + 特质」界面重排：点武器槽打开选择器（与特质同样方式）选武器，职业由武器决定；主手 4 槽默认列本职业专属技能与适配该武器的符文（选择器顶部可切「全部职业专属 / 全部技能」跨职业挑选），副手 2 槽选副手武器适配符文（双手武器主/副手同时开放、共用本武器符文）；特质 6 槽为进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽），特质使用所属职业图标。数据与图标取自 WCKD 职业图鉴 BUILD 36880（24 职业 / 384 特质 / 122 条 职业专属技能 / 221 条符文）。特质选择器内的职业筛选为带图标的按钮条（非系统下拉）；副手选择器目前只收录盾牌系（轻/中/重盾，38–40）：两份图鉴均未收录职业公测版新增的项链、魔法书、烟斗等副手系列及其适配符文；符文可重复装配与参考关键词为模拟设定；搭配仅作示意，不参与宝石数值计算。',
  summaryTitle2:'搭配汇总', sumWeapon:'武器与职业',
  sumRunes:'已激活符文 / 技能', sumRunesEmpty:'尚未装配符文或技能。',
  sumTraits:'已激活特质', sumTraitsEmpty:'尚未选择特质。',
@@ -1322,26 +1342,26 @@ const ZH={
  pickerSearch:'搜索名称 / 说明…', pickerClassFilter:'职业筛选', allClasses:'全部职业',
  pickerEmpty:'没有匹配项。', pickerClear:'清空此槽', pickerClose:'关闭', pickerCur:'当前', alreadyPicked:'已选',
  rulesTitle:'计算规则与模拟假设（点开查看）',
- footer:'数据与机制来源：WCKD Gem Atlas 与 WCKD Class Atlas · BUILD 36880（by Prayer X，2026-12-21）。本页为第三方离线模拟工具，非官方产物；实际数值以游戏内为准。',
+ footer:'数据与机制来源：WCKD 宝石图鉴与 WCKD 职业图鉴 · BUILD 36880（作者 Prayer X，2026-12-21）。本页为第三方离线模拟工具，非官方产物；实际数值以游戏内为准。',
  rulesHtml:'<ul>'
-  +'<li><b>数据来源</b>：恶意不息 宝石图鉴 BUILD 36880（WCKD Gem Atlas，by Prayer X，2026-12-21）。21 种宝石、210 组搭配、77 条融合效果；数值全部按图鉴插值表实时计算，超出已知曲线标「待实测」。</li>'
+  +'<li><b>数据来源</b>：恶意不息 宝石图鉴 BUILD 36880（WCKD 出品，作者 Prayer X，2026-12-21）。21 种宝石、210 组搭配、77 条融合效果；数值全部按图鉴插值表实时计算，超出已知曲线标「待实测」。</li>'
   +'<li><b>单颗数值</b> ＝ 基础值 × 升华倍率（×1 / ×1.2 / ×1.5 / ×2）× 同种保留比例。同种数量统计全身生效孔位内的同种宝石（含当前这颗）；黑珍珠、陨石、头骨不衰减；固定负面词条不吃升华与衰减。</li>'
-  +'<li><b>融合数值</b>：同一件装备按 1+2、3+4 成对，两颗不同种宝石按各自孔位所选品质取等级平均值向下取整（每孔 Lv.1 或 Lv.21；头骨的低档按原生「小型头骨 Lv.11」计，与 Lv.1 / Lv.21 搭配分别为 Lv.6 / Lv.16）；四孔 = 两条融合，在孔位之间的横向连线上显示效果；升华只提高单颗，不改变融合数值。</li>'
+  +'<li><b>融合数值</b>：同一件装备按 1+2、3+4 成对，两颗不同种宝石按各自孔位所选品质取等级平均值向下取整（每孔 1 级 或 21 级；头骨的低档按原生「小型头骨 11 级」计，与 1 级 / 21 级搭配分别为 6 级 / 16 级）；四孔 = 两条融合，在孔位之间的横向连线上显示效果；升华只提高单颗，不改变融合数值。</li>'
   +'<li><b>花岗石</b>：与黑珍珠、兽牙、陨石、头骨的「对敌人造成的韧性伤害增加」融合，按全身花岗石数量对应的保留比例衰减。</li>'
-  +'<li><b>槽位升华（自动计算）</b>：游戏中装备升华时随机强化一个附魔或宝石槽，整件装备共用 3 层上限、同一槽位可重复，玩家不能逐孔选择。本模拟器不提供手动档位，按「整件 3 层自动均分到该件已镶宝石的孔位（余数给靠前孔位，未镶孔不占层）」计入单颗数值：1 孔 3 层×2；2 孔 2 层×1.5＋1 层×1.2；3 孔各 1 层×1.2；4 孔 3 个×1.2、1 个未升华。固定值词条（黑珍珠/陨石/头骨）不吃升华；融合效果不受升华影响。此为模拟口径，游戏内为随机分配。</li>'
-  +'<li><b>每孔品质（Lv.1 / Lv.21）</b>：每个已镶宝石的孔位自带一组品质按钮，只有 Lv.1 与 Lv.21 两档，新镶宝石默认 Lv.1；所有单颗效果、孔位简略效果与融合数值都按各孔自己的品质实时计算。依据图鉴「品质说明」：公测可获取的成品品质只有 Lv.1（碎片）与 Lv.21（杂色），Lv.41 净透与大型头骨仅供试算、不产出，故不再提供该档；头骨为特例，低档为原生「小型头骨 Lv.11」、高档为「中型头骨 Lv.21」。已移除标签栏的全局品质按钮。内置「鬼人流」22 颗宝石按 Lv.21 保存，可在孔位中逐一切回 Lv.1。槽位按两栏排布（奇数时剩余一个横向铺满），半宽卡片内容自动折行、不横向溢出；点击槽位卡任意一处都会弹出宝石选择器（只有点品质切换按钮只切品质、点「取出」只取出，均不弹选择）。</li>'
-  +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的融合卡片任意一处即可打开反推选择器（与孔位卡一样整卡可点）：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 Lv.1）。分类由效果标题语义判定，仅供查找。</li>'
+  +'<li><b>槽位升华（模拟假设，非游戏内机制）</b>：游戏内「升华」是 观察者 / 崇高余烬的独立系统——每件最多 4 次、每次随机选一条附魔并把数值提高 25%（可越过常规上限），宝石与紫装受苦词条不能作为对象。本模拟器不提供手动档位，把「升华」简化建模为按孔位自动分配的乘区：整件 3 层自动均分到该件已镶宝石的孔位（余数给靠前孔位，未镶孔不占层）——1 孔 3 层×2；2 孔 2 层×1.5＋1 层×1.2；3 孔各 1 层×1.2；4 孔 3 个×1.2、1 个未升华。固定值词条（黑珍珠/陨石/头骨）不吃升华；融合效果不受升华影响。此乘区仅用于模拟器内的方案比较，与游戏内实际数值可能不符：实机 6 颗钻石的暴击伤害（含词条）合计 243%，与模拟器按「自动升华 ×2.0、同种保留 50%」算出的 +168% 加总对不上，说明该乘区偏乐观。</li>'
+  +'<li><b>每孔品质（1 级 / 21 级）</b>：每个已镶宝石的孔位自带一组品质按钮，只有 1 级与 21 级两档，新镶宝石默认 1 级；所有单颗效果、孔位简略效果与融合数值都按各孔自己的品质实时计算。依据图鉴「品质说明」：公测可获取的成品品质只有 1 级（碎片）与 21 级（杂色），41 级净透与大型头骨仅供试算、不产出，故不再提供该档；头骨为特例，低档为原生「小型头骨 11 级」、高档为「中型头骨 21 级」。已移除标签栏的全局品质按钮。内置「鬼人流」22 颗宝石按 21 级保存，可在孔位中逐一切回 1 级。槽位按两栏排布（奇数时剩余一个横向铺满），半宽卡片内容自动折行、不横向溢出；点击槽位卡任意一处都会弹出宝石选择器（只有点品质切换按钮只切品质、点「取出」只取出，均不弹选择）。</li>'
+  +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的融合卡片任意一处即可打开反推选择器（与孔位卡一样整卡可点）：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 1 级）。分类由效果标题语义判定，仅供查找。</li>'
   +'<li><b>模拟假设（非图鉴原文）</b>：图鉴不提供各装备实际孔位数，本模拟器默认主手 4 孔、副手 2 孔（各部位均可调 1–4 孔，副手孔位由所选装备决定：盾牌最多 4 孔、烟斗最多 3 孔、其他副手不可打孔——副手也不支持融合（均为实测补充 2026-12-25））；纸娃娃已移除单手 / 双手切换，六个部位始终全部生效。同一件装备的孔位按相邻两孔成对融合（1+2、3+4；四孔即两次融合，单数末尾一孔不融合），每对放两颗不同种宝石触发一条融合效果，且与单颗效果并存累加。以上为模拟口径，用于估算与对比。</li>'
-  +'<li><b>职业与特质数据</b>：取自 WCKD 职业图鉴 BUILD 36880 —— 24 个职业、每职业 16 条特质（阶级 T1–T4、费用与进攻 / 防御 / 辅助 / 升华分类）、职业专属 Cerim 技能与 221 条符文（中英文名称与说明、适配武器）。机制据 Wiki（Development Insights / 2025-11 Q&amp;A）：职业由当前武器原型决定、无锁定；升级职业解锁特质，可跨职业自由混用。</li>'
-  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业 Cerim 技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部 Cerim / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。槽位与宝石槽位同布局——两栏排布（奇数剩余横向铺满），半宽卡片自动折行；槽位卡不再显示「主手 1 / 进攻 1」等序号，名称与类别 / 消耗 / 费用信息同一行显示、说明在下一行；整张已选槽位卡任意处点击即可打开选择器，右上角「取出」移除（点「取出」不弹选择器）。所有选择器打开时自动滚动并高亮到当前已选项。</li>'
-  +'<li><b>模拟设定</b>：双手 / 单手分类依 Wiki 武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
-  +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 NRFTW Wiki（Elements / The Breach）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴 keywords 的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
+  +'<li><b>职业与特质数据</b>：取自 WCKD 职业图鉴 BUILD 36880 —— 24 个职业、每职业 16 条特质（阶级 1–4 阶、费用与进攻 / 防御 / 辅助 / 升华分类）、职业专属技能与 221 条符文（中英文名称与说明、适配武器）。机制据维基（开发访谈 / 2025-11 问答）：职业由当前武器原型决定、无锁定；升级职业解锁特质，可跨职业自由混用。</li>'
+  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业专属技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部职业专属 / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。槽位与宝石槽位同布局——两栏排布（奇数剩余横向铺满），半宽卡片自动折行；槽位卡不再显示「主手 1 / 进攻 1」等序号，名称与类别 / 消耗 / 费用信息同一行显示、说明在下一行；整张已选槽位卡任意处点击即可打开选择器，右上角「取出」移除（点「取出」不弹选择器）。所有选择器打开时自动滚动并高亮到当前已选项。</li>'
+  +'<li><b>模拟设定</b>：双手 / 单手分类依维基武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
+  +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 恶意不息维基（元素 / 裂痕）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
   +'<li><b>稀有度与附魔槽（实测规则建模 2026-12-25）</b>：每件装备可切换 白 / 蓝 / 紫 / 金 稀有度——白：4 孔 + 2 融合链、无附魔；蓝：最多 3 孔、附魔槽 = 4−孔数、无融合；紫：最多 3 孔、附魔槽 = (4−孔数) 普通 + 2 条受苦（诅咒）槽、无融合；金（独特）：1–4 孔、仅 1 条融合链、词条固定不可编辑。调整宝石孔位数即实时改变剩余附魔槽上限；附魔从当前部位可用词条池选择（同名每件限 1 条），数值随机骰出、模拟器显示区间，不参与宝石数值计算。</li>'
-  +'<li><b>词条区（蓝 / 紫稀有度）</b>：词条标题栏右侧「＋ 添加附魔词条」按预算（4 − 宝石孔数）逐条添加，预算用尽或宝石占满总槽位时不显示；词条槽位与其它槽位同风格——卡片无序号、整卡点击打开词条选择器更换（同名词条每件限 1 条，当前词条自动滚动并高亮），右上角「取出」移除；两栏排布（奇数最后一张横向铺满）。紫装另有 2 条紫色边框的「受苦」槽（负面词条池，同样整卡点击选择 / 取出）。选择器按当前部位掩码过滤（数据：trainer 公测 forge_rules，1,010 条全量汉化）；每条含说明（{0} 为掉落等级 0→10 的随机数值区间）、适用部位、掉落等级与概率；「职业专属词条」（facet）由派系特质解锁。装备上每个词条数值随机骰出，模拟器不做附魔模拟、仅作配装参考。</li>'
-  +'<li><b>同件装备不可镶嵌同名宝石（实测补充 2026-12-25）</b>：图鉴与 Wiki 均未记载、由游戏内实测确认——同一件装备的孔位不能插入同名宝石（跨装备不受限，同种保留比例照常计算）。选择器对同件已镶宝石置灰，融合反推装入同样校验；内置配装已按「融合对跨部位再分配」逻辑重排：全部融合效果保留、每件装备内宝石互不相同。</li>'
-  +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（Cerim Cores，数据取自 norestforthewicked.gg PTR 公测数据：63 条核心条目与进度表）。Lv30 全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。核心槽按两栏排布（每行两槽，奇数时末尾一槽横向铺满）；槽位卡无序号，名称与英文名 / 容量同行显示；整卡点击更换、右上角「取出」移除，选择器打开时自动滚动到当前核心。配装快照会保存核心与脓液解锁状态。</li>'
-  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部 UUID 标识、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地 localStorage。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 Lv.21）；另内置两套骑士大剑：「暴力推进流」（蓄力「推进」单发 + 失衡暴伤）与「大剑士流」（暴击修正版：护甲/烟斗紫装 1 孔各带 3 条词条，武器白 4 孔锁 石英+陨石 闪电灌注，6 颗钻石按 Lv.21 堆暴伤 +168%，核心 锋锐/修补匠/凶猛/静息/生命 共 10 容量含脓液解锁））；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
+  +'<li><b>词条区（蓝 / 紫稀有度）</b>：词条标题栏右侧「＋ 添加附魔词条」按预算（4 − 宝石孔数）逐条添加，预算用尽或宝石占满总槽位时不显示；词条槽位与其它槽位同风格——卡片无序号、整卡点击打开词条选择器更换（同名词条每件限 1 条，当前词条自动滚动并高亮），右上角「取出」移除；两栏排布（奇数最后一张横向铺满）。紫装另有 2 条紫色边框的「受苦」槽（负面词条池，同样整卡点击选择 / 取出）。选择器按当前部位掩码过滤（数据：公测训练器词条规则表，1,010 条全量汉化）；每条含说明（{0} 为掉落等级 0→10 的随机数值区间）、适用部位、掉落等级与概率；「职业专属词条」（职业专属）由派系特质解锁。装备上每个词条数值随机骰出，模拟器不做附魔模拟、仅作配装参考。</li>'
+  +'<li><b>同件装备不可镶嵌同名宝石（实测补充 2026-12-25）</b>：图鉴与维基均未记载、由游戏内实测确认——同一件装备的孔位不能插入同名宝石（跨装备不受限，同种保留比例照常计算）。选择器对同件已镶宝石置灰，融合反推装入同样校验；内置配装已按「融合对跨部位再分配」逻辑重排：全部融合效果保留、每件装备内宝石互不相同。</li><li><b>附魔词条跨装备叠加（实测补充 2026-12-26）</b>：维基（nrftw.wiki.gg《修改装备》/《附魔列表》）与 norestforthewicked.gg 公测数据库只写了「同一件装备内同组词条互斥」，均未说明跨装备怎么算。实测结论：跨装备的同名暴击类词条可叠加、直接相加——4 件护甲的「暴击几率增加」30+30+10+10＝80%，再加锋锐核心 +10%、厚羽套装与基础约 +7%，角色面板静态暴击几率正是 97%；同时 4 条「暴击伤害增加」20+20+65+65 与 6 颗钻石合计后面板显示 243%（与模拟器宝石口径的差距见上文「槽位升华」条）。模拟器只做词条池/区间展示，不合计面板数值，此条仅作口径记录。</li>'
+  +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（职业专属核心，数据取自 norestforthewicked.gg 公测数据：63 条核心条目与进度表）。30 级全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。核心槽按两栏排布（每行两槽，奇数时末尾一槽横向铺满）；槽位卡无序号，名称与英文名 / 容量同行显示；整卡点击更换、右上角「取出」移除，选择器打开时自动滚动到当前核心。配装快照会保存核心与脓液解锁状态。</li>'
+  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部唯一标识区分、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地存储。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 21 级）；另内置两套骑士大剑：「暴力推进流」（蓄力「推进」单发 + 失衡暴伤）与「大剑士流」（暴击修正版：护甲/烟斗紫装 1 孔各带 3 条词条，武器白 4 孔锁 石英+陨石 闪电灌注，6 颗钻石按 21 级堆暴伤 +168%，核心 锋锐/修补匠/凶猛/静息/生命 共 10 容量含脓液解锁））；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
   +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
   +'</ul>'
 };
@@ -1539,7 +1559,7 @@ function freshState(){
   return {view:'doll',dollPane:'gems',sel:'chest',flash:null,fuse:{},
     mainW:1,offW:'38',cls:9,rm:[null,null,null,null],ro:[null,null],
     ts:{off:[null,null],def:[null,null],utl:[null],asc:[null]},
-    picker:null,pickQ:'',pickClass:'',presetOpen:false,saveDlg:null,curPreset:null,presetTab:'user',aiCfgOpen:false,aiDlg:null,aiCfg:null,shareDlg:null,prBusy:false,
+    picker:null,pickQ:'',presetQ:'',presetOpen:false,saveDlg:null,curPreset:null,aiCfgOpen:false,aiDlg:null,aiCfg:null,shareDlg:null,prBusy:false,
     slots:{head:mkSlot(4),chest:mkSlot(4),hands:mkSlot(4),legs:mkSlot(4),weapon:mkSlot(4),offhand:mkSlot(2)},
     gear:{head:null,chest:null,hands:null,legs:null,weapon:null,offhand:null},
     rings:[null,null,null],
@@ -1670,7 +1690,7 @@ function singleRowHtml(line,counts){
   if(baseT!==finT)val='<span class="was">'+baseT+'</span> → ';
   val+=finT;
   return '<div class="fx-row">'
-    +'<span class="who">'+dotHtml(i)+' '+gemName(i)+' <em>Lv.'+lv+'</em></span>'
+    +'<span class="who">'+dotHtml(i)+' '+gemName(i)+' <em>'+lv+' 级</em></span>'
     +'<span class="eff">'+hl(e.title)+'</span>'
     +'<span class="val">'+val+'</span>'
     +'<span class="meta">'+meta.join(' · ')+note+'</span>'
@@ -1684,7 +1704,7 @@ function fusionRowHtml(line,counts){
   if(e.note)meta.push((e.flag?'⚠ ':'')+e.note);
   return '<div class="fx-row fusion">'
     +'<span class="who">'+dotHtml(line.A.gem)+' '+gemName(line.A.gem)+' ＋ '+dotHtml(line.B.gem)+' '+gemName(line.B.gem)+'</span>'
-    +'<span class="lv">Lv.'+line.lv+'</span>'
+    +'<span class="lv">'+line.lv+' 级</span>'
     +'<span class="eff">'+hl(e.title)+'</span>'
     +'<span class="val">'+valSpans(line)+'</span>'
     +(meta.length?'<span class="meta">'+meta.join(' · ')+'</span>':'')
@@ -1791,7 +1811,7 @@ function trimEnch(key){
 function gemOptions(sel){
   const opts=['<option value="-1">'+t('pickGem')+'</option>'];
   G.forEach(function(g,i){
-    const label=(LANG==='zh')?(g.name+' · '+g.en):g.en;
+    const label=g.name;
     opts.push('<option value="'+i+'"'+(i===sel?' selected':'')+'>'+label+'</option>');
   });
   return opts.join('');
@@ -1804,7 +1824,7 @@ function renderDoll(M){
   SLOTS.forEach(function(s){
     const sl=S.slots[s.key];
     const fusN=(typeof S.fuse[s.key]==='number')?S.fuse[s.key]:Math.floor(sl.gems.length/2);
-    function dotOf(g){return g?dotHtml(g.gem,'',gemName(g.gem)+' Lv.'+socketLv(g)):'<i class="dot empty"></i>';}
+    function dotOf(g){return g?dotHtml(g.gem,'',gemName(g.gem)+' '+socketLv(g)+' 级'):'<i class="dot empty"></i>';}
     /* 融合对：两点装入同一金色胶囊（视觉上连在一起）；仅当对内两颗宝石都已镶嵌，空点/单颗平铺显示 */
     let dots='';
     for(let i=0;i<sl.gems.length;i+=2){
@@ -1875,7 +1895,7 @@ function sockQHtml(idx,sock,M,key){
   const exTag=ex?t('exAuto',{n:ex,m:EXMUL[ex]}):t('exAuto0');
   function b(v){
     let tip=(v===1?t('qLv21Title'):t('qLv0Title'));
-    if(sock&&sock.gem===20)tip=(v===1?'中型头骨 · Lv.21':'小型头骨 · Lv.11');
+    if(sock&&sock.gem===20)tip=(v===1?'中型头骨 · 21 级':'小型头骨 · 11 级');
     return '<button type="button" class="'+(q===v?'on':'')+'" data-act="sockQ" data-i="'+idx+'" data-q="'+v+'" aria-pressed="'+(q===v)+'" title="'+escAttr(tip)+'">'+(v===1?t('qLv21'):t('qLv0'))+'</button>';
   }
   return '<div class="sock-qrow"><div class="seg sock-q" role="group" aria-label="'+t('revTier')+'">'+b(0)+b(1)+'</div>'
@@ -1920,7 +1940,7 @@ function pairLinkHtml(sl,key,M,a){
     if(fus.parts.some(function(p){return p.gd;}))meta.push(t('graniteDecay',{n:M.counts[12],pct:display(fus.gret,true,false)}));
     if(e.note)meta.push((e.flag?'⚠ ':'')+e.note);
     return '<div class="pair-link on" data-act="openFrev" data-pair="'+a+'"><button type="button" class="pair-fx" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(meta.length?meta.join(' · '):t('frevOpenTip'))+'">'
-      +'<div class="pf-top"><span class="pf-lv">Lv.'+fus.lv+'</span>'+dotHtml(A.gem)+' ＋ '+dotHtml(B.gem)+'</div>'
+      +'<div class="pf-top"><span class="pf-lv">'+fus.lv+' 级</span>'+dotHtml(A.gem)+' ＋ '+dotHtml(B.gem)+'</div>'
       +'<div class="pf-title">'+(e.flag?'⚠ ':'')+hl(e.title)+'</div>'
       +'<div class="pf-val">'+valSpans(fus)+'</div>'
       +'<div class="pf-hint">'+t('frevOpen')+'</div>'
@@ -1939,7 +1959,7 @@ function pairLinkHtml(sl,key,M,a){
 
 function socketRowHtml(sl,idx,M,key){
   const sock=sl.gems[idx];
-  const rm='<button type="button" class="linkbtn" data-act="rmGem" data-i="'+idx+'">'+t('removeGem')+'</button>';
+  const rm='<button type="button" class="slot-rm" data-act="rmGem" data-i="'+idx+'" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>';
   if(!sock){
     return '<div class="srow empty" data-act="openGem" data-i="'+idx+'"><button type="button" class="gemfield empty" data-act="openGem" data-i="'+idx+'" aria-label="'+t('socketN',{n:idx+1})+'"><span class="gf-empty">＋ '+t('pickGem')+'</span></button></div>';
   }
@@ -1973,7 +1993,7 @@ function pairFusRowHtml(sl,key,M,a){
   return '<button type="button" class="sfus on" data-act="openFrev" data-pair="'+a+'" title="'+escAttr(t('frevOpenTip'))+'">'
     +'<span class="sfus-name">'+(e.flag?'⚠ ':'')+escHtml(e.title)+'</span>'
     +valSpans(fus)
-    +'<span class="sfus-lv">Lv.'+fus.lv+'</span>'
+    +'<span class="sfus-lv">'+fus.lv+' 级</span>'
     +'<span class="sfus-tip">'+t('frevOpenTip')+'</span></button>';
 }
 function socketHtml(sl,M,key){
@@ -2019,7 +2039,7 @@ function gearSelWeaponHtml(){
       +'<span class="bs-name">'+weaponIconHtml(S.mainW)+'<span>'+escHtml(itemZh(w))+'</span></span>'
       +'<span class="bs-sub">'+escHtml(wName(S.mainW)+' · '+(w.h?t('h2h'):t('h1h'))+' · '+itemBrief(w))+'</span>'
       +'</button>'
-      +'<button type="button" class="btn sm ghost" data-act="clearWeaponItem">'+t('armorClear')+'</button>'
+      +'<button type="button" class="slot-rm" data-act="clearWeaponItem" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
       +'</div>';
   }
   if(cur){
@@ -2029,7 +2049,7 @@ function gearSelWeaponHtml(){
       +'<span class="bs-name">'+weaponIconHtml(S.mainW)+'<span>'+escHtml(gearDispZh(cur))+'</span></span>'
       +'<span class="bs-sub">'+escHtml(wName(S.mainW)+' · '+t('armorUnknown'))+'</span>'
       +'</button>'
-      +'<button type="button" class="btn sm ghost" data-act="clearWeaponItem">'+t('armorClear')+'</button>'
+      +'<button type="button" class="slot-rm" data-act="clearWeaponItem" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
       +'</div>';
   }
   return '<button type="button" class="bind-slot gear empty" data-act="openWeaponItem">'
@@ -2053,7 +2073,7 @@ function gearSelOffHtml(){
       +'<span class="bs-name">'+icon+'<span>'+escHtml(known?itemZh(it):gearDispZh(cur))+'</span></span>'
       +'<span class="bs-sub">'+escHtml(sub)+'</span>'
       +'</button>'
-      +'<button type="button" class="btn sm ghost" data-act="clearOffItem">'+t('armorClear')+'</button>'
+      +'<button type="button" class="slot-rm" data-act="clearOffItem" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
       +'</div>';
   }
   const ow=+S.offW;
@@ -2073,7 +2093,7 @@ function gearSelArmorHtml(key){
       +'<span class="bs-name"><span>'+escHtml(info?itemZh(info):gearDispZh(cur))+'</span></span>'
       +'<span class="bs-sub">'+escHtml((info?armorMatName(info.m)+' · ':'')+itemBrief(info)+((info&&info.fx&&info.fx.length)?' · '+info.fx.join(' + '):''))+'</span>'
       +'</button>'
-      +'<button type="button" class="btn sm ghost" data-act="clearGear">'+t('armorClear')+'</button>'
+      +'<button type="button" class="slot-rm" data-act="clearGear" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
       +'</div>';
   }
   return '<button type="button" class="bind-slot gear empty" data-act="openArmor">'
@@ -2105,11 +2125,11 @@ function ringSlotHtml(i){
       +'<span class="bs-no">'+t('ringSlotN',{n:i+1})+'</span>'
       +'<span class="bs-name"><span>'+escHtml(info?itemZh(info):n)+'</span></span>'
       +'<span class="bs-sub">'+escHtml(itemBrief(info))+(info&&info.u?' <span class="pr-tag gold">'+t('ringUnique')+'</span>':'')+'</span>'
-      +'</button><button type="button" class="bs-x" data-act="rmRing" data-i="'+i+'" aria-label="remove">✕</button></div>';
+      +'</button><button type="button" class="slot-rm" data-act="rmRing" data-i="'+i+'" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button></div>';
   }
   return '<button type="button" class="bind-slot gear empty" data-act="openRing" data-i="'+i+'">'
     +'<span class="bs-no">'+t('ringSlotN',{n:i+1})+'</span>'
-    +'<span class="bs-empty">＋ '+t('armorOpen')+'</span>'
+    +'<span class="bs-empty">＋ '+t('ringOpen')+'</span>'
     +'</button>';
 }
 
@@ -2119,7 +2139,7 @@ function renderForge(M){
     const fl=S.flash; S.flash=null;
     const nr=S.rings.filter(Boolean).length;
     const out=[];
-    if(fl)out.push('<div class="banner"><span>'+fl+'</span><button type="button" class="linkbtn" data-act="closeFlash" aria-label="close">✕</button></div>');
+    if(fl)out.push('<div class="banner"><span>'+fl+'</span><button type="button" class="linkbtn" data-act="closeFlash" aria-label="'+t('pickerClose')+'">✕</button></div>');
     out.push('<div class="item-head"><div class="item-title"><h2>'+t('ringsTitle')+'</h2><span class="pill">'+t('ringCount',{n:nr})+'</span></div></div>');
     out.push('<div class="ring-grid">'+ringSlotHtml(0)+ringSlotHtml(1)+ringSlotHtml(2)+'</div>');
     out.push('<p class="micro">'+t('ringNote')+'</p>');
@@ -2143,19 +2163,23 @@ function renderForge(M){
     :(S.gear&&S.gear[key])?gearDispZh(S.gear[key]):null;
 
   const out=[];
-  if(fl)out.push('<div class="banner"><span>'+fl+'</span><button type="button" class="linkbtn" data-act="closeFlash" aria-label="close">✕</button></div>');
+  if(fl)out.push('<div class="banner"><span>'+fl+'</span><button type="button" class="linkbtn" data-act="closeFlash" aria-label="'+t('pickerClose')+'">✕</button></div>');
   out.push('<div class="item-head"><div class="item-title"><h2>'+slotName(key)+'</h2>'
     +(gearPill?'<span class="pill gear-pill">'+escHtml(gearPill)+'</span>':'')
     +'<span class="pill">'+t('socketN',{n:sl.cap})+'</span>'
     +(key==='offhand'?('<span class="pill">'+t('offNoFuse')+'</span>'):('<span class="pill">'+t('fusions')+' '+fusions.length+'</span>'))+'</div>');
-  out.push('<div class="item-tools"><div class="seg rar-seg" role="group">');
-  ['白','蓝','紫','金'].forEach(function(rn,i){
-    out.push('<button type="button" data-act="rar" data-r="'+i+'"'+(rar===i?' class="on"':'')+'>'+rn+'</button>');
-  });
-  out.push('</div><div class="stepper" role="group">');
-  out.push('<button type="button" data-act="cap-" aria-label="minus"'+(sl.cap<=lim[0]?' disabled':'')+'>−</button>');
+  out.push('<div class="item-tools">');
+  if(key!=='offhand'){
+    out.push('<div class="seg rar-seg" role="group">');
+    ['白','蓝','紫','金'].forEach(function(rn,i){
+      out.push('<button type="button" data-act="rar" data-r="'+i+'"'+(rar===i?' class="on"':'')+'>'+rn+'</button>');
+    });
+    out.push('</div>');
+  }
+  out.push('<div class="stepper" role="group">');
+  out.push('<button type="button" data-act="cap-" aria-label="'+t('ariaMinus')+'"'+(sl.cap<=lim[0]?' disabled':'')+'>−</button>');
   out.push('<span>'+t('socketCount',{n:sl.cap})+'</span>');
-  out.push('<button type="button" data-act="cap+" aria-label="plus"'+(sl.cap>=capHi?' disabled':'')+'>＋</button>');
+  out.push('<button type="button" data-act="cap+" aria-label="'+t('ariaPlus')+'"'+(sl.cap>=capHi?' disabled':'')+'>＋</button>');
   out.push('</div>');
   if(key==='offhand'){
     const kind=offKind();
@@ -2164,14 +2188,14 @@ function renderForge(M){
     const fmax=Math.min(rarFusMax(rar),Math.floor(sl.cap/2));
     const fn=slotFusN(key,sl.cap);
     out.push('<div class="stepper" role="group">');
-    out.push('<button type="button" data-act="fus-" aria-label="minus"'+(fn<=0?' disabled':'')+'>−</button>');
+    out.push('<button type="button" data-act="fus-" aria-label="'+t('ariaMinus')+'"'+(fn<=0?' disabled':'')+'>−</button>');
     out.push('<span>'+t('fusionCount',{n:fn})+'</span>');
-    out.push('<button type="button" data-act="fus+" aria-label="plus"'+(fn>=fmax?' disabled':'')+'>＋</button>');
+    out.push('<button type="button" data-act="fus+" aria-label="'+t('ariaPlus')+'"'+(fn>=fmax?' disabled':'')+'>＋</button>');
     out.push('</div>');
   }else{
     out.push('<span class="micro">'+t('rarNoFuse')+'</span>');
   }
-  out.push('<button type="button" class="btn sm ghost" data-act="clearSlot">'+t('clearSlot')+'</button></div></div>');
+  out.push('</div></div>');
   out.push(gearSelHtml());
   out.push('<h3 class="forge-sec">'+t('forgeSecGems')+'</h3>');
   out.push('<div class="sockets">'+socketHtml(sl,M,key)+'</div>');
@@ -2195,7 +2219,7 @@ function renderForge(M){
     };
     const affixCard=function(e0,i,kind,purple){
       return '<div class="ench-card'+(purple?' purple':'')+'" data-act="openEnch" data-kind="'+kind+'" data-i="'+i+'"'+(purple?' data-p="1"':'')+'>'
-        +'<button type="button" class="linkbtn ec-x" data-act="rmEnch" data-kind="'+kind+'" data-i="'+i+'">'+t('removeGem')+'</button>'
+        +'<button type="button" class="slot-rm" data-act="rmEnch" data-kind="'+kind+'" data-i="'+i+'" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
         +'<span class="ec-txt">'+affixZh(e0)+'</span></div>';
     };
     /* 两栏排布，奇数最后一张横向铺满（与其它槽位一致） */
@@ -2209,7 +2233,7 @@ function renderForge(M){
       for(let i=0;i<2;i++){
         const e0=curs[i];
         if(!e0){
-          out.push('<button type="button" class="ench-card empty purple" data-act="openEnch" data-kind="c" data-i="'+i+'" data-p="1"><span class="ec-txt">＋ '+t('enchPick')+'</span></button>');
+          out.push('<button type="button" class="ench-card empty purple" data-act="openEnch" data-kind="c" data-i="'+i+'" data-p="1"><span class="ec-txt">＋ '+t('enchPurplePick')+'</span></button>');
         }else{
           out.push(affixCard(e0,i,'c',true));
         }
@@ -2247,7 +2271,7 @@ function renderSummary(M){
     if(!counts[i])continue;
     any=true;
     const ret=exempt(i)?t('noDecay'):display(retOf(i,counts),true,false);
-    trows.push('<tr><td><span class="gemcell">'+dotHtml(i)+' '+gemName(i)+' <small>'+(LANG==='zh'?G[i].en:'')+'</small></span></td>'
+    trows.push('<tr><td><span class="gemcell">'+dotHtml(i)+' '+gemName(i)+'</span></td>'
       +'<td class="num">'+counts[i]+'</td><td>'+ret+'</td></tr>');
   }
   trows.push('</tbody></table>');
@@ -2590,24 +2614,18 @@ function resetAll(){
 function closePicker(){
   S.picker=null;
   S.pickQ='';
-  S.pickClass='';
   renderPicker();
 }
 function openSlot(kind,i){
   if(kind==='main'||kind==='off'){
     if(kind==='off'&&!offEnabled())return;
-    S.picker={type:'rune',side:kind,idx:i};
+    openPicker({type:'rune',side:kind,idx:i});
   }else if(kind.indexOf('t-')===0){
-    S.picker={type:'trait',group:kind.slice(2),idx:i};
+    openPicker({type:'trait',group:kind.slice(2),idx:i});
   }else if(kind==='core'){
     if(i>=coreSlotsMax())return;
-    S.picker={type:'core',idx:i};
-  }else return;
-  S.pickQ='';
-  S.pickClass='';
-  renderPicker();
-  const inp=document.getElementById('pickSearch');
-  if(inp&&inp.focus)inp.focus();
+    openPicker({type:'core',idx:i});
+  }
 }
 function rmSlot(kind,i){
   if(kind==='main')S.rm[i]=null;
@@ -2620,10 +2638,10 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='picker'){closePicker();return;}
   /* 预设横幅：点击打开配装列表 */
   if(ev.target&&ev.target.closest&&ev.target.closest('.preset-banner')){
-    S.presetOpen=true;S.picker=null;render();
+    S.presetOpen=true;S.picker=null;S.presetQ='';render();
     return;
   }
-  if(ev.target&&ev.target.id==='presets'){S.presetOpen=false;render();return;}
+  if(ev.target&&ev.target.id==='presets'){S.presetOpen=false;S.presetQ='';render();return;}
   if(ev.target&&ev.target.id==='saveDlg'){S.saveDlg=null;render();return;}
   if(ev.target&&ev.target.id==='aiCfg'){S.aiCfgOpen=false;S.aiCfg=null;render();return;}
   if(ev.target&&ev.target.id==='aiDlg'){S.aiDlg=null;render();return;}
@@ -2639,9 +2657,8 @@ document.addEventListener('click',function(ev){
   const el=ev.target.closest('[data-act]');
   if(!el)return;
   const act=el.dataset.act;
-  if(act==='openPresets'){S.presetOpen=true;S.picker=null;render();return;}
-  else if(act==='closePresets'){S.presetOpen=false;render();return;}
-  else if(act==='presetTab'){S.presetTab=(el.dataset.v==='builtin')?'builtin':'user';render();return;}
+  if(act==='openPresets'){S.presetOpen=true;S.picker=null;S.presetQ='';render();return;}
+  else if(act==='closePresets'){S.presetOpen=false;S.presetQ='';render();return;}
   else if(act==='saveCurPreset'){openSaveDlg();return;}
   else if(act==='forkPreset'){forkPreset();return;}
   else if(act==='metaPreset'){openMetaDlg(el.dataset.id);return;}
@@ -2655,13 +2672,7 @@ document.addEventListener('click',function(ev){
   else if(act==='aiRegen'){openAIReview();return;}
   else if(act==='closeAIDlg'){S.aiDlg=null;render();return;}
   else if(act==='pickGear'){S.sel=el.dataset.k;render();return;}
-  else if(act==='openArmor'){
-    S.picker={type:'armor'};S.pickQ='';
-    renderPicker();
-    var inpA=document.getElementById('pickSearch');
-    if(inpA&&inpA.focus)inpA.focus();
-    return;
-  }
+  else if(act==='openArmor'){openPicker({type:'armor'});return;}
   else if(act==='pickArmor'){
     if(S.picker&&S.picker.type==='armor'){
       S.gear[S.sel]=el.dataset.n;
@@ -2713,7 +2724,6 @@ document.addEventListener('click',function(ev){
     render();
     return;
   }
-  else if(act==='clearSlot'){S.slots[S.sel].gems=S.slots[S.sel].gems.map(function(){return null;});}
   else if(act==='rmGem'){S.slots[S.sel].gems[+el.dataset.i]=null;}
   else if(act==='closeFlash'){S.flash=null;}
   else if(act==='pickWeapon'){
@@ -2729,13 +2739,7 @@ document.addEventListener('click',function(ev){
     }
     S.picker=null;S.pickQ='';
   }
-  else if(act==='openWeaponItem'){
-    S.picker={type:'weaponItem'};S.pickQ='';
-    renderPicker();
-    var inpWI=document.getElementById('pickSearch');
-    if(inpWI&&inpWI.focus)inpWI.focus();
-    return;
-  }
+  else if(act==='openWeaponItem'){openPicker({type:'weaponItem'});return;}
   else if(act==='pickWeaponItem'){
     const w=WEAPON_ITEM_BY_EN[el.dataset.n];
     if(w){
@@ -2753,13 +2757,7 @@ document.addEventListener('click',function(ev){
     return;
   }
   else if(act==='clearWeaponItem'){S.gear.weapon=null;render();return;}
-  else if(act==='openOffItem'){
-    S.picker={type:'offhandItem'};S.pickQ='';
-    renderPicker();
-    var inpOI=document.getElementById('pickSearch');
-    if(inpOI&&inpOI.focus)inpOI.focus();
-    return;
-  }
+  else if(act==='openOffItem'){openPicker({type:'offhandItem'});return;}
   else if(act==='pickOffItem'){
     {
       const n=el.dataset.n, sh=SHIELD_ITEM_BY_EN[n], trk=TRINKET_ITEM_BY_EN[n];
@@ -2785,13 +2783,7 @@ document.addEventListener('click',function(ev){
   else if(act==='shareDownload'){shareDownloadImg();return;}
   else if(act==='shareOpenBili'){window.open('https://t.bilibili.com/','_blank');return;}
   else if(act==='openPR'){submitPR();return;}
-  else if(act==='openRing'){
-    S.picker={type:'ring',idx:+el.dataset.i};S.pickQ='';
-    renderPicker();
-    var inpR=document.getElementById('pickSearch');
-    if(inpR&&inpR.focus)inpR.focus();
-    return;
-  }
+  else if(act==='openRing'){openPicker({type:'ring',idx:+el.dataset.i});return;}
   else if(act==='pickRing'){
     if(S.picker&&S.picker.type==='ring'){
       S.rings[S.picker.idx]=el.dataset.n;
@@ -2812,42 +2804,20 @@ document.addEventListener('click',function(ev){
       S.picker=null;S.pickQ='';
     }
   }
-  else if(act==='pickClsChip'){
-    S.pickClass=el.dataset.c;
-    renderPicker();
-    var inp0=document.getElementById('pickSearch');
-    if(inp0&&inp0.focus)inp0.focus();
-    return;
-  }
   else if(act==='pickOff'){
     if(el.disabled)return;
     S.offW=el.dataset.ow;S.ro=[null,null];S.picker=null;S.pickQ='';
     syncOffCap();
   }
-  else if(act==='openAffix'){
-    S.picker={type:'affix',slot:S.sel};
-    S.pickQ='';
-    renderPicker();
-    var inpAX=document.getElementById('pickSearch');
-    if(inpAX&&inpAX.focus)inpAX.focus();
-    return;
-  }
+  else if(act==='openAffix'){openPicker({type:'affix',slot:S.sel});return;}
   else if(act==='addEnch'){
     if(!enchCanAdd(S.sel))return;
     const v=enchShape(S.sel);
-    S.picker={type:'ench',slot:S.sel,idx:v.n.length,purple:false};
-    S.pickQ='';
-    renderPicker();
-    var inpE3=document.getElementById('pickSearch');
-    if(inpE3&&inpE3.focus)inpE3.focus();
+    openPicker({type:'ench',slot:S.sel,idx:v.n.length,purple:false});
     return;
   }
   else if(act==='openEnch'){
-    S.picker={type:'ench',slot:S.sel,kind:el.dataset.kind||'n',idx:+el.dataset.i,purple:el.dataset.p==='1'};
-    S.pickQ='';
-    renderPicker();
-    var inpE2=document.getElementById('pickSearch');
-    if(inpE2&&inpE2.focus)inpE2.focus();
+    openPicker({type:'ench',slot:S.sel,kind:el.dataset.kind||'n',idx:+el.dataset.i,purple:el.dataset.p==='1'});
     return;
   }
   else if(act==='rmEnch'){
@@ -2871,11 +2841,7 @@ document.addEventListener('click',function(ev){
     return;
   }
   else if(act==='openFrev'){
-    S.picker={type:'frev',slot:S.sel,pair:+el.dataset.pair,stage:'effect',k:null,sort:'default'};
-    S.pickQ='';
-    renderPicker();
-    var inpF=document.getElementById('pickSearch');
-    if(inpF&&inpF.focus)inpF.focus();
+    openPicker({type:'frev',slot:S.sel,pair:+el.dataset.pair,stage:'effect',k:null});
     return;
   }
   else if(act==='pickFrevEffect'){
@@ -2912,14 +2878,7 @@ document.addEventListener('click',function(ev){
     }
     return;
   }
-  else if(act==='openGem'){
-    S.picker={type:'gem',idx:+el.dataset.i};
-    S.pickQ='';
-    renderPicker();
-    var inpG=document.getElementById('pickSearch');
-    if(inpG&&inpG.focus)inpG.focus();
-    return;
-  }
+  else if(act==='openGem'){openPicker({type:'gem',idx:+el.dataset.i});return;}
   else if(act==='pickGem'){
     if(S.picker&&S.picker.type==='gem'){
       const g=+el.dataset.g, slot=S.slots[S.sel], old=slot.gems[S.picker.idx];
@@ -2945,19 +2904,6 @@ document.addEventListener('click',function(ev){
     return;
   }
   else if(act==='closePicker'){closePicker();return;}
-  else if(act==='clearPick'){
-    if(S.picker){
-      if(S.picker.type==='rune'){if(S.picker.side==='main')S.rm[S.picker.idx]=null;else S.ro[S.picker.idx]=null;}
-      else if(S.picker.type==='trait')S.ts[S.picker.group][S.picker.idx]=null;
-      else if(S.picker.type==='gem')S.slots[S.sel].gems[S.picker.idx]=null;
-      else if(S.picker.type==='armor')S.gear[S.sel]=null;
-      else if(S.picker.type==='weaponItem')S.gear.weapon=null;
-      else if(S.picker.type==='offhandItem')S.gear.offhand=null;
-      else if(S.picker.type==='core')S.cores[S.picker.idx]=null;
-      closePicker();render();
-    }
-    return;
-  }
   else if(act==='pickRune'){
     if(S.picker&&S.picker.type==='rune'){
       if(S.picker.side==='main')S.rm[S.picker.idx]=el.dataset.id;else S.ro[S.picker.idx]=el.dataset.id;
@@ -2990,7 +2936,8 @@ document.addEventListener('click',function(ev){
 /* ==== 08c_kw_zh.js ==== */
 const KW={};
 function kw(id,pat,name,def,src){
-  KW[id]={id:id,pat:pat,zh:name,def:def,src:src||'通用'};
+  const strip=function(x){return String(x).replace(/\s*（[A-Za-z][^）]*）/g,'');};
+  KW[id]={id:id,pat:pat,zh:strip(name),def:strip(def),src:src||'通用'};
 }
 kw('infusion-bleed',['流血灌注'],'流血灌注','灌注：把武器物理伤害整体转为流血伤害。流血归类为物理（非元素），持续伤害移动中的敌人。','Elements');
 kw('infusion-plague',['瘟疫灌注'],'瘟疫灌注','灌注：把武器物理伤害整体转为瘟疫伤害；瘟疫积累满后使目标感染（Infection）。','Elements');
@@ -4026,7 +3973,7 @@ function runeSlotHtml(side,i){
   if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-empty">'+(side==='main'?t('slotEmptyRune'):t('slotEmptyOff'))+'</span></button>';
   return '<div class="bind-slot filled" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'">'
     +'<button type="button" class="bs-main" data-act="openSlot" data-kind="'+side+'" data-i="'+i+'"><span class="bs-line"><span class="bs-name">'+abilityIconHtml(id)+'<span>'+escHtml(abName(id))+'</span></span><span class="bs-sub">'+escHtml(abLabel(id)+(ABILITY[id].cost?' · '+skillCostTxt(ABILITY[id].cost):''))+'</span></span><span class="bs-desc">'+hl(abDesc(id))+'</span></button>'
-    +'<button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="'+side+'" data-i="'+i+'">'+t('removeGem')+'</button>'
+    +'<button type="button" class="slot-rm" data-act="rmSlot" data-kind="'+side+'" data-i="'+i+'" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
     +'</div>';
 }
 
@@ -4036,8 +3983,8 @@ function traitSlotHtml(grp,i){
   const p=parseTrait(id), ci=p[0], ti=p[1], tr=CLASSES[ci]&&CLASSES[ci].traits[ti];
   if(!tr)return '';
   return '<div class="trait-slot filled" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'">'
-    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="bs-line"><span class="bs-name">'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></span><span class="bs-sub">'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</span></span><span class="bs-desc">'+hl(traitDesc(ci,ti))+'</span></button>'
-    +'<button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="t-'+grp+'" data-i="'+i+'">'+t('removeGem')+'</button>'
+    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="t-'+grp+'" data-i="'+i+'"><span class="bs-line"><span class="bs-name">'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></span><span class="bs-sub">'+escHtml(clsName(CLASSES[ci])+' · '+tr.tier+' 阶 · '+catName(tr.cat))+'</span></span><span class="bs-desc">'+hl(traitDesc(ci,ti))+'</span></button>'
+    +'<button type="button" class="slot-rm" data-act="rmSlot" data-kind="t-'+grp+'" data-i="'+i+'" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
     +'</div>';
 }
 
@@ -4102,7 +4049,7 @@ function summaryHtml(){
       if(!tr)return;
       const d=traitDesc(ci,ti);
       const gtag=(g==='utl'||g==='asc')?t('grp_uti'):t('grp_'+g);
-      traitRows.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+gtag+'</span>'+clsIconHtml(ci)+'<b>'+escHtml(traitName(ci,ti))+'</b><small>'+escHtml(clsName(CLASSES[ci])+' · T'+tr.tier+' · '+catName(tr.cat))+'</small></div><p class="si-desc">'+hl(d)+'</p></div>');
+      traitRows.push('<div class="sum-item"><div class="si-head"><span class="si-tag">'+gtag+'</span>'+clsIconHtml(ci)+'<b>'+escHtml(traitName(ci,ti))+'</b><small>'+escHtml(clsName(CLASSES[ci])+' · '+tr.tier+' 阶 · '+catName(tr.cat))+'</small></div><p class="si-desc">'+hl(d)+'</p></div>');
     });
   });
   out.push('<div class="sum-block"><div class="sb-title">'+t('sumTraits')+' <span class="badge">'+traitRows.length+'/'+TRAIT_TOTAL+'</span></div>');
@@ -4114,6 +4061,76 @@ function summaryHtml(){
 }
 
 /* ==== 08i3_picker.js ==== */
+/* 统一搜索：全角/半角归一、多关键词 AND、去标点紧凑匹配；界面仅保留搜索框 */
+function searchTerms(q){
+  const n=String(q==null?'':q).toLowerCase()
+    .replace(/[\uFF01-\uFF5E]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+    .replace(/\u3000/g,' ');
+  return n.split(/[\s,，、;；/|+]+/).filter(function(w){return w.length>0;});
+}
+function _searchCompact(s){
+  return String(s).replace(/[\s,，、;；/|+·\-_.:：()（）\[\]【】{}%％「」『』《》'"“”‘’]/g,'');
+}
+function hayText(parts){
+  const raw=parts.filter(function(x){return x!=null&&x!=='';}).map(function(x){return String(x).toLowerCase();}).join(' ');
+  return raw+'\u0001'+_searchCompact(raw);
+}
+function searchMatch(hay,q){
+  const terms=searchTerms(q);
+  if(!terms.length)return true;
+  const h=String(hay==null?'':hay), i=h.indexOf('\u0001');
+  const raw=i>=0?h.slice(0,i):h, compact=i>=0?h.slice(i+1):_searchCompact(h);
+  return terms.every(function(w){
+    if(raw.indexOf(w)>=0)return true;
+    const cw=_searchCompact(w);
+    return !!cw&&compact.indexOf(cw)>=0;
+  });
+}
+function searchHitHtml(text,q){
+  const str=String(text==null?'':text);
+  const terms=searchTerms(q).slice().sort(function(a,b){return b.length-a.length;});
+  if(!terms.length||!str)return escHtml(str);
+  const low=str.toLowerCase();
+  let out='',i=0;
+  while(i<str.length){
+    let best=-1,bl=0;
+    for(let k=0;k<terms.length;k++){
+      const w=terms[k]; if(!w)continue;
+      const p=low.indexOf(w,i);
+      if(p>=0&&(best<0||p<best||(p===best&&w.length>bl))){best=p;bl=w.length;}
+    }
+    if(best<0)break;
+    out+=escHtml(str.slice(i,best))+'<mark class="s-hit">'+escHtml(str.slice(best,best+bl))+'</mark>';
+    i=best+bl;
+  }
+  return out+escHtml(str.slice(i));
+}
+function pickDescHtml(text,q){
+  return String(q||'').trim()?searchHitHtml(text,q):hl(text);
+}
+function pickEmptyHtml(q){
+  const k=String(q||'').trim();
+  return '<p class="empty" style="padding:12px">'+(k?escHtml(t('pickerEmptyQ',{q:k})):escHtml(t('pickerEmpty')))+'</p>';
+}
+function updatePickCount(box){
+  const cnt=document.getElementById('pickCount');
+  if(!cnt)return;
+  cnt.textContent=t('pickCount',{n:box?box.querySelectorAll('.pick-row').length:0});
+}
+function scrollPickList(box,q){
+  if(!box)return;
+  if(String(q||'').trim()){box.scrollTop=0;return;}
+  const curEl=box.querySelector('.pick-row.on');
+  if(curEl){
+    const br=box.getBoundingClientRect(), er=curEl.getBoundingClientRect();
+    const want=(er.top-br.top)+box.scrollTop-(box.clientHeight-curEl.offsetHeight)/2;
+    box.scrollTop=Math.max(0,want);
+  }
+}
+function pickerSearchHtml(q){
+  return '<input class="search" id="pickSearch" type="search" placeholder="'+escAttr(t('pickerSearch'))+'" value="'+escAttr(q||'')+'" aria-label="'+escAttr(t('pickerSearch'))+'"><span class="pick-count" id="pickCount"></span>';
+}
+
 function pickerSlotId(pk){
   if(pk.type==='rune')return (pk.side==='main'?S.rm:S.ro)[pk.idx];
   if(pk.type==='trait')return S.ts[pk.group][pk.idx];
@@ -4122,6 +4139,13 @@ function pickerSlotId(pk){
   if(pk.type==='weaponItem')return S.gear.weapon;
   if(pk.type==='offhandItem')return S.gear.offhand;
   return null;
+}
+function openPicker(pk){
+  S.picker=pk;
+  S.pickQ='';
+  renderPicker();
+  const inp=document.getElementById('pickSearch');
+  if(inp&&inp.focus)inp.focus();
 }
 function renderPicker(){
   const ov=document.getElementById('picker');
@@ -4148,25 +4172,10 @@ function renderPicker(){
   out.push('<div class="picker-tools">');
   if(pairStage){
     out.push('<button type="button" class="btn sm" data-act="frevBack">'+t('frevBack')+'</button>');
+  }
+  out.push(pickerSearchHtml(S.pickQ));
+  if(pairStage){
     out.push('<span class="frev-curve">'+(E[pk.k].flag?'⚠ ':'')+escHtml(E[pk.k].value||E[pk.k].curve)+'</span>');
-  }else{
-    out.push('<input class="search" id="pickSearch" type="search" placeholder="'+t(isF?'frevSearch':'pickerSearch')+'" value="'+escAttr(S.pickQ)+'" aria-label="'+t(isF?'frevSearch':'pickerSearch')+'">');
-    if(isF){
-      out.push('<label class="inline">'+t('sortLabel')+' <select class="sel pick-sort" id="pickSort">');
-      ['default','trigger','outcome'].forEach(function(x){
-        out.push('<option value="'+x+'"'+((pk.sort||'default')===x?' selected':'')+'>'+t('sort_'+x)+'</option>');
-      });
-      out.push('</select></label>');
-    }
-    if(isT){
-      out.push('<div class="pick-cls-bar" role="tablist" aria-label="'+t('pickerClassFilter')+'">');
-      out.push('<button type="button" class="cls-chip'+(S.pickClass===''?' on':'')+'" data-act="pickClsChip" data-c="">'+t('allClasses')+'</button>');
-      CLASSES.forEach(function(c,i){
-        out.push('<button type="button" class="cls-chip'+(String(S.pickClass)===String(i)?' on':'')+'" data-act="pickClsChip" data-c="'+i+'">'+clsIconHtml(i)+'<span>'+escHtml(clsName(c))+'</span></button>');
-      });
-      out.push('</div>');
-    }
-    if(pk.type==='gem'?!!S.slots[S.sel].gems[pk.idx]:pickerSlotId(pk))out.push('<button type="button" class="btn sm" data-act="clearPick">'+t('pickerClear')+'</button>');
   }
   out.push('</div>');
   if(isR){
@@ -4179,63 +4188,36 @@ function renderPicker(){
   updatePickerList();
 }
 
-function frevSortCmp(sort){
-  return function(a,b){
-    if(sort==='trigger'){
-      if(TRIG_IDX[a]!==TRIG_IDX[b])return TRIG_IDX[a]-TRIG_IDX[b];
-      if(OUT_IDX[a]!==OUT_IDX[b])return OUT_IDX[a]-OUT_IDX[b];
-      return a-b;
-    }
-    if(sort==='outcome'){
-      if(OUT_IDX[a]!==OUT_IDX[b])return OUT_IDX[a]-OUT_IDX[b];
-      if(TRIG_IDX[a]!==TRIG_IDX[b])return TRIG_IDX[a]-TRIG_IDX[b];
-      return a-b;
-    }
-    return a-b;
-  };
-}
-
-function frevEffectList(out,hit){
-  const sort=S.picker.sort||'default';
+function frevEffectList(out,hit,q){
+  const qtrim=String(q||'').trim();
+  const sh=function(x){return searchHitHtml(x,q);};
   const ks=Array.from(effPairs.keys()).filter(function(k){
     const e=E[k];
-    let hay=[e.title,e.value||'',e.curve,e.note||'',e.code||''].join(' ').toLowerCase();
-    (effPairs.get(k)||[]).forEach(function(pr){
-      hay+=' '+G[pr[0]].name.toLowerCase()+' '+G[pr[0]].en.toLowerCase()+' '+G[pr[1]].name.toLowerCase()+' '+G[pr[1]].en.toLowerCase();
-    });
+    const hay=hayText([e.title,e.value||'',e.curve,e.note||'',e.code||'',e.stat||'',
+      t('trig'+TRIG_IDX[k]),t('out'+OUT_IDX[k]),
+      (effPairs.get(k)||[]).map(function(pr){return G[pr[0]].name+' '+G[pr[0]].en+' '+G[pr[1]].name+' '+G[pr[1]].en;}).join(' ')]);
     return hit(hay);
-  }).sort(frevSortCmp(sort));
-  if(!ks.length){out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');return;}
-  const byTrig=(sort==='trigger'), byOut=(sort==='outcome');
-  let lastGroup=null;
+  }).sort(function(a,b){return a-b;});
+  if(!ks.length){out.push(pickEmptyHtml(qtrim));return;}
   ks.forEach(function(k){
-    let gk=null,glabel='';
-    if(byTrig){gk='t'+TRIG_IDX[k];glabel=t('grpTrigger')+' · '+t('trig'+TRIG_IDX[k]);}
-    else if(byOut){gk='o'+OUT_IDX[k];glabel=t('grpOutcome')+' · '+t('out'+OUT_IDX[k]);}
-    if(gk!==null&&gk!==lastGroup){
-      let n=0;
-      ks.forEach(function(x){
-        if(byTrig?(TRIG_IDX[x]===TRIG_IDX[k]):(OUT_IDX[x]===OUT_IDX[k]))n++;
-      });
-      out.push('<div class="pick-group">'+glabel+' <span class="badge">'+n+'</span></div>');
-      lastGroup=gk;
-    }
     const e=E[k], pc=(effPairs.get(k)||[]).length;
-    let tag='';
-    if(byTrig)tag='<span class="pr-tag">'+t('out'+OUT_IDX[k])+'</span>';
-    else if(byOut)tag='<span class="pr-tag">'+t('trig'+TRIG_IDX[k])+'</span>';
     out.push('<button type="button" class="pick-row frev-fx" data-act="pickFrevEffect" data-k="'+k+'">'
-      +'<span class="pr-top"><b>'+(e.flag?'⚠ ':'')+hl(e.title)+'</b><span class="pr-tags">'+tag+'<span class="pr-tag gold">'+t('frevPairsN',{n:pc})+'</span></span></span>'
+      +'<span class="pr-top"><b>'+(e.flag?'⚠ ':'')+sh(e.title)+'</b><span class="pr-tags"><span class="pr-tag gold">'+t('frevPairsN',{n:pc})+'</span></span></span>'
       +'<span class="pr-desc">'+escHtml(e.value||e.curve)+'</span></button>');
   });
 }
 
-function frevPairList(out,pk){
-  const sl=S.slots[pk.slot], k=pk.k, pairs=effPairs.get(k)||[];
+function frevPairList(out,pk,hit,q){
+  const sl=S.slots[pk.slot], k=pk.k, qtrim=String(q||'').trim();
+  const sh=function(x){return searchHitHtml(x,q);};
   const tA=sl.gems[pk.pair]?sl.gems[pk.pair].tier:0;
   const tB=sl.gems[pk.pair+1]?sl.gems[pk.pair+1].tier:0;
-  if(!pairs.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
   const otherG=sl.gems.filter(function(gg,i){return i!==pk.pair&&i!==pk.pair+1&&gg;}).map(function(gg){return gg.gem;});
+  const pairs=(effPairs.get(k)||[]).filter(function(pr){
+    const a=pr[0],b=pr[1];
+    return hit(hayText([gemName(a),G[a].en,G[a].name,gemName(b),G[b].en,G[b].name,E[k].title,E[k].value||'',t('frevTitlePair')]));
+  });
+  if(!pairs.length){out.push(pickEmptyHtml(qtrim));}
   pairs.forEach(function(pr){
     const a=pr[0],b=pr[1];
     const la=gemLv(a,tA), lb=gemLv(b,tB), lv=Math.floor((la+lb)/2);
@@ -4244,44 +4226,45 @@ function frevPairList(out,pk){
     const dup=(otherG.indexOf(a)>=0||otherG.indexOf(b)>=0);
     const ps=fusionParts(a,b,lv,Q);
     out.push('<button type="button" class="pick-row frev-pair'+(isCur?' on':'')+(dup?' used':'')+'" data-act="pickFrevPair" data-a="'+a+'" data-b="'+b+'"'+(dup?' disabled':'')+'>'
-      +'<span class="pr-top"><b>'+dotHtml(a)+'<span>'+escHtml(gemName(a))+'</span><small class="gfx">['+escHtml(gemShortLabel(a,la))+']</small> ＋ '+dotHtml(b)+'<span>'+escHtml(gemName(b))+'</span><small class="gfx">['+escHtml(gemShortLabel(b,lb))+']</small></b>'
-      +'<span class="pr-tags"><span class="pr-tag">Lv.'+lv+'</span>'+(isCur?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+(dup?'<span class="pr-tag warn">'+t('gemDupTag')+'</span>':'')+'</span></span>'
+      +'<span class="pr-top"><b>'+dotHtml(a)+'<span>'+sh(gemName(a))+'</span><small class="gfx">['+escHtml(gemShortLabel(a,la))+']</small> ＋ '+dotHtml(b)+'<span>'+sh(gemName(b))+'</span><small class="gfx">['+escHtml(gemShortLabel(b,lb))+']</small></b>'
+      +'<span class="pr-tags"><span class="pr-tag">'+lv+' 级</span>'+(isCur?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+(dup?'<span class="pr-tag warn">'+t('gemDupTag')+'</span>':'')+'</span></span>'
       +'<span class="pr-desc frev-val">'+valSpans({k:k,parts:ps})+'</span>'
       +(isGranitePair(a,b,k)?'<span class="pr-desc warn">※ '+t('revGranite')+'</span>':'')
       +'</button>');
   });
-  out.push('<p class="rev-pick-note">'+t('frevPairsNote')+'</p>');
+  if(pairs.length)out.push('<p class="rev-pick-note">'+t('frevPairsNote')+'</p>');
 }
 
 function updatePickerList(){
   const box=document.getElementById('pickList');
   if(!box||!S.picker)return;
-  const pk=S.picker, q=S.pickQ.trim().toLowerCase(), cur=pickerSlotId(pk);
+  const pk=S.picker, q=S.pickQ||'', qtrim=String(q).trim(), cur=pickerSlotId(pk);
+  const hit=function(hay){return searchMatch(hay,q);};
+  const sh=function(x){return qtrim?searchHitHtml(x,q):escHtml(String(x==null?'':x));};
   const out=[];
-  const hit=function(hay){return !q||q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});};
   if(pk.type==='gem'){
     const curG=S.slots[S.sel].gems[pk.idx];
     const tier=curG?curG.tier:0;
     const ids=G.map(function(_,i){return i;}).filter(function(g){
       const e=E[g];
-      return hit([gemName(g),G[g].en,gemShortLabel(g,gemLv(g,tier)),e.title].join(' ').toLowerCase());
+      return hit(hayText([gemName(g),G[g].en,G[g].name,gemShortLabel(g,gemLv(g,tier)),e.title,e.value,e.note,e.code,e.stat]));
     });
-    if(!ids.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!ids.length)out.push(pickEmptyHtml(qtrim));
     ids.forEach(function(g){
       const on=!!(curG&&curG.gem===g);
       const dup=!on&&gemDupOnItem(S.sel,g,pk.idx);
       out.push('<button type="button" class="pick-row gem-pick'+(on?' on':'')+(dup?' used':'')+'" data-act="pickGem" data-g="'+g+'"'+(dup?' disabled':'')+'>'
-        +'<span class="pr-top"><b>'+dotHtml(g)+'<span>'+escHtml(gemName(g))+'</span></b><span class="pr-tags"><span class="pr-tag">['+escHtml(gemShortLabel(g,gemLv(g,tier)))+']</span>'
+        +'<span class="pr-top"><b>'+dotHtml(g)+'<span>'+sh(gemName(g))+'</span></b><span class="pr-tags"><span class="pr-tag">['+escHtml(gemShortLabel(g,gemLv(g,tier)))+']</span>'
         +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')
         +(dup?'<span class="pr-tag warn">'+t('gemDupTag')+'</span>':'')+'</span></span>'
-        +'<span class="pr-desc">'+hl(E[g].title)+'</span></button>');
+        +'<span class="pr-desc">'+sh(E[g].title)+'</span></button>');
     });
   }else if(pk.type==='armor'){
     const ch=ARMOR_SLOT_CH[S.sel], curN=S.gear[S.sel];
     const pool=ARMORS.filter(function(a){
-      return a.s===ch&&hit((a.zh+' '+a.n+' '+armorMatName(a.m)).toLowerCase());
+      return a.s===ch&&hit(hayText([a.zh,a.n,armorMatName(a.m),a.set||'',(a.fx||[]).join(' '),itemBrief(a)]));
     });
-    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!pool.length)out.push(pickEmptyHtml(qtrim));
     ['p','m','l','c'].forEach(function(m){
       const grp=pool.filter(function(a){return a.m===m;});
       if(!grp.length)return;
@@ -4289,22 +4272,22 @@ function updatePickerList(){
       grp.forEach(function(a){
         const on=curN===a.n;
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickArmor" data-n="'+escAttr(a.n)+'">'
-          +'<span class="pr-top"><b><span>'+escHtml(itemZh(a))+'</span></b><span class="pr-tags">'
+          +'<span class="pr-top"><b><span>'+sh(itemZh(a))+'</span></b><span class="pr-tags">'
           +'<span class="pr-tag">'+escHtml(armorMatName(a.m))+'</span>'
           +(a.set?'<span class="pr-tag gold">'+escHtml(a.set)+'</span>':'')
           +((a.fx||[]).map(function(x){return '<span class="pr-tag">'+escHtml(x)+'</span>';}).join(''))
           +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
-          +'<span class="pr-desc">'+escHtml(itemBrief(a)+((a.fx&&a.fx.length)?' · 词条：'+a.fx.join(' + '):''))+'</span></button>');
+          +'<span class="pr-desc">'+sh(itemBrief(a)+((a.fx&&a.fx.length)?' · 词条：'+a.fx.join(' + '):''))+'</span></button>');
       });
     });
   }else if(pk.type==='weaponItem'){
     const curN=S.gear.weapon;
     const pool=WEAPONS_DB.filter(function(w){
       const cs=WEAPON_CLASSES[w.c]||[];
-      const clsTxt=cs.map(function(ci){return clsName(CLASSES[ci]);}).join(' ');
-      return hit((w.zh+' '+w.n+' '+wName(w.c)+' '+clsTxt).toLowerCase());
+      const clsTxt=cs.map(function(ci){return clsName(CLASSES[ci])+' '+CLASSES[ci].en;}).join(' ');
+      return hit(hayText([w.zh,w.n,wName(w.c),clsTxt,w.h?t('h2h'):t('h1h'),itemBrief(w)]));
     });
-    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!pool.length)out.push(pickEmptyHtml(qtrim));
     [1,0].forEach(function(hh){
       const grp=pool.filter(function(w){return w.h===hh;});
       if(!grp.length)return;
@@ -4313,83 +4296,88 @@ function updatePickerList(){
         const on=curN===w.n;
         const cs=WEAPON_CLASSES[w.c]||[];
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickWeaponItem" data-n="'+escAttr(w.n)+'">'
-          +'<span class="pr-top"><b>'+weaponIconHtml(w.c)+'<span>'+escHtml(itemZh(w))+'</span></b><span class="pr-tags">'
+          +'<span class="pr-top"><b>'+weaponIconHtml(w.c)+'<span>'+sh(itemZh(w))+'</span></b><span class="pr-tags">'
           +'<span class="pr-tag">'+escHtml(wName(w.c))+'</span>'
           +'<span class="pr-tag">'+(w.h?t('h2h'):t('h1h'))+'</span>'
           +(cs.length===1?'<span class="pr-tag gold">'+clsIconHtml(cs[0])+clsName(CLASSES[cs[0]])+'</span>':'')
           +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
-          +'<span class="pr-desc">'+escHtml(itemBrief(w))+'</span></button>');
+          +'<span class="pr-desc">'+sh(itemBrief(w))+'</span></button>');
       });
     });
   }else if(pk.type==='offhandItem'){
     const curN=S.gear.offhand;
-    const qHit=!S.pickQ.trim();
-    /* 过滤：盾牌按 名称/英文名/词条/盾种；其他副手按 名称/英文名/词条/种类（烟斗·箭袋·书册…） */
-    const shieldHit=function(s){return hit((s.zh+' '+s.n+' '+(s.b||'')).toLowerCase());};
-    const trkHit=function(x){return hit((x.zh+' '+x.n+' '+(x.b||'')+' '+t('trkK_'+(x.g||'trinket'))).toLowerCase());};
-    if(qHit||hit((t('offNone')+' offnone').toLowerCase())){
+    let any=false;
+    const noneHay=hayText([t('offNone'),'offnone','无副手','空']);
+    if(!qtrim||hit(noneHay)){
       const noneOn=!curN&&String(S.offW)==='';
       out.push('<button type="button" class="pick-row wp-row'+(noneOn?' on':'')+'" data-act="pickOffItem" data-n="">'
-        +'<span class="pr-top"><b>'+IC_SHIELD+'<span>'+t('offNone')+'</span></b></span></button>');
+        +'<span class="pr-top"><b>'+IC_SHIELD+'<span>'+sh(t('offNone'))+'</span></b></span></button>');
+      any=true;
     }
     [38,39,40].forEach(function(tid){
-      const gHit=hit(wName(tid).toLowerCase());
-      const grp=SHIELDS_DB.filter(function(s){return s.t===tid&&(gHit||shieldHit(s));});
+      const grp=SHIELDS_DB.filter(function(s){
+        return s.t===tid&&hit(hayText([s.zh,s.n,s.b||'',itemBrief(s),wName(tid),wAlt(tid)]));
+      });
       if(!grp.length)return;
+      any=true;
       out.push('<div class="pick-group">'+escHtml(wName(tid))+' <span class="badge">'+grp.length+'</span></div>');
       grp.forEach(function(s){
         const on=curN===s.n;
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickOffItem" data-n="'+escAttr(s.n)+'">'
-          +'<span class="pr-top"><b>'+weaponIconHtml(tid)+'<span>'+escHtml(itemZh(s))+'</span></b><span class="pr-tags">'
+          +'<span class="pr-top"><b>'+weaponIconHtml(tid)+'<span>'+sh(itemZh(s))+'</span></b><span class="pr-tags">'
           +'<span class="pr-tag">'+escHtml(wName(tid))+'</span>'
           +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
-          +'<span class="pr-desc">'+escHtml(itemBrief(s))+'</span></button>');
+          +'<span class="pr-desc">'+sh(itemBrief(s))+'</span></button>');
       });
     });
-    const trk=TRINKETS_DB.filter(trkHit);
+    const trk=TRINKETS_DB.filter(function(x){
+      return hit(hayText([x.zh,x.n,x.b||'',itemBrief(x),t('trkK_'+(x.g||'trinket')),t('trkTag'),t('trkGroup')]));
+    });
     if(trk.length){
+      any=true;
       out.push('<div class="pick-group">'+t('trkGroup')+' <span class="badge">'+trk.length+'</span></div>');
       trk.forEach(function(x){
         const on=curN===x.n;
         out.push('<button type="button" class="pick-row'+(on?' on':'')+'" data-act="pickOffItem" data-n="'+escAttr(x.n)+'">'
-          +'<span class="pr-top"><b><span>'+escHtml(itemZh(x))+'</span></b><span class="pr-tags">'
+          +'<span class="pr-top"><b><span>'+sh(itemZh(x))+'</span></b><span class="pr-tags">'
           +'<span class="pr-tag">'+t('trkTag')+'</span>'
           +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
-          +'<span class="pr-desc">'+escHtml(itemBrief(x)||x.n+' · '+t('trkNote'))+'</span></button>');
+          +'<span class="pr-desc">'+sh(itemBrief(x)||x.n+' · '+t('trkNote'))+'</span></button>');
       });
     }
-    if(!out.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!any)out.push(pickEmptyHtml(qtrim));
   }else if(pk.type==='ring'){
     const pool=RINGS_DB.filter(function(r){
-      return hit((r.zh+' '+r.n).toLowerCase());
+      const worn=S.rings.indexOf(r.n);
+      return hit(hayText([r.zh,r.n,itemBrief(r),r.u?t('ringUnique'):'',worn>=0?t('ringWorn'):'']));
     });
-    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!pool.length)out.push(pickEmptyHtml(qtrim));
     pool.forEach(function(r){
       const worn=S.rings.indexOf(r.n);
       const on=S.rings[pk.idx]===r.n;
       const used=worn>=0&&worn!==pk.idx;
       out.push('<button type="button" class="pick-row'+(on?' on':'')+(used?' used':'')+'" data-act="pickRing" data-n="'+escAttr(r.n)+'"'+(used?' disabled':'')+'>'
-        +'<span class="pr-top"><b><span>'+escHtml(itemZh(r))+'</span></b><span class="pr-tags">'
+        +'<span class="pr-top"><b><span>'+sh(itemZh(r))+'</span></b><span class="pr-tags">'
         +(r.u?'<span class="pr-tag gold">'+t('ringUnique')+'</span>':'')
         +(used?'<span class="pr-tag cur">'+t('ringWorn')+'</span>':'')
         +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
-        +'<span class="pr-desc">'+escHtml(itemBrief(r))+'</span></button>');
+        +'<span class="pr-desc">'+sh(itemBrief(r))+'</span></button>');
     });
     if(pool.length)out.push('<p class="rev-pick-note">'+t('ringNote')+'</p>');
   }else if(pk.type==='affix'){
     const bit=affixBitsFor(pk.slot);
     const pool=AFFIX_DB.filter(function(a){
-      return (a[3]&bit)&&hit((a[1]+' '+a[2]+' '+a[8]).toLowerCase());
+      return (a[3]&bit)&&hit(hayText([a[1],a[2],a[8],a[6]]));
     });
-    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!pool.length)out.push(pickEmptyHtml(qtrim));
     pool.forEach(function(a){
       const rng=a[6];
-      const zh=(a[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':'');
+      const seg=(a[1]||'').split('{0}');
+      const zh=sh(seg[0])+(seg.length>1?'<b class="gfx">['+escHtml(rng)+']</b>'+sh(seg.slice(1).join('{0}')):'');
       out.push('<div class="pick-row">'
         +'<span class="pr-top"><b>'+zh+'</b><span class="pr-tags">'
         +(a[7]?'<span class="pr-tag gold">'+t('affixFacet')+'</span>':'')
         +'<span class="pr-tag">'+escHtml(a[8])+'</span></span></span>'
-        +'<span class="pr-desc">'+escHtml(a[2])+'</span>'
         +'<span class="pr-tags">'
         +'<span class="pr-tag">'+t('affixDropLv',{n:a[4]==null?'—':a[4]})+'</span>'
         +'<span class="pr-tag">'+t('affixFreq',{p:a[5]==null?'—':a[5]})+'</span>'
@@ -4401,9 +4389,9 @@ function updatePickerList(){
     const pool=AFFIX_DB.filter(function(a){
       const purple=(a[9]===2);
       if(pk.purple!==purple)return false;
-      return (a[3]&bit)&&hit((a[1]+' '+a[2]).toLowerCase());
+      return (a[3]&bit)&&hit(hayText([a[1],a[2],a[8],a[6],pk.purple?t('enchPurple'):t('enchTitle'),t('enchSlotN',{n:pk.idx+1})]));
     });
-    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!pool.length)out.push(pickEmptyHtml(qtrim));
     const vE=enchShape(pk.slot);
     const usedPool=(pk.purple||pk.kind==='c')?(vE.c||[]):(vE.n||[]);
     const curE=usedPool[pk.idx];
@@ -4412,83 +4400,84 @@ function updatePickerList(){
       const used=usedPool.some(function(e,i){return i!==pk.idx&&e&&e.id===a[0];});
       const on=!used&&curId===a[0];
       const rng=a[6];
-      const zh=(a[1]||'').replace('{0}',rng?'<b class="gfx">['+escHtml(rng)+']</b>':'');
+      const seg=(a[1]||'').split('{0}');
+      const zh=sh(seg[0])+(seg.length>1?'<b class="gfx">['+escHtml(rng)+']</b>'+sh(seg.slice(1).join('{0}')):'');
       out.push('<button type="button" class="pick-row'+(on?' on':'')+(used?' used':'')+'" data-act="pickEnch" data-id="'+escAttr(a[0])+'"'+(used?' disabled':'')+'>'
         +'<span class="pr-top"><b>'+zh+'</b><span class="pr-tags">'
         +'<span class="pr-tag">'+escHtml(a[8])+'</span>'
         +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':(used?'<span class="pr-tag cur">'+t('alreadyPicked')+'</span>':''))+'</span></span>'
-        +'<span class="pr-desc">'+escHtml(a[2])+'</span></button>');
+        +'</button>');
     });
     if(pool.length)out.push('<p class="rev-pick-note">'+t('enchNote')+'</p>');
   }else if(pk.type==='core'){
     const pool=CORES_DB.filter(function(c){
-      return hit((c[2]+' '+c[1]+' '+c[4]).toLowerCase());
+      const worn=S.cores.indexOf(c[0]);
+      return hit(hayText([c[2],c[1],c[4],c[3],c[5]||'',c[6]?t('coreOff'):'',worn>=0?t('coreWorn'):'']));
     });
-    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!pool.length)out.push(pickEmptyHtml(qtrim));
     pool.forEach(function(c){
       const id=c[0], worn=S.cores.indexOf(id), on=S.cores[pk.idx]===id;
       const used=(worn>=0&&worn!==pk.idx);
       out.push('<button type="button" class="pick-row'+(on?' on':'')+(used?' used':'')+'" data-act="pickCore" data-id="'+id+'"'+((used||c[6])?' disabled':'')+'>'
-        +'<span class="pr-top"><b><span>'+escHtml(c[2])+'</span></b><span class="pr-tags">'
-        +'<span class="pr-tag">'+escHtml(c[1])+'</span>'
+        +'<span class="pr-top"><b><span>'+sh(c[2])+'</span></b><span class="pr-tags">'
         +'<span class="pr-tag gold">'+t('coreCapTag',{v:c[3]})+'</span>'
         +(c[6]?'<span class="pr-tag warn">'+t('coreOff')+'</span>':'')
         +(used?'<span class="pr-tag cur">'+t('coreWorn')+'</span>':'')
         +(on?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
-        +'<span class="pr-desc">'+hl(c[4])+'</span>'
+        +'<span class="pr-desc">'+pickDescHtml(c[4],q)+'</span>'
         +(c[5]?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('coreUnlock'))+'</b>'+escHtml(c[5])+'</span>':'')
         +'</button>');
     });
     if(pool.length)out.push('<p class="rev-pick-note">'+t('corePickNote')+'</p>');
   }else if(pk.type==='frev'){
-    if(pk.stage==='pairs'&&pk.k!=null)frevPairList(out,pk);
-    else frevEffectList(out,hit);
+    if(pk.stage==='pairs'&&pk.k!=null)frevPairList(out,pk,hit,q);
+    else frevEffectList(out,hit,q);
   }else if(pk.type==='rune'){
     const ids=runePickerPool(pk).filter(function(id){
       const a=ABILITY[id];
-      return hit([a.zh,a.en,a.descZh||'',a.desc||'',abLabel(id)].join(' ').toLowerCase());
+      const cs=(a.ci>=0&&CLASSES[a.ci])?clsName(CLASSES[a.ci])+' '+CLASSES[a.ci].en:'';
+      return hit(hayText([a.zh,a.en,a.descZh||'',a.desc||'',abLabel(id),cs,a.cost?skillCostTxt(a.cost):'',a.cost&&a.cost.t?t('cost'+(a.cost.t==='Focus'?'Focus':a.cost.t==='Stamina'?'Stamina':'Health')):'']));
     });
-    if(!ids.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!ids.length)out.push(pickEmptyHtml(qtrim));
     let lastCls=-2;
     ids.forEach(function(id){
       const a=ABILITY[id];
       if(a.cerim&&a.ci>=0&&a.ci!==lastCls){
-        out.push('<div class="pick-group">'+clsIconHtml(a.ci)+' '+clsName(CLASSES[a.ci])+' <small>'+clsAlt(CLASSES[a.ci])+'</small></div>');
+        out.push('<div class="pick-group">'+clsIconHtml(a.ci)+' '+clsName(CLASSES[a.ci])+'</div>');
         lastCls=a.ci;
       }
       const tag=a.cerim?('<span class="pr-tag gold">'+escHtml(abLabel(id))+'</span>'):('<span class="pr-tag">'+escHtml(abLabel(id))+'</span>')+skillCostTag(a.cost);
       out.push('<button type="button" class="pick-row'+(id===cur?' on':'')+'" data-act="pickRune" data-id="'+id+'">'
-        +'<span class="pr-top"><b>'+abilityIconHtml(id)+'<span>'+escHtml(abName(id))+'</span></b><span class="pr-tags">'+tag
+        +'<span class="pr-top"><b>'+abilityIconHtml(id)+'<span>'+sh(abName(id))+'</span></b><span class="pr-tags">'+tag
         +(id===cur?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':'')+'</span></span>'
         +'<span class="pr-desc">'+escHtml((a.cost?'['+skillCostTxt(a.cost)+'] ':'')+abDesc(id))+'</span></button>');
     });
   }else if(pk.type==='trait'){
     const used=activeTraitIds();
     const pool=traitPool(pk.group).filter(function(p){
-      if(S.pickClass!==''&&+S.pickClass!==p[0])return false;
       const tr=CLASSES[p[0]].traits[p[1]], c=CLASSES[p[0]];
-      return hit([tr.zh,tr.en,tr.descZh||'',tr.desc||'',c.zh,c.en].join(' ').toLowerCase());
+      return hit(hayText([tr.zh,tr.en,tr.descZh||'',tr.desc||'',c.zh,c.en,tr.tier+' 阶','T'+tr.tier,catName(tr.cat),tr.cat,tr.cost,tr.group||'']));
     });
-    if(!pool.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+    if(!pool.length)out.push(pickEmptyHtml(qtrim));
     let last=-1;
     pool.forEach(function(p){
       const ci=p[0], ti=p[1], tr=CLASSES[ci].traits[ti], id=traitId(ci,ti);
       const isCur=(id===cur);
       const isUsed=!isCur&&(used.indexOf(id)>=0);
-      if(ci!==last){out.push('<div class="pick-group">'+clsIconHtml(ci)+' '+clsName(CLASSES[ci])+' <small>'+clsAlt(CLASSES[ci])+'</small></div>');last=ci;}
+      if(ci!==last){out.push('<div class="pick-group">'+clsIconHtml(ci)+' '+clsName(CLASSES[ci])+'</div>');last=ci;}
       out.push('<button type="button" class="pick-row'+(isCur?' on':'')+(isUsed?' used':'')+'" data-act="pickTrait" data-id="'+id+'"'+(isUsed?' disabled':'')+'>'
-        +'<span class="pr-top"><b>'+clsIconHtml(ci)+'<span>'+escHtml(traitName(ci,ti))+'</span></b><span class="pr-tags">'
-        +'<span class="pr-tag">T'+tr.tier+'</span><span class="pr-tag">'+catName(tr.cat)+'</span><span class="pr-tag">'+t('costShort')+' '+tr.cost+'</span>'
+        +'<span class="pr-top"><b>'+clsIconHtml(ci)+'<span>'+sh(traitName(ci,ti))+'</span></b><span class="pr-tags">'
+        +'<span class="pr-tag">'+tr.tier+' 阶</span><span class="pr-tag">'+catName(tr.cat)+'</span><span class="pr-tag">'+t('costShort')+' '+tr.cost+'</span>'
         +(isCur?'<span class="pr-tag cur">'+t('pickerCur')+'</span>':(isUsed?'<span class="pr-tag cur">'+t('alreadyPicked')+'</span>':''))+'</span></span>'
-        +'<span class="pr-desc">'+escHtml(traitDesc(ci,ti))+'</span></button>');
+        +'<span class="pr-desc">'+pickDescHtml(traitDesc(ci,ti),q)+'</span></button>');
     });
   }else{
     if(pk.side==='main'){
       const ids=Object.keys(WEAPON_CLASSES).map(Number).filter(function(wid){
         const cs=(WEAPON_CLASSES[wid]||[]).map(function(ci){return clsName(CLASSES[ci])+' '+CLASSES[ci].en;}).join(' ');
-        return hit((wName(wid)+' '+wAlt(wid)+' '+cs).toLowerCase());
+        return hit(hayText([wName(wid),wAlt(wid),cs,isTwoH(wid)?t('h2h'):t('h1h')]));
       }).sort(function(a,b){return (isTwoH(a)?1:0)-(isTwoH(b)?1:0)||wName(a).localeCompare(wName(b),'zh');});
-      if(!ids.length)out.push('<p class="empty" style="padding:12px">'+t('pickerEmpty')+'</p>');
+      if(!ids.length)out.push(pickEmptyHtml(qtrim));
       let lastTwo=null;
       ids.forEach(function(wid){
         const two=isTwoH(wid);
@@ -4504,31 +4493,31 @@ function updatePickerList(){
         }
         out.push('<div class="pick-row wp-row'+(S.mainW===wid?' on':'')+'">'
           +'<button type="button" class="wp-pick" data-act="pickWeapon" data-w="'+wid+'">'
-          +'<b>'+weaponIconHtml(wid)+'<span>'+escHtml(wName(wid))+'</span></b>'
-          +'<small>'+escHtml(wAlt(wid))+' · '+(two?t('h2h'):t('h1h'))+'</small></button>'+clsPart+'</div>');
+          +'<b>'+weaponIconHtml(wid)+'<span>'+sh(wName(wid))+'</span></b>'
+          +'<small>'+(two?t('h2h'):t('h1h'))+'</small></button>'+clsPart+'</div>');
       });
     }else{
       const noneOn=String(S.offW)==='';
-      out.push('<button type="button" class="pick-row wp-row'+(noneOn?' on':'')+'" data-act="pickOff" data-ow="">'
-        +'<span class="pr-top"><b>'+IC_SHIELD+'<span>'+t('offNone')+'</span></b></span></button>');
+      let any=false;
+      if(!qtrim||hit(hayText([t('offNone'),'offnone','无副手','空']))){
+        out.push('<button type="button" class="pick-row wp-row'+(noneOn?' on':'')+'" data-act="pickOff" data-ow="">'
+          +'<span class="pr-top"><b>'+IC_SHIELD+'<span>'+sh(t('offNone'))+'</span></b></span></button>');
+        any=true;
+      }
       W_SHIELDS.forEach(function(wid){
         const n=RUNES.filter(function(r){return r.wids.indexOf(wid)>=0;}).length;
+        if(!hit(hayText([wName(wid),wAlt(wid),t('runesN',{n:n}),n?'':t('offNoRune')])))return;
+        any=true;
         out.push('<button type="button" class="pick-row wp-row'+(String(S.offW)===String(wid)?' on':'')+'" data-act="pickOff" data-ow="'+wid+'"'+(n?'':' disabled')+'>'
-          +'<span class="pr-top"><b>'+weaponIconHtml(wid)+'<span>'+escHtml(wName(wid))+'</span></b><span class="pr-tags"><span class="pr-tag">'+t('runesN',{n:n})+'</span></span></span>'
-          +'<span class="pr-desc">'+escHtml(wAlt(wid))+(n?'':' · '+t('offNoRune'))+'</span></button>');
+          +'<span class="pr-top"><b>'+weaponIconHtml(wid)+'<span>'+sh(wName(wid))+'</span></b><span class="pr-tags"><span class="pr-tag">'+t('runesN',{n:n})+'</span></span></span>'
+          +(n?'':'<span class="pr-desc">'+t('offNoRune')+'</span>')+'</button>');
       });
+      if(!any)out.push(pickEmptyHtml(qtrim));
     }
   }
   box.innerHTML=out.join('');
-  /* 打开 / 切换时默认滚动到当前已选项（搜索中不打扰输入） */
-  if(!q){
-    const curEl=box.querySelector('.pick-row.on');
-    if(curEl){
-      const br=box.getBoundingClientRect(), er=curEl.getBoundingClientRect();
-      const want=(er.top-br.top)+box.scrollTop-(box.clientHeight-curEl.offsetHeight)/2;
-      box.scrollTop=Math.max(0,want);
-    }
-  }
+  updatePickCount(box);
+  scrollPickList(box,q);
 }
 
 /* ==== 08j_presets.js ==== */
@@ -4811,6 +4800,61 @@ function fmtPresetTime(ts){
     return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
   }catch(e){return '';}
 }
+function presetHayMeta(d){
+  try{return String(presetMetaHTML(d)).replace(/<[^>]*>/g,' ');}catch(e){return '';}
+}
+function updatePresetList(){
+  const box=document.getElementById('presetList');
+  if(!box)return;
+  const q=S.presetQ||'', qtrim=String(q).trim();
+  const hit=function(hay){return searchMatch(hay,q);};
+  const sh=function(x){return qtrim?searchHitHtml(x,q):escHtml(String(x==null?'':x));};
+  const out=[];
+  const bis=[];
+  [0,1,2].forEach(function(bi){
+    const bp=builtinPresetData(bi), b18=builtinI18n(bi);
+    const isCur=!!(S.curPreset&&S.curPreset.builtin&&S.curPreset.uuid==='builtin'+bi);
+    const hay=hayText([b18.name,b18.desc,b18.notes,t('presetBuiltinTag'),t('presetTabBuiltin'),presetHayMeta(bp)]);
+    if(hit(hay))bis.push({bi:bi,bp:bp,b18:b18,cur:isCur});
+  });
+  if(bis.length){
+    out.push('<div class="pick-group">'+t('presetTabBuiltin')+' <span class="badge">'+bis.length+'</span></div>');
+    bis.forEach(function(x){
+      out.push('<div class="preset-row"><button type="button" class="pick-row preset-main'+(x.cur?' on':'')+'" data-act="loadBuiltin" data-bi="'+x.bi+'">'
+        +'<span class="pr-top"><b>'+sh(x.b18.name)+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(x.bp))+'</span></span></span>'
+        +'<span class="pr-desc">'+sh(x.b18.desc)+'</span>'
+        +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+sh(x.b18.notes)+'</span></button></div>');
+    });
+  }
+  const us=[];
+  PRESETS.slice().reverse().forEach(function(p){
+    const isCur=!!(S.curPreset&&S.curPreset.uuid===p.uuid);
+    const hay=hayText([p.name,p.desc||'',p.notes||'',t('presetTabUser'),presetHayMeta(p.data),fmtPresetTime(p.ts)]);
+    if(hit(hay))us.push({p:p,cur:isCur});
+  });
+  if(us.length){
+    out.push('<div class="pick-group">'+t('presetTabUser')+' <span class="badge">'+us.length+'</span></div>');
+    us.forEach(function(x){
+      const p=x.p;
+      out.push('<div class="preset-row">'
+        +'<button type="button" class="pick-row preset-main'+(x.cur?' on':'')+'" data-act="loadPreset" data-id="'+escAttr(p.uuid)+'">'
+        +'<span class="pr-top"><b>★ '+sh(p.name)+'</b><span class="pr-tags"><span class="pr-tag">'+escHtml(fmtPresetTime(p.ts))+'</span></span></span>'
+        +'<span class="pr-desc">'+escHtml(presetMetaHTML(p.data))+'</span>'
+        +(p.desc?'<span class="pr-desc preset-desc-txt"><b class="pb-k">'+escHtml(t('pbDesc'))+'</b>'+sh(p.desc)+'</span>':'')
+        +(p.notes?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+sh(p.notes)+'</span>':'')
+        +'</button>'
+        +'<button type="button" class="btn sm" data-act="metaPreset" data-id="'+escAttr(p.uuid)+'">'+t('renameBtn')+'</button>'
+        +'<button type="button" class="btn sm" data-act="rmPreset" data-id="'+escAttr(p.uuid)+'">'+t('presetDelete')+'</button>'
+        +'</div>');
+    });
+  }else if(!qtrim && !PRESETS.length){
+    out.push('<p class="empty" style="padding:10px">'+t('presetEmpty')+'</p>');
+  }
+  if(!bis.length&&!us.length)out.push(pickEmptyHtml(qtrim));
+  box.innerHTML=out.join('');
+  updatePickCount(box);
+  scrollPickList(box,q);
+}
 function renderPresets(){
   const ov=document.getElementById('presets');
   if(!ov)return;
@@ -4818,44 +4862,12 @@ function renderPresets(){
   const out=[];
   out.push('<div class="picker-card" role="document">');
   out.push('<div class="picker-head"><h3>'+t('presetTitle')+'</h3><button type="button" class="btn sm" data-act="closePresets" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
-  out.push('<div class="preset-tabs">'
-    +'<button type="button" class="cls-chip'+(S.presetTab!=='builtin'?' on':'')+'" data-act="presetTab" data-v="user">'+t('presetTabUser')+' ('+PRESETS.length+')</button>'
-    +'<button type="button" class="cls-chip'+(S.presetTab==='builtin'?' on':'')+'" data-act="presetTab" data-v="builtin">'+t('presetTabBuiltin')+' (3)</button>'
-    +'</div>');
-  out.push('<div class="picker-tools"><span class="preset-meta">'+t('presetHint')+'</span></div>');
-  out.push('<div class="picker-list" id="presetList">');
-  if(S.presetTab==='builtin'){
-    // built-in presets (read-only, inherit only)
-    [0,1,2].forEach(function(bi){
-      const bp=builtinPresetData(bi);
-      const b18=builtinI18n(bi);
-      const nm=b18.name, de=b18.desc, no=b18.notes;
-      out.push('<div class="preset-row"><button type="button" class="pick-row preset-main" data-act="loadBuiltin" data-bi="'+bi+'">'
-        +'<span class="pr-top"><b>'+escHtml(nm)+'</b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(bp))+'</span></span></span>'
-        +'<span class="pr-desc">'+escHtml(de)+'</span>'
-        +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(no)+'</span></button></div>');
-    });
-  }else{
-    if(!PRESETS.length){
-      out.push('<p class="empty" style="padding:10px">'+t('presetEmpty')+'</p>');
-    }
-    PRESETS.slice().reverse().forEach(function(p){
-      out.push('<div class="preset-row">'
-        +'<button type="button" class="pick-row preset-main" data-act="loadPreset" data-id="'+escAttr(p.uuid)+'">'
-        +'<span class="pr-top"><b>★ '+escHtml(p.name)+'</b><span class="pr-tags"><span class="pr-tag">'+escHtml(fmtPresetTime(p.ts))+'</span></span></span>'
-        +'<span class="pr-desc">'+escHtml(presetMetaHTML(p.data))+'</span>'
-        +(p.desc?'<span class="pr-desc preset-desc-txt"><b class="pb-k">'+escHtml(t('pbDesc'))+'</b>'+escHtml(p.desc)+'</span>':'')
-        +(p.notes?'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+escHtml(p.notes)+'</span>':'')
-        +'</button>'
-        +'<button type="button" class="btn sm" data-act="metaPreset" data-id="'+escAttr(p.uuid)+'">'+t('renameBtn')+'</button>'
-        +'<button type="button" class="btn sm" data-act="rmPreset" data-id="'+escAttr(p.uuid)+'">'+t('presetDelete')+'</button>'
-        +'</div>');
-    });
-  }
-  out.push('</div></div>');
+  out.push('<div class="picker-tools">'+ '<input class="search" id="pickSearch" type="search" placeholder="'+escAttr(t('presetSearch'))+'" value="'+escAttr(S.presetQ||'')+'" aria-label="'+escAttr(t('presetSearch'))+'"><span class="pick-count" id="pickCount"></span>' +'</div>');
+  out.push('<div class="picker-list" id="presetList"></div></div>');
   ov.innerHTML=out.join('');
   ov.hidden=false;
   syncScrollLock();
+  updatePresetList();
 }
 function renderPresetBanner(){
   const el=document.getElementById('presetBanner'); if(!el)return;
@@ -4996,7 +5008,7 @@ function buildAIPrompt(){
       if(!id)return;
       const p=parseTrait(id), tr=CLASSES[p[0]]&&CLASSES[p[0]].traits[p[1]];
       if(!tr)return;
-      tl.push(t('grp_'+g)+' '+traitName(p[0],p[1])+'（'+clsName(CLASSES[p[0]])+' T'+tr.tier+'）：'+traitDesc(p[0],p[1]));
+      tl.push(t('grp_'+g)+' '+traitName(p[0],p[1])+'（'+clsName(CLASSES[p[0]])+' '+tr.tier+' 阶）：'+traitDesc(p[0],p[1]));
     });
   });
   L.push('特质：'+(tl.length?'\n  - '+tl.join('\n  - '):'无'));
@@ -5008,7 +5020,7 @@ function buildAIPrompt(){
       if(!g)return;
       const e=E[g.gem], lv=socketLv(g), ex=exm[idx]||0;
       const pct=e.curve.indexOf('%')>=0;
-      parts.push('孔'+(idx+1)+' '+gemName(g.gem)+'（Lv.'+lv+(ex?'，升华'+ex+'层':'，未升华')+'）单颗 '+e.title+' '+display(singleX(g,M.counts,ex),pct,true));
+      parts.push('孔'+(idx+1)+' '+gemName(g.gem)+'（'+lv+' 级'+(ex?'，升华'+ex+'层':'，未升华')+'）单颗 '+e.title+' '+display(singleX(g,M.counts,ex),pct,true));
     });
     if(parts.length)L.push(slotName(sk)+'：\n  - '+parts.join('\n  - '));
     for(let a=0;a+1<sl.gems.length;a+=2){
@@ -5016,7 +5028,7 @@ function buildAIPrompt(){
       if(!A||!B||A.gem===B.gem)continue;
       const fus=M.lines.filter(function(l){return l.kind==='fusion'&&l.slot===sk&&l.pair===a;})[0];
       if(!fus)continue;
-      L.push('  融合 孔'+(a+1)+'+孔'+(a+2)+'：'+gemName(A.gem)+'+'+gemName(B.gem)+'（Lv.'+fus.lv+'）→ '+E[fus.k].title+' '+valSpans(fus).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
+      L.push('  融合 孔'+(a+1)+'+孔'+(a+2)+'：'+gemName(A.gem)+'+'+gemName(B.gem)+'（'+fus.lv+' 级）→ '+E[fus.k].title+' '+valSpans(fus).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
     }
   });
   const cnt=[];
@@ -5511,8 +5523,8 @@ function coreSlotHtml(i){
   if(!id)return '<button type="button" class="bind-slot empty" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-empty">'+t('coreSlotEmpty')+'</span></button>';
   const c=CORE_BY_ID[id];
   return '<div class="bind-slot filled" data-act="openSlot" data-kind="core" data-i="'+i+'">'
-    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-line"><span class="bs-name"><span>'+escHtml(c[2])+'</span></span><span class="bs-sub">'+escHtml(c[1]+' · '+t('coreCapTag',{v:c[3]}))+'</span></span><span class="bs-desc">'+hl(c[4])+'</span></button>'
-    +'<button type="button" class="linkbtn bs-x" data-act="rmSlot" data-kind="core" data-i="'+i+'">'+t('removeGem')+'</button>'
+    +'<button type="button" class="bs-main" data-act="openSlot" data-kind="core" data-i="'+i+'"><span class="bs-line"><span class="bs-name"><span>'+escHtml(c[2])+'</span></span><span class="bs-sub">'+escHtml(t('coreCapTag',{v:c[3]}))+'</span></span><span class="bs-desc">'+hl(c[4])+'</span></button>'
+    +'<button type="button" class="slot-rm" data-act="rmSlot" data-kind="core" data-i="'+i+'" aria-label="'+t('removeGem')+'">'+t('removeGem')+'</button>'
     +'</div>';
 }
 function renderCores(){
@@ -5546,8 +5558,8 @@ const AFFIX_BY_NAME={};AFFIX_DB.forEach(function(a){AFFIX_BY_NAME[a[0]]=a;});
 /* ==== 09_change_input.js ==== */
 document.addEventListener('input',function(ev){
   if(ev.target&&ev.target.id==='pickSearch'){
-    S.pickQ=ev.target.value;
-    updatePickerList();
+    if(S.picker){S.pickQ=ev.target.value;updatePickerList();}
+    else if(S.presetOpen){S.presetQ=ev.target.value;updatePresetList();}
   }
   if(S.saveDlg&&ev.target){
     if(ev.target.id==='svName'){S.saveDlg.name=ev.target.value;if(S.saveDlg.err){S.saveDlg.err='';var er=document.querySelector('.save-err');if(er)er.remove();}}
@@ -5571,14 +5583,6 @@ document.addEventListener('change',function(ev){
 
 document.addEventListener('change',function(ev){
   const el=ev.target;
-  if(el&&el.id==='pickSort'&&S.picker&&S.picker.type==='frev'){
-    S.picker.sort=el.value;
-    updatePickerList();
-  }
-});
-
-document.addEventListener('change',function(ev){
-  const el=ev.target;
   if(el&&el.id==='importFile'&&el.files&&el.files[0]){
     importBuildFile(el.files[0]);
     el.value='';
@@ -5591,6 +5595,7 @@ document.addEventListener('keydown',function(ev){
     else if(S.shareDlg){S.shareDlg=null;render();}
     else if(S.aiDlg){S.aiDlg=null;render();}
     else if(S.aiCfgOpen){S.aiCfgOpen=false;S.aiCfg=null;render();}
+    else if(S.presetOpen){S.presetOpen=false;S.presetQ='';render();}
     else if(S.picker)closePicker();
   }else if(ev.key==='Enter'&&ev.target&&ev.target.id==='svName'&&S.saveDlg){
     ev.preventDefault();
