@@ -342,6 +342,14 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 .ov-tbl th,.ov-tbl td{padding:5px 8px 5px 0;border-bottom:1px dashed var(--line);vertical-align:top;text-align:left}
 .ov-tbl th{color:var(--ink3);font-size:11.5px;letter-spacing:.5px;white-space:nowrap}
 .ov-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:10px;font-weight:700}
+/* 一行两子行：每个指标占一行，数值格内上＝常驻、下＝触发 */
+.ov-tbl td.ov-stk{padding-top:4px;padding-bottom:4px}
+.ov-line{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-height:19px;line-height:19px;white-space:nowrap}
+.ov-line .ov-val{font-variant-numeric:tabular-nums;font-weight:700}
+.ov-line.none .ov-val{color:var(--ink3);font-weight:400}
+.ov-tag{flex:0 0 auto;display:inline-block;font-size:10px;font-weight:400;line-height:14px;height:14px;letter-spacing:1px;padding:0 4px;border:1px solid var(--line2);border-radius:2px;color:var(--ink2);background:var(--panel2)}
+.ov-tag.t{color:var(--gold2);border-color:rgba(217,166,74,.5)}
+.ov-line.none .ov-tag{color:var(--ink3);border-color:var(--line)}
 .ov-sub{display:block;font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.45;font-weight:400}
 .ov-note{font-size:11.5px;color:var(--ink3);line-height:1.55;margin:6px 0 0}
 .ov-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
@@ -2612,15 +2620,22 @@ function overviewData(M){
 }
 function ovTableHtml(O){
   const out=[];
+  const none=t('ovNone');
+  /* 一行两子行：指标一行，数值格内上下叠两行（上＝常驻、下＝触发），不再拆两组列 */
+  const tagP='<span class="ov-tag p">'+t('ovGrpPassive')+'</span>';
+  const tagT='<span class="ov-tag t">'+t('ovGrpTrigger')+'</span>';
+  function line(val,tag,cls){
+    return '<div class="ov-line '+cls+(val===none?' none':'')+'">'+tag+'<span class="ov-val">'+val+'</span></div>';
+  }
+  function stack(pv,tv){
+    return '<td class="num ov-stk">'+line(pv,tagP,'p')+line(tv,tagT,'t')+'</td>';
+  }
   out.push('<table class="tbl ov-tbl ov-tbl-merged"><thead>'
-    +'<tr><th rowspan="2">'+t('ovColMetric')+'</th><th colspan="3" class="grp">'+t('ovGrpPassive')+'</th><th colspan="3" class="grp sep">'+t('ovGrpTrigger')+'</th><th rowspan="2">'+t('ovSourceTitle')+'</th></tr>'
-    +'<tr><th class="num">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th>'
-    +'<th class="num sep">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th></tr></thead><tbody>');
+    +'<tr><th>'+t('ovColMetric')+'</th><th class="num">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th><th>'+t('ovSourceTitle')+'</th></tr></thead><tbody>');
   O.rows.forEach(function(r){
     const cells=r.sources||[];
     out.push('<tr><td><b>'+escHtml(r.label)+'</b>'+(r.sub?'<span class="ov-sub">'+escHtml(r.sub)+'</span>':'')+'</td>'
-      +'<td class="num">'+r.g.gem+'</td><td class="num">'+r.g.affix+'</td><td class="num">'+r.g.total+'</td>'
-      +'<td class="num sep">'+r.t.gem+'</td><td class="num">'+r.t.affix+'</td><td class="num">'+r.t.total+'</td>'
+      +stack(r.g.gem,r.t.gem)+stack(r.g.affix,r.t.affix)+stack(r.g.total,r.t.total)
       +'<td>'+ovChips(cells.slice(0,4))+(cells.length>4?'<span class="ov-sub">+'+(cells.length-4)+'</span>':'')+'</td></tr>');
   });
   out.push('</tbody></table>');
