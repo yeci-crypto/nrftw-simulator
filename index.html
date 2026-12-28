@@ -334,6 +334,10 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 .ov-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 .ov-head h3,.ov-head h4{margin:0}
 .ov-head h4{font-size:13px;color:var(--ink2);letter-spacing:.5px}
+.ov-tbl th.num{text-align:right;padding-right:10px}
+.ov-tbl th.grp{text-align:center;background:var(--panel2);color:var(--ink2);font-weight:700;font-size:12px;letter-spacing:2px;padding:5px 8px}
+.ov-tbl .sep{border-left:2px solid var(--line2)}
+.ov-srcblk{margin-top:8px}
 .ov-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 .ov-tbl th,.ov-tbl td{padding:5px 8px 5px 0;border-bottom:1px dashed var(--line);vertical-align:top;text-align:left}
 .ov-tbl th{color:var(--ink3);font-size:11.5px;letter-spacing:.5px;white-space:nowrap}
@@ -1265,12 +1269,14 @@ const ZH={
  gemStats:'同种宝石统计', effectTotals:'效果总览', tblGem:'宝石', tblCount:'数量', tblRet:'保留比例',
  srcCount:'来源 {n}', emptyAll:'尚未镶嵌任何宝石。',
  ovTitle:'角色属性总览', ovColMetric:'指标', ovColGem:'宝石合计', ovColAffix:'附魔（区间）', ovColTotal:'合计（宝石＋附魔）', ovColOther:'核心 / 装备 / 说明',
- ovDR:'总减伤', ovDmg:'总伤害', ovCritC:'暴击几率', ovCritD:'暴击伤害', ovStam:'耐力上限加成', ovHealth:'体力上限加成', ovFocus:'专注上限加成',
+ ovDR:'总减伤', ovDmg:'总伤害', ovCritC:'暴击几率', ovCritD:'暴击伤害', ovStam:'耐力上限加成', ovHealth:'生命上限加成', ovFocus:'专注上限加成',
  ovArmor:'总护甲', ovDef:'总防御力', ovCond:'条件增伤 / 条件暴伤', ovWpn:'武器基础伤害',
+ ovGrpPassive:'常驻', ovGrpTrigger:'触发', ovWeight:'装备重量', ovStamReg:'耐力恢复加成', ovSteal:'生命偷取加成',
+ ovAtkSpd:'攻击速度加成', ovPoiseDmg:'韧性伤害加成', ovRawVal:'图鉴原值',
  ovPassiveTitle:'常驻指标汇总', ovTriggerTitle:'触发指标汇总', ovOtherPassive:'其他常驻效果',
  ovCondDmg:'条件增伤', ovCondCrit:'条件暴伤', ovOtherTrigger:'其他触发效果',
  ovTrigNote:'仅在满足条件时生效；附魔为图鉴随机区间，多占位符条目仅取首个区间，未给数值的条目仅计数不折算。',
- ovTrigNone:'当前配装无触发类效果', ovSourceTitle:'核心 / 特质 / 技能说明', ovAffixNote:'附魔为图鉴随机区间，合计按「下限 ~ 上限」给出，实际以游戏内 roll 为准；核心与特质为文本描述，仅列来源、不折算进合计。',
+ ovTrigNone:'当前配装无触发类效果', ovSourceTitle:'核心 / 特质 / 技能说明', ovAffixNote:'同一指标下常驻与触发分别统计、不合并相加。附魔为图鉴随机区间，合计按「下限 ~ 上限」给出；核心、特质与技能仅列说明、不折算进数值。',
  ovGemGap:'宝石缺口', ovGapStats:'共 {all} 孔 · 已镶 {filled} 颗 · 还差 {miss} 颗 · 未满级 {low} 颗',
  ovGapEmpty:'空孔明细', ovGapNone:'孔位已全部镶满。', ovLow:'未满级宝石', ovLowNone:'全部为 21 级。',
  ovUnused:'未使用的宝石种类', ovUnusedNone:'21 种宝石均已使用。',
@@ -1447,10 +1453,12 @@ const EN={
  ovTitle:'Character Totals', ovColMetric:'Metric', ovColGem:'Gems', ovColAffix:'Affixes (range)', ovColTotal:'Total (Gems + Affixes)', ovColOther:'Cores / Gear / Notes',
  ovDR:'Damage Reduction', ovDmg:'Total Damage', ovCritC:'Crit Chance', ovCritD:'Crit Damage', ovStam:'Stamina Cap Bonus', ovHealth:'Health Cap Bonus', ovFocus:'Focus Cap Bonus',
  ovArmor:'Total Armor', ovDef:'Total Defense', ovCond:'Conditional Damage / Crit', ovWpn:'Base Weapon Damage',
+ ovGrpPassive:'Passive', ovGrpTrigger:'Triggered', ovWeight:'Equip Weight', ovStamReg:'Stamina Regen Bonus', ovSteal:'Lifesteal Bonus',
+ ovAtkSpd:'Attack Speed Bonus', ovPoiseDmg:'Poise Damage Bonus', ovRawVal:'Atlas value',
  ovPassiveTitle:'Passive Stats', ovTriggerTitle:'Triggered & Conditional Stats', ovOtherPassive:'Other passive effects',
  ovCondDmg:'Conditional Damage', ovCondCrit:'Conditional Crit Damage', ovOtherTrigger:'Other triggered effects',
  ovTrigNote:'Active only when conditions are met; affixes show atlas ranges, multi-placeholder entries use the first range, no-value entries are counted only.',
- ovTrigNone:'No triggered effects in this build', ovSourceTitle:'Core / Trait / Skill Notes', ovAffixNote:'Affix values are randomized ranges from the atlas; totals show min ~ max. Cores and traits are descriptive text and are not folded into totals.',
+ ovTrigNone:'No triggered effects in this build', ovSourceTitle:'Core / Trait / Skill Notes', ovAffixNote:'Passive and triggered values are tracked separately and never summed together. Affix values are atlas ranges (min ~ max). Cores, traits and skills are listed as text notes only.',
  ovGemGap:'Gem Shortfall', ovGapStats:'{all} sockets · {filled} filled · {miss} missing · {low} below Lv.21',
  ovGapEmpty:'Empty Sockets', ovGapNone:'All sockets are filled.', ovLow:'Below Lv.21', ovLowNone:'All are Lv.21.',
  ovUnused:'Unused Gem Types', ovUnusedNone:'All 21 gem types used.',
@@ -2317,22 +2325,30 @@ function ovGemSum(M,ks){
   });
   return a;
 }
+function ovFmtNum(v,pct,sign){
+  if(sign===undefined)sign=true;
+  const r=Math.round(v*100)/100, a=Math.abs(r);
+  if(!a)return '0'+(pct?'%':'');
+  const s=(Math.abs(a%1)<1e-9?String(Math.round(a)):a.toFixed(2).replace(/\.?0+$/,''))+(pct?'%':'');
+  return (r<0?'−':(sign&&r>0?'+':''))+s;
+}
+/* 宝石累加值为 Q(65536) 定点数：pct 类型需 ×100/Q 还原为百分数，pt 类型需 ÷Q；附魔区间已是原值 */
+function ovPt(v,unit){return v*(unit==='pct'?100:1)/Q;}
 function ovFmtAcc(a){
   if(!a||(!a.pct&&!a.pt))return t('ovNone');
   const out=[];
-  if(a.pct)out.push(display(a.pct,true,true));
-  if(a.pt)out.push(display(a.pt,false,true));
+  if(a.pct)out.push(ovFmtNum(ovPt(a.pct,'pct'),true,true));
+  if(a.pt)out.push(ovFmtNum(ovPt(a.pt,'pt'),false,true));
   return out.join(' / ');
 }
 function ovFmtRange(r,pct){
   if(!r)return t('ovNone');
-  const f=pct?Q/100:Q;
-  return display(Math.round(r.lo*f),pct,true)+' ~ '+display(Math.round(r.hi*f),pct,true);
+  return ovFmtNum(r.lo,pct,true)+' ~ '+ovFmtNum(r.hi,pct,true);
 }
 function ovFmtTotal(a,r,unit){
-  const g=a?a[unit]:0, f=unit==='pct'?Q/100:Q;
-  if(!r)return display(g,unit==='pct',true);
-  return display(g+Math.round(r.lo*f),unit==='pct',true)+' ~ '+display(g+Math.round(r.hi*f),unit==='pct',true);
+  const g=a?ovPt(a[unit],unit):0;
+  if(!r)return g?ovFmtNum(g,unit==='pct',true):t('ovNone');
+  return ovFmtNum(g+r.lo,unit==='pct',true)+' ~ '+ovFmtNum(g+r.hi,unit==='pct',true);
 }
 function ovFmtTotalBoth(a,b){
   const out=[];
@@ -2392,7 +2408,7 @@ function ovDetailList(gemGroups,affixGroups){
   return out;
 }
 function ovAffixGroups(){
-  const g={dr:[],dmg:[],critC:[],critD:[],stam:[],health:[],focus:[],armor:[],def:[],trig:[],passiveOther:[]};
+  const g={dr:[],dmg:[],critC:[],critD:[],stam:[],health:[],focus:[],armor:[],def:[],weight:[],stamReg:[],steal:[],atkSpd:[],poiseDmg:[],trig:[],passiveOther:[]};
   activeKeys().forEach(function(sk){
     const sh=enchShape(sk);
     (sh.n||[]).concat(sh.c||[]).forEach(function(e0){
@@ -2400,15 +2416,21 @@ function ovAffixGroups(){
       const c=AFFIX_BY_NAME[e0.id]; if(!c)return;
       const txt=c[1]||'', rec={txt:txt,v:ovAffixVal(c),slot:slotName(sk),trig:ovAffixTrig(txt)};
       if(rec.trig){g.trig.push(rec);return;}
+      /* 官方中文：体力＝Stamina（耐力），生命值＝Health */
       if(/^(伤害抗性增加|元素抗性增加|物理抗性增加|火焰抗性增加|闪电抗性增加|寒冷抗性增加|灼热抗性增加|瘟疫抗性增加)/.test(txt))g.dr.push(rec);
+      else if(/^韧性伤害(增加|提高)/.test(txt))g.poiseDmg.push(rec);
       else if(/^(伤害增加|攻击伤害增加|技能伤害增加|符文伤害增加|物理伤害增加|火焰伤害增加|闪电伤害增加|冰霜伤害增加|瘟疫伤害增加|法术伤害增加)/.test(txt))g.dmg.push(rec);
       else if(/^暴击几率增加/.test(txt))g.critC.push(rec);
       else if(/^暴击伤害增加/.test(txt))g.critD.push(rec);
-      else if(/^(最大耐力增加|耐力上限增加)/.test(txt))g.stam.push(rec);
-      else if(/^(最大体力增加|最大生命值增加)/.test(txt))g.health.push(rec);
+      else if(/^(最大耐力增加|耐力上限增加|最大体力增加)/.test(txt))g.stam.push(rec);
+      else if(/^(最大生命值增加|生命上限增加)/.test(txt))g.health.push(rec);
       else if(/^(最大专注增加|专注上限增加)/.test(txt))g.focus.push(rec);
       else if(/^护甲增加/.test(txt))g.armor.push(rec);
       else if(/^韧性防御增加/.test(txt))g.def.push(rec);
+      else if(/重量(减少|增加)/.test(txt))g.weight.push(rec);
+      else if(/(体力恢复增加|耐力恢复增加)/.test(txt))g.stamReg.push(rec);
+      else if(/生命(值)?吸取|生命偷取/.test(txt))g.steal.push(rec);
+      else if(/攻击速度(增加|提高|降低)/.test(txt))g.atkSpd.push(rec);
       else g.passiveOther.push(rec);
     });
   });
@@ -2490,76 +2512,70 @@ function ovChips(arr){
 /* 汇总数据：页面渲染与分享文案共用同一份口径，避免两套结果漂移 */
 function overviewData(M){
   const ag=ovAffixGroups(), gb=ovGearBase();
-  const coreKs=[21,28,51,37,7,13,94,5,15,60,19,14,62,16];
   const trigDmgKs=[23,26,30,31,32,33,34], trigCritKs=[24,41,45,49,72];
-  const condDmg=ovGemSum(M,trigDmgKs), condCrit=ovGemSum(M,trigCritKs);
-  const trigAffix=ovAffixGroupsByText(ag.trig);
-  const trigDmgAf=trigAffix.filter(function(g){return /伤害增加|伤害提高/.test(g.name)&&!/暴击/.test(g.name);});
-  const trigCritAf=trigAffix.filter(function(g){return /暴击伤害/.test(g.name);});
-  const trigOtherAf=trigAffix.filter(function(g){return trigDmgAf.indexOf(g)<0&&trigCritAf.indexOf(g)<0;});
-  const trigDmgSum=ovAffixSumRange(trigDmgAf), trigCritSum=ovAffixSumRange(trigCritAf);
-  const trigDmgGem=ovGemGroups(M,function(k){return trigDmgKs.indexOf(k)>=0;});
-  const trigCritGem=ovGemGroups(M,function(k){return trigCritKs.indexOf(k)>=0;});
-  const trigOtherGem=ovGemGroups(M,function(k){return ovGemTrig(k)&&trigDmgKs.indexOf(k)<0&&trigCritKs.indexOf(k)<0;});
-  const passOtherGem=ovGemGroups(M,function(k){return !ovGemTrig(k)&&coreKs.indexOf(k)<0;});
-  const passOtherAf=ovAffixGroupsByText(ag.passiveOther);
+  const tAf=function(re){return function(r){return re.test(r.txt);};};
+  const dmgTrigT=function(r){return /伤害(增加|提高)/.test(r.txt)&&!/暴击|硬直|韧性|抗性/.test(r.txt);};
   const defs=[
-    {id:'dr',label:t('ovDR'),ks:[28,51],af:ag.dr,unit:'pct',core:/抗性|减伤/,trait:/减伤|抗性|护甲|铠甲|防御|护盾|不屈/},
-    {id:'dmg',label:t('ovDmg'),ks:[21],af:ag.dmg,unit:'pct',core:/伤害|威力/,trait:/伤害|威力/},
-    {id:'critC',label:t('ovCritC'),ks:[37],af:ag.critC,unit:'pct',core:/暴击/,trait:/暴击/},
-    {id:'critD',label:t('ovCritD'),ks:[7],af:ag.critD,unit:'pct',core:/暴击/,trait:/暴击/},
-    {id:'stam',label:t('ovStam'),ks:[13,94,5],af:ag.stam,unit:'pt',core:/耐力/,trait:/耐力/},
-    {id:'health',label:t('ovHealth'),ks:[15,60,19],af:ag.health,unit:'pct',core:/生命/,trait:/生命|体力/},
-    {id:'focus',label:t('ovFocus'),ks:[14,62,16],af:ag.focus,unit:'pt',core:/专注/,trait:/专注/},
-    {id:'armor',label:t('ovArmor'),ks:[],af:ag.armor,unit:'pct',core:/护甲/,trait:/护甲|铠甲/},
-    {id:'def',label:t('ovDef'),ks:[],af:ag.def,unit:'pt',core:/韧性防御|防御/,trait:/防御|韧性|护盾|不屈/}
+    {id:'dr',label:t('ovDR'),ks:[28,51],af:ag.dr,unit:'pct',tks:[],taf:tAf(/抗性(增加|提高)|减伤|韧性防御/),core:/抗性|减伤/,trait:/减伤|抗性|护甲|铠甲|防御|护盾|不屈/},
+    {id:'dmg',label:t('ovDmg'),ks:[21],af:ag.dmg,unit:'pct',tks:trigDmgKs,taf:dmgTrigT,core:/伤害|威力/,trait:/伤害|威力/},
+    {id:'critC',label:t('ovCritC'),ks:[37],af:ag.critC,unit:'pct',tks:[],taf:tAf(/暴击几率/),core:/暴击/,trait:/暴击/},
+    {id:'critD',label:t('ovCritD'),ks:[7],af:ag.critD,unit:'pct',tks:trigCritKs,taf:tAf(/暴击伤害/),core:/暴击/,trait:/暴击/},
+    {id:'stam',label:t('ovStam'),ks:[13,94,5],af:ag.stam,unit:'pt',tks:[],taf:tAf(/最大体力|耐力上限|最大耐力/),core:/耐力/,trait:/耐力/},
+    {id:'health',label:t('ovHealth'),ks:[15,60,19],af:ag.health,unit:'pct',tks:[],taf:tAf(/最大生命值|生命上限/),core:/生命/,trait:/生命/},
+    {id:'focus',label:t('ovFocus'),ks:[14,62,16],af:ag.focus,unit:'pt',tks:[],taf:tAf(/最大专注|专注上限/),core:/专注/,trait:/专注/},
+    {id:'armor',label:t('ovArmor'),ks:[],af:ag.armor,unit:'pct',tks:[],taf:tAf(/护甲(增加|提高)/),core:/护甲/,trait:/护甲|铠甲/},
+    {id:'def',label:t('ovDef'),ks:[],af:ag.def,unit:'pt',tks:[],taf:tAf(/韧性防御/),core:/韧性防御|防御/,trait:/防御|韧性|护盾|不屈/},
+    {id:'weight',label:t('ovWeight'),ks:[11],af:ag.weight,unit:'pt',tks:[],taf:tAf(/重量/),core:/重量/,trait:/重量/},
+    {id:'stamReg',label:t('ovStamReg'),ks:[9],af:ag.stamReg,unit:'pct',tks:[],taf:tAf(/体力恢复|耐力恢复/),core:/耐力恢复|体力恢复/,trait:/耐力恢复|体力恢复/},
+    {id:'steal',label:t('ovSteal'),ks:[53],af:ag.steal,unit:'pct',tks:[],taf:tAf(/生命(值)?吸取|生命偷取|吸血/),core:/偷取|吸血/,trait:/偷取|吸血/},
+    {id:'atkSpd',label:t('ovAtkSpd'),ks:[57],af:ag.atkSpd,unit:'pct',tks:[],taf:tAf(/攻击速度/),core:/攻击速度/,trait:/攻击速度/},
+    {id:'poiseDmg',label:t('ovPoiseDmg'),ks:[12,58],af:ag.poiseDmg,unit:'pct',tks:[],taf:tAf(/韧性伤害/),core:/韧性|硬直/,trait:/韧性|硬直/}
   ];
+  const usedCoreGem=new Set(), usedTrigGem=new Set(), usedTrigAf=new Set();
   const rows=defs.map(function(r){
+    r.ks.forEach(function(k){usedCoreGem.add(k);});
+    (r.tks||[]).forEach(function(k){usedTrigGem.add(k);});
     const a=ovGemSum(M,r.ks), b=ovSumByUnit(r.af), main=b[r.unit];
-    const gemTxt=ovFmtAcc(a), affTxt=ovAffixCell(r.af);
-    let totalTxt=ovFmtTotalBoth(a,b);
-    const sources=ovTextSources(r.core,r.trait,false);
+    const at=ovGemSum(M,r.tks||[]), afT=[];
+    ag.trig.forEach(function(rec){
+      if(usedTrigAf.has(rec))return;
+      if(r.taf(rec)){afT.push(rec);usedTrigAf.add(rec);}
+    });
+    const bt=ovSumByUnit(afT);
+    const g={gem:ovFmtAcc(a),affix:ovAffixCell(r.af),total:ovFmtTotalBoth(a,b)};
+    const tg={gem:ovFmtAcc(at),affix:ovAffixRangeStr(bt),total:ovFmtTotalBoth(at,bt)};
+    const sources=ovTextSources(r.core,r.trait);
     let sub='';
-    if(r.id==='dr'){
-      if(ag.dr.length)sub=ag.dr.length+' '+t('ovColAffix');
-    }else if(r.id==='stam'){
-      if(a.pct)sub=display(a.pct,true,true)+' '+t('ovColGem');
-      if(b.pct)sub+=(sub?' · ':'')+ovFmtRange(b.pct,true)+' '+t('ovColAffix');
-    }else if(r.id==='health'){
-      if(b.pt)sub=ovFmtRange(b.pt,false)+' '+t('ovColAffix');
-      else if(a.pt)sub=display(a.pt,false,true)+' '+t('ovColGem');
-    }else if(r.id==='focus'){
-      if(a.pct)sub=display(a.pct,true,true)+' '+t('ovColGem');
-      if(b.pct)sub+=(sub?' · ':'')+ovFmtRange(b.pct,true)+' '+t('ovColAffix');
-    }else if(r.id==='armor'){
-      totalTxt=gb.armor+(main?' ('+ovFmtRange(main,true)+')':'');
-      if(b.pt)sub=ovFmtRange(b.pt,false)+' '+t('ovColAffix');
-      sources.push.apply(sources,gb.defTxt.filter(function(x){return /护甲/.test(x);}));
-    }else if(r.id==='def'){
-      totalTxt=ovAffixCell(r.af);
-      if(gb.defTxt.length)sub=t('ovNotNum')+'：'+gb.defTxt.join(' / ');
-    }
-    return {id:r.id,label:r.label,sub:sub,gem:gemTxt,affix:affTxt,total:totalTxt,sources:sources};
+    if(r.id==='dr'){sub=(ag.dr.length?ag.dr.length+' '+t('ovColAffix'):'');if(ag.dr.length||afT.length)sub+=(sub?' · ':'')+t('ovRawVal');}
+    else if(r.id==='armor'){g.total=gb.armor+(main?' ('+ovFmtRange(main,true)+')':'');sources.push.apply(sources,gb.defTxt.filter(function(x){return /护甲/.test(x);}));}
+    else if(r.id==='def'){g.total=ovAffixCell(r.af);if(gb.defTxt.length)sub=t('ovNotNum')+'：'+gb.defTxt.join(' / ');}
+    else if(r.id==='atkSpd'||r.id==='steal'||r.id==='weight')sub=(b.pct||b.pt||bt.pct||bt.pt)?t('ovRawVal'):'';
+    return {id:r.id,label:r.label,sub:sub,g:g,t:tg,sources:sources};
   });
   const wpn={total:gb.wpn,parts:gb.wpnParts.join(' · ')};
+  rows.push({id:'wpn',label:t('ovWpn'),sub:'',
+    g:{gem:t('ovNone'),affix:t('ovNone'),total:String(gb.wpn)},
+    t:{gem:t('ovNone'),affix:t('ovNone'),total:t('ovNone')},
+    sources:wpn.parts?[wpn.parts]:[]});
+
+  /* 其余未归入上述指标的效果：逐条列出精确合计 / 图鉴区间，不跨单位强加 */
+  const passOtherGem=ovGemGroups(M,function(k){return !ovGemTrig(k)&&!usedCoreGem.has(k);});
+  const passOtherAf=ovAffixGroupsByText(ag.passiveOther);
   rows.push({id:'otherPassive',label:t('ovOtherPassive'),sub:'',
-    gem:passOtherGem.length+' 项',affix:passOtherAf.length+' 项',total:'—',
-    sources:ovDetailList(passOtherGem,passOtherAf)});
-  const triggerRows=[
-    {label:t('ovCondDmg'),sub:'',gem:ovFmtAcc(condDmg),
-      affix:ovAffixRangeStr(trigDmgSum),total:ovFmtTotalBoth(condDmg,trigDmgSum),
-      details:ovDetailList(trigDmgGem,trigDmgAf)},
-    {label:t('ovCondCrit'),sub:'',gem:ovFmtAcc(condCrit),
-      affix:ovAffixRangeStr(trigCritSum),total:ovFmtTotalBoth(condCrit,trigCritSum),
-      details:ovDetailList(trigCritGem,trigCritAf)},
-    {label:t('ovOtherTrigger'),sub:'',
-      gem:trigOtherGem.length+' 项',affix:trigOtherAf.length+' 项',total:'—',
-      details:ovDetailList(trigOtherGem,trigOtherAf)}
-  ];
-  const trigger={rows:triggerRows,sources:ovTextSources(/./,/./,true).concat(ovSkillSources(true)),
-    hasAny:!!(condDmg.pct||condCrit.pct||trigDmgAf.length||trigCritAf.length||trigOtherGem.length||trigOtherAf.length||ovTextSources(/./,/./,true).length||ovSkillSources(true).length),
-    note:t('ovTrigNote'),none:t('ovTrigNone')};
-  const passiveSources=ovSkillSources(false);
+    g:{gem:passOtherGem.length+' 项',affix:passOtherAf.length+' 项',total:'—'},
+    t:{gem:t('ovNone'),affix:t('ovNone'),total:'—'},
+    sources:ovDetailList(passOtherGem,passOtherAf),details:true});
+  const otherTrigGem=ovGemGroups(M,function(k){return ovGemTrig(k)&&!usedTrigGem.has(k);});
+  const otherTrigAf=ag.trig.filter(function(rec){return !usedTrigAf.has(rec);});
+  const otherTrigAfG=ovAffixGroupsByText(otherTrigAf);
+  const trigDetail=ovDetailList(otherTrigGem,otherTrigAfG);
+  rows.push({id:'otherTrigger',label:t('ovOtherTrigger'),sub:'',
+    g:{gem:t('ovNone'),affix:t('ovNone'),total:'—'},
+    t:{gem:otherTrigGem.length+' 项',affix:otherTrigAf.length+' 项',total:'—'},
+    sources:trigDetail,details:true});
+
+  const passiveSources=ovTextSources(/./,/./,false).concat(ovSkillSources(false));
+  const triggerSources=ovTextSources(/./,/./,true).concat(ovSkillSources(true));
 
   /* 宝石缺口：按「满孔 + 21 级」基准，列空孔与未满级孔位 */
   let all=0,filled=0,low=0;
@@ -2591,34 +2607,32 @@ function overviewData(M){
       if(CLASSES[p[0]]&&CLASSES[p[0]].traits[p[1]])traits.push(((g==='utl'||g==='asc')?t('grp_uti'):t('grp_'+g))+' '+traitName(p[0],p[1]));
     });
   });
-  return {rows:rows,wpn:wpn,trigger:trigger,passiveSources:passiveSources,gap:gap,skills:skills,traits:traits,
-    affixNote:t('ovAffixNote'),gapNote:t('ovGapNote')};
+  return {rows:rows,wpn:wpn,passiveSources:passiveSources,triggerSources:triggerSources,
+    gap:gap,skills:skills,traits:traits,affixNote:t('ovAffixNote'),gapNote:t('ovGapNote')};
 }
-function ovTableHtml(rows,wpn,note){
+function ovTableHtml(O){
   const out=[];
-  out.push('<table class="tbl ov-tbl"><thead><tr><th>'+t('ovColMetric')+'</th><th class="num">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th><th>'+t('ovColOther')+'</th></tr></thead><tbody>');
-  rows.forEach(function(r){
-    const cells=r.details||r.sources||[];
+  out.push('<table class="tbl ov-tbl ov-tbl-merged"><thead>'
+    +'<tr><th rowspan="2">'+t('ovColMetric')+'</th><th colspan="3" class="grp">'+t('ovGrpPassive')+'</th><th colspan="3" class="grp sep">'+t('ovGrpTrigger')+'</th><th rowspan="2">'+t('ovSourceTitle')+'</th></tr>'
+    +'<tr><th class="num">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th>'
+    +'<th class="num sep">'+t('ovColGem')+'</th><th class="num">'+t('ovColAffix')+'</th><th class="num">'+t('ovColTotal')+'</th></tr></thead><tbody>');
+  O.rows.forEach(function(r){
+    const cells=r.sources||[];
     out.push('<tr><td><b>'+escHtml(r.label)+'</b>'+(r.sub?'<span class="ov-sub">'+escHtml(r.sub)+'</span>':'')+'</td>'
-      +'<td class="num">'+r.gem+'</td><td class="num">'+r.affix+'</td><td class="num">'+r.total+'</td>'
-      +'<td>'+ovChips(cells.slice(0,8))+(cells.length>8?'<span class="ov-sub">+'+(cells.length-8)+'</span>':'')+'</td></tr>');
+      +'<td class="num">'+r.g.gem+'</td><td class="num">'+r.g.affix+'</td><td class="num">'+r.g.total+'</td>'
+      +'<td class="num sep">'+r.t.gem+'</td><td class="num">'+r.t.affix+'</td><td class="num">'+r.t.total+'</td>'
+      +'<td>'+ovChips(cells.slice(0,4))+(cells.length>4?'<span class="ov-sub">+'+(cells.length-4)+'</span>':'')+'</td></tr>');
   });
-  if(wpn)out.push('<tr><td><b>'+t('ovWpn')+'</b></td><td class="num">—</td><td class="num">—</td><td class="num">'+wpn.total+'</td>'
-    +'<td>'+(wpn.parts?'<span class="ov-sub">'+escHtml(wpn.parts)+'</span>':'')+'</td></tr>');
   out.push('</tbody></table>');
-  if(note)out.push('<p class="ov-note">'+escHtml(note)+'</p>');
+  out.push('<p class="ov-note">'+escHtml(O.affixNote)+'</p>');
   return out.join('');
 }
 function characterOverviewHtml(M){
-  const O=overviewData(M), T=O.trigger, out=[];
+  const O=overviewData(M), out=[];
   out.push('<div class="ov-wrap"><div class="ov-head"><h3>'+t('ovTitle')+'</h3></div>');
-  out.push('<div class="ov-head"><h4>'+t('ovPassiveTitle')+'</h4></div>');
-  out.push(ovTableHtml(O.rows,O.wpn,O.affixNote));
-  if(O.passiveSources.length)out.push('<div class="ov-sub"><b>'+t('ovSourceTitle')+'</b></div>'+ovChips(O.passiveSources));
-  out.push('<div class="ov-sep"><div class="ov-head"><h4>'+t('ovTriggerTitle')+'</h4></div>');
-  out.push(ovTableHtml(T.rows,null,T.note));
-  if(!T.hasAny)out.push('<p class="ov-note">'+escHtml(T.none)+'</p>');
-  if(T.sources.length)out.push('<div class="ov-sub"><b>'+t('ovSourceTitle')+'</b></div>'+ovChips(T.sources));
+  out.push(ovTableHtml(O));
+  if(O.passiveSources.length)out.push('<div class="ov-srcblk"><div class="ov-sub"><b>'+t('ovGrpPassive')+' · '+t('ovSourceTitle')+'</b></div>'+ovChips(O.passiveSources)+'</div>');
+  if(O.triggerSources.length)out.push('<div class="ov-srcblk"><div class="ov-sub"><b>'+t('ovGrpTrigger')+' · '+t('ovSourceTitle')+'</b></div>'+ovChips(O.triggerSources)+'</div>');
   out.push('</div>');
 
   const g=O.gap;
@@ -5655,21 +5669,18 @@ function shareOffText(){
 function shareBuildLines(){
   const M=bodyModel(), O=overviewData(M), L=[];
   L.push({h:t('shareSecLoad'),t:shareWeaponText()});
-  function fmtShareRows(rows){
-    return rows.map(function(r){
-      const cells=r.details||r.sources||[];
-      return r.label+'：'+r.gem+' / '+r.affix+' → '+r.total
-        +(cells.length?'（'+cells.slice(0,4).join('、')+(cells.length>4?'…':'')+'）':'');
-    });
-  }
-  const T=O.trigger, pRows=fmtShareRows(O.rows);
-  pRows.push(t('ovWpn')+'：'+O.wpn.total+(O.wpn.parts?'（'+O.wpn.parts+'）':''));
-  if(O.passiveSources.length)pRows.push(t('ovSourceTitle')+'：'+O.passiveSources.join('；'));
-  L.push({h:t('ovPassiveTitle'),t:pRows.join('\n')+'\n'+O.affixNote});
-  const tRows=fmtShareRows(T.rows);
-  if(T.sources.length)tRows.push(t('ovSourceTitle')+'：'+T.sources.join('；'));
-  if(!T.hasAny)tRows.push(T.none);
-  L.push({h:t('ovTriggerTitle'),t:tRows.join('\n')+'\n'+T.note});
+  const ov=O.rows.map(function(r){
+    const s=t('ovGrpPassive')+' '+r.g.gem+' / '+r.g.affix+' → '+r.g.total
+      +' ｜ '+t('ovGrpTrigger')+' '+r.t.gem+' / '+r.t.affix+' → '+r.t.total;
+    const cells=r.sources||[];
+    return r.label+'：'+s+(cells.length?'（'+cells.slice(0,3).join('；')+(cells.length>3?'…':'')+'）':'');
+  });
+  ov.push(O.affixNote);
+  L.push({h:t('ovTitle'),t:ov.join('\n')});
+  const src=[];
+  if(O.passiveSources.length)src.push(t('ovGrpPassive')+'：'+O.passiveSources.join('；'));
+  if(O.triggerSources.length)src.push(t('ovGrpTrigger')+'：'+O.triggerSources.join('；'));
+  if(src.length)L.push({h:t('ovSourceTitle'),t:src.join('\n')});
   const g=O.gap;
   L.push({h:t('ovGemGap'),t:[g.stats,
     t('ovGapEmpty')+'：'+(g.missList.length?g.missList.join('、'):t('ovGapNone')),
