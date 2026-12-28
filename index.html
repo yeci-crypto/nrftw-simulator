@@ -341,7 +341,7 @@ mark.kw{background:#f6dfa6;color:inherit;padding:0 2px;border-bottom:1px solid v
 .ov-sub{display:block;font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.45;font-weight:400}
 .ov-note{font-size:11.5px;color:var(--ink3);line-height:1.55;margin:6px 0 0}
 .ov-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
-.ov-chip{font-size:11px;border:1px solid var(--line2);background:var(--panel2);padding:1px 6px;border-radius:2px}
+.ov-chip{font-size:11px;border:1px solid var(--line2);background:var(--panel2);padding:1px 6px;border-radius:2px;white-space:normal;overflow-wrap:anywhere;line-height:1.5;max-width:520px}
 .ov-sep{margin-top:18px;padding-top:14px;border-top:2px solid var(--line2)}
 
 /* top tabs */
@@ -1270,7 +1270,7 @@ const ZH={
  ovPassiveTitle:'常驻指标汇总', ovTriggerTitle:'触发指标汇总', ovOtherPassive:'其他常驻效果',
  ovCondDmg:'条件增伤', ovCondCrit:'条件暴伤', ovOtherTrigger:'其他触发效果',
  ovTrigNote:'仅在满足条件时生效；附魔为图鉴随机区间，多占位符条目仅取首个区间，未给数值的条目仅计数不折算。',
- ovTrigNone:'当前配装无触发类效果', ovAffixNote:'附魔为图鉴随机区间，合计按「下限 ~ 上限」给出，实际以游戏内 roll 为准；核心与特质为文本描述，仅列来源、不折算进合计。',
+ ovTrigNone:'当前配装无触发类效果', ovSourceTitle:'核心 / 特质 / 技能说明', ovAffixNote:'附魔为图鉴随机区间，合计按「下限 ~ 上限」给出，实际以游戏内 roll 为准；核心与特质为文本描述，仅列来源、不折算进合计。',
  ovGemGap:'宝石缺口', ovGapStats:'共 {all} 孔 · 已镶 {filled} 颗 · 还差 {miss} 颗 · 未满级 {low} 颗',
  ovGapEmpty:'空孔明细', ovGapNone:'孔位已全部镶满。', ovLow:'未满级宝石', ovLowNone:'全部为 21 级。',
  ovUnused:'未使用的宝石种类', ovUnusedNone:'21 种宝石均已使用。',
@@ -1450,7 +1450,7 @@ const EN={
  ovPassiveTitle:'Passive Stats', ovTriggerTitle:'Triggered & Conditional Stats', ovOtherPassive:'Other passive effects',
  ovCondDmg:'Conditional Damage', ovCondCrit:'Conditional Crit Damage', ovOtherTrigger:'Other triggered effects',
  ovTrigNote:'Active only when conditions are met; affixes show atlas ranges, multi-placeholder entries use the first range, no-value entries are counted only.',
- ovTrigNone:'No triggered effects in this build', ovAffixNote:'Affix values are randomized ranges from the atlas; totals show min ~ max. Cores and traits are descriptive text and are not folded into totals.',
+ ovTrigNone:'No triggered effects in this build', ovSourceTitle:'Core / Trait / Skill Notes', ovAffixNote:'Affix values are randomized ranges from the atlas; totals show min ~ max. Cores and traits are descriptive text and are not folded into totals.',
  ovGemGap:'Gem Shortfall', ovGapStats:'{all} sockets · {filled} filled · {miss} missing · {low} below Lv.21',
  ovGapEmpty:'Empty Sockets', ovGapNone:'All sockets are filled.', ovLow:'Below Lv.21', ovLowNone:'All are Lv.21.',
  ovUnused:'Unused Gem Types', ovUnusedNone:'All 21 gem types used.',
@@ -2465,10 +2465,23 @@ function ovTextSources(coreRe,traitRe,trigMode){
       (S.ts[g]||[]).forEach(function(id){
         if(!id)return;
         const p=parseTrait(id), ci=p[0], ti=p[1], tr=CLASSES[ci]&&CLASSES[ci].traits[ti];
-        if(tr&&traitRe.test(traitDesc(ci,ti)))add(traitName(ci,ti));
+        if(tr&&traitRe.test(traitDesc(ci,ti)))add(traitName(ci,ti)+'：'+traitDesc(ci,ti));
       });
     });
   }
+  return out;
+}
+function ovSkillSources(trigMode){
+  const out=[];
+  function add(id,tag){
+    const d=abDesc(id);
+    if(!d)return;
+    if(trigMode===true&&!ovTextTrig(d))return;
+    if(trigMode===false&&ovTextTrig(d))return;
+    out.push(tag+' '+abName(id)+'：'+d);
+  }
+  S.rm.forEach(function(id,i){if(id)add(id,t('mainTag')+' '+(i+1));});
+  S.ro.forEach(function(id,i){if(id)add(id,t('offTag')+' '+(i+1));});
   return out;
 }
 function ovChips(arr){
@@ -2543,9 +2556,10 @@ function overviewData(M){
       gem:trigOtherGem.length+' 项',affix:trigOtherAf.length+' 项',total:'—',
       details:ovDetailList(trigOtherGem,trigOtherAf)}
   ];
-  const trigger={rows:triggerRows,sources:ovTextSources(/./,/./,true),
-    hasAny:!!(condDmg.pct||condCrit.pct||trigDmgAf.length||trigCritAf.length||trigOtherGem.length||trigOtherAf.length),
+  const trigger={rows:triggerRows,sources:ovTextSources(/./,/./,true).concat(ovSkillSources(true)),
+    hasAny:!!(condDmg.pct||condCrit.pct||trigDmgAf.length||trigCritAf.length||trigOtherGem.length||trigOtherAf.length||ovTextSources(/./,/./,true).length||ovSkillSources(true).length),
     note:t('ovTrigNote'),none:t('ovTrigNone')};
+  const passiveSources=ovSkillSources(false);
 
   /* 宝石缺口：按「满孔 + 21 级」基准，列空孔与未满级孔位 */
   let all=0,filled=0,low=0;
@@ -2577,7 +2591,7 @@ function overviewData(M){
       if(CLASSES[p[0]]&&CLASSES[p[0]].traits[p[1]])traits.push(((g==='utl'||g==='asc')?t('grp_uti'):t('grp_'+g))+' '+traitName(p[0],p[1]));
     });
   });
-  return {rows:rows,wpn:wpn,trigger:trigger,gap:gap,skills:skills,traits:traits,
+  return {rows:rows,wpn:wpn,trigger:trigger,passiveSources:passiveSources,gap:gap,skills:skills,traits:traits,
     affixNote:t('ovAffixNote'),gapNote:t('ovGapNote')};
 }
 function ovTableHtml(rows,wpn,note){
@@ -2600,10 +2614,11 @@ function characterOverviewHtml(M){
   out.push('<div class="ov-wrap"><div class="ov-head"><h3>'+t('ovTitle')+'</h3></div>');
   out.push('<div class="ov-head"><h4>'+t('ovPassiveTitle')+'</h4></div>');
   out.push(ovTableHtml(O.rows,O.wpn,O.affixNote));
+  if(O.passiveSources.length)out.push('<div class="ov-sub"><b>'+t('ovSourceTitle')+'</b></div>'+ovChips(O.passiveSources));
   out.push('<div class="ov-sep"><div class="ov-head"><h4>'+t('ovTriggerTitle')+'</h4></div>');
   out.push(ovTableHtml(T.rows,null,T.note));
   if(!T.hasAny)out.push('<p class="ov-note">'+escHtml(T.none)+'</p>');
-  if(T.sources.length)out.push('<div class="ov-sub"><b>'+t('ovColOther')+'</b></div>'+ovChips(T.sources.slice(0,10))+(T.sources.length>10?'<span class="ov-sub">+'+(T.sources.length-10)+'</span>':''));
+  if(T.sources.length)out.push('<div class="ov-sub"><b>'+t('ovSourceTitle')+'</b></div>'+ovChips(T.sources));
   out.push('</div>');
 
   const g=O.gap;
@@ -5649,9 +5664,10 @@ function shareBuildLines(){
   }
   const T=O.trigger, pRows=fmtShareRows(O.rows);
   pRows.push(t('ovWpn')+'：'+O.wpn.total+(O.wpn.parts?'（'+O.wpn.parts+'）':''));
+  if(O.passiveSources.length)pRows.push(t('ovSourceTitle')+'：'+O.passiveSources.join('；'));
   L.push({h:t('ovPassiveTitle'),t:pRows.join('\n')+'\n'+O.affixNote});
   const tRows=fmtShareRows(T.rows);
-  if(T.sources.length)tRows.push(t('ovColOther')+'：'+T.sources.slice(0,8).join('、')+(T.sources.length>8?'…':''));
+  if(T.sources.length)tRows.push(t('ovSourceTitle')+'：'+T.sources.join('；'));
   if(!T.hasAny)tRows.push(T.none);
   L.push({h:t('ovTriggerTitle'),t:tRows.join('\n')+'\n'+T.note});
   const g=O.gap;
