@@ -1250,7 +1250,7 @@ const ZH={
  shareTitle:'分享配装到 B 站动态', shareCopied:'文案已复制', shareSaved:'图片已保存',
  shareDl:'下载图片', shareCopy:'复制文案', shareOpen:'打开 B 站动态',
  shareHead:'恶意不息 · 配装分享', shareSub:'{d} 生成', shareFooter:'由 恶意不息模拟器 生成',
- shareSecLoad:'武器与职业', shareSecGear:'装备与戒指',
+ shareSecCls:'职业（特质）', shareSecWpn:'武器（主手 / 副手符文与技能）', shareSecGear:'装备（宝石与附魔）', shareSecCore:'核心', shareLblClass:'职业', shareLblTrait:'特质', shareLblGem:'宝石', shareLblAffix:'附魔',
  shareHint:'①「下载图片」保存图文卡片 → ②「复制文案」 → ③「打开 B 站动态」登录后粘贴文字并上传图片发布（浏览器页面无法代登录 B 站，最后一步需手动完成）。',
  prBtn:'投稿', prTip:'把当前配装投稿到 {owner}/{repo}（创建合并请求）', prTitle:'投稿配装（创建合并请求）',
  prCfgIntro:'投稿配装：填写 GitHub 令牌后，可一键把当前配装作为合并请求提交到仓库（请求描述会附带完整配装汇总）。令牌只保存在本机浏览器。',
@@ -1432,7 +1432,7 @@ const EN={
  shareTitle:'Share build to Bilibili', shareCopied:'Text copied', shareSaved:'Image saved',
  shareDl:'Save image', shareCopy:'Copy text', shareOpen:'Open Bilibili',
  shareHead:'No Rest for the Wicked · Build', shareSub:'generated {d}', shareFooter:'made with the NRFTW Simulator',
- shareSecLoad:'Weapon & class', shareSecGear:'Gear & rings',
+ shareSecCls:'Class (Traits)', shareSecWpn:'Weapons (Main / Off-hand Runes & Skills)', shareSecGear:'Gear (Gems & Affixes)', shareSecCore:'Cores', shareLblClass:'Class', shareLblTrait:'Traits', shareLblGem:'Gems', shareLblAffix:'Affixes',
  shareHint:'1) Save the card image 2) Copy the text 3) Open bilibili dynamic page, paste and upload (the page cannot post on your behalf).',
  prBtn:'Submit', prTitle:'Submit build (create a PR)',
  prCfgIntro:'Build submission: enter a GitHub Token to submit the current build as a Pull Request (the PR description includes the full build summary). The token is stored locally only.',
@@ -5667,62 +5667,113 @@ function importBuildFile(file){
   rd.readAsText(file,'utf-8');
 }
 
-function shareWeaponText(){
-  const w=S.gear.weapon&&WEAPON_ITEM_BY_EN[S.gear.weapon];
-  return (w?itemZh(w)+'（'+wName(S.mainW)+'·'+(w.h?t('h2h'):t('h1h'))+'）':wName(S.mainW))
-    +'｜职业：'+clsName(CLASSES[S.cls]||CLASSES[0]);
+function shareOffItemName(){
+  if(S.gear.offhand){
+    const sh=SHIELD_ITEM_BY_EN[S.gear.offhand],trk=TRINKET_ITEM_BY_EN[S.gear.offhand];
+    return itemZh(sh||trk||S.gear.offhand);
+  }
+  return +S.offW?wName(+S.offW):t('offNone');
 }
 function shareOffText(){
   if(S.gear.offhand){
     const sh=SHIELD_ITEM_BY_EN[S.gear.offhand],trk=TRINKET_ITEM_BY_EN[S.gear.offhand];
     const it=sh||trk;
+    if(!it)return shareOffItemName();
     return itemZh(it)+(sh?'（'+wName(+S.offW)+'）':'（'+t('trkTag')+'）');
   }
   return +S.offW?wName(+S.offW):t('offNone');
 }
-/* 分享文案与卡片统一以「汇总」为准：与页面共用 overviewData，不再另列逐孔宝石清单 */
-function shareBuildLines(){
-  const M=bodyModel(), O=overviewData(M), L=[];
-  L.push({h:t('shareSecLoad'),t:shareWeaponText()});
-  const ov=O.rows.map(function(r){
-    const s=t('ovGrpPassive')+' '+r.g.gem+' / '+r.g.affix+' → '+r.g.total
-      +' ｜ '+t('ovGrpTrigger')+' '+r.t.gem+' / '+r.t.affix+' → '+r.t.total;
-    const cells=r.sources||[];
-    return r.label+'：'+s+(cells.length?'（'+cells.slice(0,3).join('；')+(cells.length>3?'…':'')+'）':'');
+/* 分享：按 职业（特质）/ 武器（符文与技能）/ 装备（宝石与附魔）/ 核心 四板块平铺列举，不做评价与汇总 */
+function shareAffixText(e0){
+  const id=(e0&&typeof e0==='object')?e0.id:e0;
+  const c=id?AFFIX_BY_NAME[id]:null;
+  if(!c)return id?String(id):'';
+  const rng=c[6]||'';
+  return (c[1]||'').replace('{0}',rng?'['+rng+']':'');
+}
+function shareGemList(key){
+  const gs=(S.slots[key]&&S.slots[key].gems)||[], out=[];
+  gs.forEach(function(sock){
+    if(!sock)return;
+    const lv=socketLv(sock);
+    out.push(gemName(sock.gem)+(LANG==='en'?' Lv'+lv:' '+lv+' 级'));
   });
-  ov.push(O.affixNote);
-  L.push({h:t('ovTitle'),t:ov.join('\n')});
-  const src=[];
-  if(O.passiveSources.length)src.push(t('ovGrpPassive')+'：'+O.passiveSources.join('；'));
-  if(O.triggerSources.length)src.push(t('ovGrpTrigger')+'：'+O.triggerSources.join('；'));
-  if(src.length)L.push({h:t('ovSourceTitle'),t:src.join('\n')});
-  const g=O.gap;
-  L.push({h:t('ovGemGap'),t:[g.stats,
-    t('ovGapEmpty')+'：'+(g.missList.length?g.missList.join('、'):t('ovGapNone')),
-    t('ovLow')+'：'+(g.lowList.length?g.lowList.join('、'):t('ovLowNone')),
-    t('ovUnused')+'：'+(g.unused.length?g.unused.join('、'):t('ovUnusedNone')),
-    O.gapNote].join('\n')});
-  L.push({h:t('sumRunes'),t:O.skills.length?O.skills.join(' / '):'—'});
-  L.push({h:t('sumTraits'),t:O.traits.length?O.traits.join(' / '):'—'});
-  const gearArr=[];
-  {
-    const go=S.gear.offhand&&(SHIELD_ITEM_BY_EN[S.gear.offhand]||TRINKET_ITEM_BY_EN[S.gear.offhand]);
-    gearArr.push(slotName('offhand')+'：'+(go?itemZh(go)+'（'+(+S.offW?wName(+S.offW):t('trkTag'))+'）':(+S.offW?wName(+S.offW):t('offNone'))));
+  return out.join(LANG==='en'?', ':'、');
+}
+function shareAffixList(key){
+  const v=enchShape(key), out=[];
+  function push(e0){if(!e0)return;const s=shareAffixText(e0);if(s)out.push(s);}
+  (v.n||[]).forEach(push);
+  (v.c||[]).forEach(push);
+  return out;
+}
+function shareMainWeaponBase(){
+  const w=S.gear.weapon&&WEAPON_ITEM_BY_EN[S.gear.weapon];
+  return w?itemZh(w):wName(S.mainW);
+}
+function shareMainWeaponText(){
+  const w=S.gear.weapon&&WEAPON_ITEM_BY_EN[S.gear.weapon];
+  const ty=(w?w.h:isTwoH(S.mainW))?t('h2h'):t('h1h');
+  return w?itemZh(w)+'（'+wName(S.mainW)+' · '+ty+'）':wName(S.mainW)+'（'+ty+'）';
+}
+function shareBuildLines(){
+  const none=t('ovNone'), L=[], sep=LANG==='en'?', ':'、';
+  /* 1. 职业（特质） */
+  const cls=[t('shareLblClass')+'：'+clsName(CLASSES[S.cls]||CLASSES[0])];
+  let nTr=0;
+  ['off','def','utl','asc'].forEach(function(g){
+    const arr=(S.ts[g]||[]).map(function(id){
+      if(!id)return '';
+      const p=parseTrait(id), ci=p[0], ti=p[1];
+      if(!CLASSES[ci]||!CLASSES[ci].traits[ti])return '';
+      nTr++;
+      const nm=traitName(ci,ti), cn=clsName(CLASSES[ci]);
+      return LANG==='en'?nm+' ('+cn+')':nm+'（'+cn+'）';
+    }).filter(Boolean);
+    if(arr.length)cls.push(t('grp_'+g)+'：'+arr.join(sep));
+  });
+  if(!nTr)cls.push(t('shareLblTrait')+'：'+none);
+  L.push({h:t('shareSecCls'),t:cls.join('\n')});
+
+  /* 2. 武器（主手 / 副手 符文与技能） */
+  const wpn=[t('mainTag')+'：'+shareMainWeaponText()];
+  S.rm.forEach(function(id,i){if(id)wpn.push(t('mainTag')+' '+(i+1)+'：'+abName(id));});
+  wpn.push(t('offTag')+'：'+shareOffText());
+  S.ro.forEach(function(id,i){if(id)wpn.push(t('offTag')+' '+(i+1)+'：'+abName(id));});
+  L.push({h:t('shareSecWpn'),t:wpn.join('\n')});
+
+  /* 3. 装备（宝石与附魔） */
+  const gear=[];
+  function pushItem(label,name,key){
+    gear.push(label+'：'+(name||none));
+    const gl=shareGemList(key), af=shareAffixList(key);
+    gear.push('　'+t('shareLblGem')+'：'+(gl||none));
+    gear.push('　'+t('shareLblAffix')+'：'+(af.length?af.join('；'):none));
   }
-  ORDER_1H.forEach(function(sk){
-    if(sk==='weapon'||sk==='offhand')return;
-    const gg=S.gear[sk];
-    gearArr.push(slotName(sk)+'：'+(gg?itemZh(ARMOR_BY_NAME[gg]||gg):'—'));
+  pushItem(slotName('weapon'),shareMainWeaponBase(),'weapon');
+  pushItem(slotName('offhand'),shareOffItemName(),'offhand');
+  ['head','chest','hands','legs'].forEach(function(k){
+    const gg=S.gear[k];
+    pushItem(slotName(k),gg?itemZh(ARMOR_BY_NAME[gg]||gg):none,k);
   });
   const rg=S.rings.filter(Boolean).map(function(n){return itemZh(RING_BY_EN[n]||n);});
-  gearArr.push(t('ringsTitle')+'（'+rg.length+'/3）：'+(rg.length?rg.join(' / '):'—'));
-  L.push({h:t('shareSecGear'),t:gearArr.join('\n')});
+  gear.push(t('ringsTitle')+'：'+(rg.length?rg.join(LANG==='en'?' / ':'、'):none));
+  L.push({h:t('shareSecGear'),t:gear.join('\n')});
+
+  /* 4. 核心 */
+  const cores=[];
+  S.cores.forEach(function(id,i){
+    if(i>=coreSlotsMax()||!id)return;
+    const c=CORE_BY_ID[id]; if(!c)return;
+    cores.push(c[2]+'：'+c[4]);
+  });
+  L.push({h:t('shareSecCore'),t:cores.length?cores.join('\n'):none});
   return L;
 }
 function shareText(){
   const name=S.curPreset?S.curPreset.name:'';
   const head=t('shareHead')+(name?' · '+name:'');
-  const body=shareBuildLines().map(function(l){return '【'+l.h+'】'+l.t;}).join('\n');
+  const body=shareBuildLines().map(function(l){return '【'+l.h+'】\n'+l.t;}).join('\n');
   return head+'\n'+body+'\n— '+t('shareFooter');
 }
 
