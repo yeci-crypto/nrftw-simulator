@@ -1323,10 +1323,7 @@ const ZH={
  saveFav:'收藏', presetList:'配装列表', presetTitle:'配装列表',
  saveBtn:'保存', forkBtn:'继承', presetTabUser:'自用', presetTabBuiltin:'内置',
  presetHint:'点击配装即可载入（名称 / 说明 / 注意事项会显示在标签栏上方）；「💾 保存」保存当前配装——新建、继承、导入之后即出现（当前没有对应记录时保存为新配装），有改动时也会出现；「⎘ 继承」以当前搭配创建一个新配装；内置配装只读，只能继承；配装以内部唯一标识区分、不允许重名（存在浏览器本地）。',
- presetBuiltin:'鬼人流', presetBuiltinTag:'内置', presetBuiltinDesc:'高频流血刺剑 · 剑斗士：主动挨打叠层，半管耐力以下吃增伤，靠双流血持续伤害磨血。',
- presetBuiltinNotes:'开局卖血叠层，耐力压在半管以下输出；残血用「愤怒啸叫」或副手「治疗」。宝石按 21 级保存，可逐孔切 1 级。',
- presetBrute:'暴力推进流', presetBruteDesc:'蓄力爆发 · 骑士大剑：积怨压低血线增伤，蓄力「推进」打出失衡后接暴伤收割。',
- presetBruteNotes:'循环：积怨掉血压血线 → 碎甲突刺 / 棱堡冲锋起手 → 蓄力「推进」打失衡 → 失衡窗口暴击收割。保命靠负伤野兽与吸血普攻；宝石 21 级，可逐孔切 1 级。',
+ presetBuiltinTag:'内置',
  runeScopeHint:'列出当前可用的全部技能（技能不限职业，任何武器槽均可装配）与当前武器适配的符文；不适配武器的符文不显示。',
  presetEmpty:'还没有收藏的配装：用标签栏「⎘ 继承」把当前搭配保存为新配装。',
  presetMeta:'{g} 颗宝石 · {w} · {cls} · 符文 {r}/6 · 特质 {t}/6',
@@ -1392,11 +1389,11 @@ const ZH={
   +'<li><b>融合数值</b>：同一件装备按 1+2、3+4 成对，两颗不同种宝石按各自孔位所选品质取等级平均值向下取整（每孔 1 级 或 21 级；头骨的低档按原生「小型头骨 11 级」计，与 1 级 / 21 级搭配分别为 6 级 / 16 级）；四孔 = 两条融合，在孔位之间的横向连线上显示效果；升华只提高单颗，不改变融合数值。</li>'
   +'<li><b>花岗石</b>：与黑珍珠、兽牙、陨石、头骨的「对敌人造成的韧性伤害增加」融合，按全身花岗石数量对应的保留比例衰减。</li>'
   +'<li><b>槽位升华（模拟假设，非游戏内机制）</b>：游戏内「升华」是 观察者 / 崇高余烬的独立系统——每件最多 4 次、每次随机选一条附魔并把数值提高 25%（可越过常规上限），宝石与紫装受苦词条不能作为对象。本模拟器不提供手动档位，把「升华」简化建模为按孔位自动分配的乘区：整件 3 层自动均分到该件已镶宝石的孔位（余数给靠前孔位，未镶孔不占层）——1 孔 3 层×2；2 孔 2 层×1.5＋1 层×1.2；3 孔各 1 层×1.2；4 孔 3 个×1.2、1 个未升华。固定值词条（黑珍珠/陨石/头骨）不吃升华；融合效果不受升华影响。此乘区仅用于模拟器内的方案比较，与游戏内实际数值可能不符：实机 6 颗钻石的暴击伤害（含词条）合计 243%，与模拟器按「自动升华 ×2.0、同种保留 50%」算出的 +168% 加总对不上，说明该乘区偏乐观。</li>'
-  +'<li><b>每孔品质（1 级 / 21 级）</b>：每个已镶宝石的孔位自带一组品质按钮，只有 1 级与 21 级两档，新镶宝石默认 1 级；所有单颗效果、孔位简略效果与融合数值都按各孔自己的品质实时计算。依据图鉴「品质说明」：公测可获取的成品品质只有 1 级（碎片）与 21 级（杂色），41 级净透与大型头骨仅供试算、不产出，故不再提供该档；头骨为特例，低档为原生「小型头骨 11 级」、高档为「中型头骨 21 级」。已移除标签栏的全局品质按钮。内置「鬼人流」22 颗宝石按 21 级保存，可在孔位中逐一切回 1 级。槽位按两栏排布（奇数时剩余一个横向铺满），半宽卡片内容自动折行、不横向溢出；点击槽位卡任意一处都会弹出宝石选择器（只有点品质切换按钮只切品质、点「取出」只取出，均不弹选择）。</li>'
+  +'<li><b>每孔品质（1 级 / 21 级）</b>：每个已镶宝石的孔位自带一组品质按钮，只有 1 级与 21 级两档，新镶宝石默认 1 级；所有单颗效果、孔位简略效果与融合数值都按各孔自己的品质实时计算。依据图鉴「品质说明」：公测可获取的成品品质只有 1 级（碎片）与 21 级（杂色），41 级净透与大型头骨仅供试算、不产出，故不再提供该档；头骨为特例，低档为原生「小型头骨 11 级」、高档为「中型头骨 21 级」。已移除标签栏的全局品质按钮。内置「大剑士流」9 颗宝石按 21 级保存，可在孔位中逐一切回 1 级。槽位按两栏排布（奇数时剩余一个横向铺满），半宽卡片内容自动折行、不横向溢出；点击槽位卡任意一处都会弹出宝石选择器（只有点品质切换按钮只切品质、点「取出」只取出，均不弹选择）。</li>'
   +'<li><b>连线反推（取代原「效果反推」页签）</b>：点击任意一对孔位连线中间的融合卡片任意一处即可打开反推选择器（与孔位卡一样整卡可点）：先选融合效果（可按「触发方式」：常驻 / 攻击命中 / 闪避 / 招架·格挡 / 反击 / 暴击 / 受击 / 击杀 / 失衡·硬直 / 异常积累 / 状态目标 / 自身状态；或按「最终效果」：伤害提升 / 暴击 / 异常积累 / 恢复与获取 / 屏障与防御 / 上限与消耗 / 速度 / 其他分组排序，也可搜索效果名、说明或宝石名），再从能产生该效果的宝石搭配（210 组）中点一组，直接装入这对孔位；保留两孔现有品质（空孔按 1 级）。分类由效果标题语义判定，仅供查找。</li>'
   +'<li><b>模拟假设（非图鉴原文）</b>：图鉴不提供各装备实际孔位数，本模拟器默认主手 4 孔、副手 2 孔（各部位均可调 1–4 孔，副手孔位由所选装备决定：盾牌最多 4 孔、烟斗最多 3 孔、其他副手不可打孔——副手也不支持融合（均为实测补充 2026-12-25））；纸娃娃已移除单手 / 双手切换，六个部位始终全部生效。同一件装备的孔位按相邻两孔成对融合（1+2、3+4；四孔即两次融合，单数末尾一孔不融合），每对放两颗不同种宝石触发一条融合效果，且与单颗效果并存累加。以上为模拟口径，用于估算与对比。</li>'
   +'<li><b>职业与特质数据</b>：取自 WCKD 职业图鉴 BUILD 36880 —— 24 个职业、每职业 16 条特质（阶级 1–4 阶、费用与进攻 / 防御 / 辅助 / 升华分类）、职业专属技能与 221 条符文（中英文名称与说明、适配武器）。机制据维基（开发访谈 / 2025-11 问答）：职业由当前武器原型决定、无锁定；升级职业解锁特质，可跨职业自由混用。</li>'
-  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业专属技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部职业专属 / 全部技能」，跨职业挑选技能（内置「鬼人流」即刺剑·剑斗士带闪现打击、愤怒啸叫、余震、屠戮）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。槽位与宝石槽位同布局——两栏排布（奇数剩余横向铺满），半宽卡片自动折行；槽位卡不再显示「主手 1 / 进攻 1」等序号，名称与类别 / 消耗 / 费用信息同一行显示、说明在下一行；整张已选槽位卡任意处点击即可打开选择器，右上角「取出」移除（点「取出」不弹选择器）。所有选择器打开时自动滚动并高亮到当前已选项。</li>'
+  +'<li><b>特质面板（纸娃娃左下）</b>：点击纸娃娃左下的「特质」面板，右侧工作区即显示符文技能与特质搭配（取代原顶部页签）；再点任意装备部位即回到宝石镶嵌。布局按游戏界面——① 武器绑定——点主手 / 副手武器槽打开选择器（与特质选择同样的模态方式），武器决定职业（法杖 / 魔杖由 4 个法系职业共用，武器选择器内与槽位下方均可切换职业）；单手武器为 4 主手槽 + 可选副手（无副手或轻 / 中 / 重盾，2 槽仅在装备副手时可用）；双手武器主手 4 槽与副手 2 槽同时开放，副手槽共用本武器适配符文。主手槽默认列本职业专属技能与适配该武器的符文，选择器顶部可切换范围「适配当前 / 全部职业专属 / 全部技能」，跨职业挑选技能（内置「大剑士流」为主手大剑带「推进」「棱堡冲锋」）。② 特质槽——进攻 2、防御 2、辅助 / 升华 2（合并一行，各 1 槽，共 6），跨职业任选；特质选择器按职业分组，顶部职业筛选为「全部职业 + 24 职业」带图标的按钮条（替代系统下拉），可叠加搜索。③ 每个已选符文 / 技能与特质的槽位卡内直接显示其完整说明（取代原底部「搭配汇总」区块）。④ 武器、职业、符文 / 技能、特质的文字前均带图标：特质直接使用其所属职业的图标（武器 / 职业 / 符文图标取自职业图鉴）。槽位与宝石槽位同布局——两栏排布（奇数剩余横向铺满），半宽卡片自动折行；槽位卡不再显示「主手 1 / 进攻 1」等序号，名称与类别 / 消耗 / 费用信息同一行显示、说明在下一行；整张已选槽位卡任意处点击即可打开选择器，右上角「取出」移除（点「取出」不弹选择器）。所有选择器打开时自动滚动并高亮到当前已选项。</li>'
   +'<li><b>模拟设定</b>：双手 / 单手分类依维基武器分类（巨剑、巨斧、大锤、大棒、曲大剑、戟、镰刀、长棍、双匕首、拳套、弓、长弓、法杖为双手，其余单手）；进攻 2 / 防御 2 / 辅助 1 / 升华 1 的槽位按游戏界面；副手选择器目前仅收录盾牌系（项链、魔法书、烟斗等公测新增副手系列图鉴未收录，待补数据）；符文可重复装配、参考关键词映射均为模拟设定；搭配栏不参与宝石数值计算。</li>'
   +'<li><b>关键词释义</b>：效果与特质的名称、说明中的术语会高亮（悬停可看简释），反推详情与特质页「名词解释」下方列出涉及的关键词。词条共 180 余条：① 依据 恶意不息维基（元素 / 裂痕）整理的灌注、流血、瘟疫、感染、燃烧、冻结、感电、韧性 / 失衡、屏障、专注、耐力、格挡、招架、闪避等；② 取自 WCKD 职业图鉴的 150 条特质 / 符文 / 技能关键词（如 野蛮、嗜血、棱堡、狂热、狂怒、迅捷、甲壳、连击、守夜、灾疠等，中英文对照）。标「通用」的为简释；以游戏内为准。</li>'
   +'<li><b>名称</b>：带 * 的品质为暂译；⚠ 为图鉴标注的配置疑点（以游戏内实测为准）。</li>'
@@ -1404,7 +1401,7 @@ const ZH={
   +'<li><b>词条区（蓝 / 紫稀有度）</b>：词条标题栏右侧「＋ 添加附魔词条」按预算（4 − 宝石孔数）逐条添加，预算用尽或宝石占满总槽位时不显示；词条槽位与其它槽位同风格——卡片无序号、整卡点击打开词条选择器更换（同名词条每件限 1 条，当前词条自动滚动并高亮），右上角「取出」移除；两栏排布（奇数最后一张横向铺满）。紫装另有 2 条紫色边框的「受苦」槽（负面词条池，同样整卡点击选择 / 取出）。选择器按当前部位掩码过滤（数据：公测训练器词条规则表，1,010 条全量汉化）；每条含说明（{0} 为掉落等级 0→10 的随机数值区间）、适用部位、掉落等级与概率；「职业专属词条」（职业专属）由派系特质解锁。装备上每个词条数值随机骰出，模拟器不做附魔模拟、仅作配装参考。</li>'
   +'<li><b>同件装备不可镶嵌同名宝石（实测补充 2026-12-25）</b>：图鉴与维基均未记载、由游戏内实测确认——同一件装备的孔位不能插入同名宝石（跨装备不受限，同种保留比例照常计算）。选择器对同件已镶宝石置灰，融合反推装入同样校验；内置配装已按「融合对跨部位再分配」逻辑重排：全部融合效果保留、每件装备内宝石互不相同。</li><li><b>附魔词条跨装备叠加（实测补充 2026-12-26）</b>：维基（nrftw.wiki.gg《修改装备》/《附魔列表》）与 norestforthewicked.gg 公测数据库只写了「同一件装备内同组词条互斥」，均未说明跨装备怎么算。实测结论：跨装备的同名暴击类词条可叠加、直接相加——4 件护甲的「暴击几率增加」30+30+10+10＝80%，再加锋锐核心 +10%、厚羽套装与基础约 +7%，角色面板静态暴击几率正是 97%；同时 4 条「暴击伤害增加」20+20+65+65 与 6 颗钻石合计后面板显示 243%（与模拟器宝石口径的差距见上文「槽位升华」条）。模拟器只做词条池/区间展示，不合计面板数值，此条仅作口径记录。</li>'
   +'<li><b>核心面板（纸娃娃右下）</b>：点击「核心」打开塞利姆核心（职业专属核心，数据取自 norestforthewicked.gg 公测数据：63 条核心条目与进度表）。30 级全点核心为 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量。每个核心占用 1 槽并消耗容量（容量 1–4，卡片有标注），同名核心唯一；装备总容量每超上限 1 点，受到伤害 +10%（超载时面板顶部红字警示）。部分核心（派系 40 特质档与 3 枚脓液核心）公测标注「当前不可用」，选择器内置灰。中文名与说明为暂译。核心槽按两栏排布（每行两槽，奇数时末尾一槽横向铺满）；槽位卡无序号，名称与英文名 / 容量同行显示；整卡点击更换、右上角「取出」移除，选择器打开时自动滚动到当前核心。配装快照会保存核心与脓液解锁状态。</li>'
-  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部唯一标识区分、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地存储。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（含内置「鬼人流」预设：刺剑·剑斗士 + 闪现打击/愤怒啸叫/余震/屠戮 + 六特质 + 武器 / 防具 / 副手六部位宝石搭配，22 颗宝石按 21 级）；另内置两套骑士大剑：「暴力推进流」（蓄力「推进」单发 + 失衡暴伤）与「大剑士流」（暴击修正版：护甲/烟斗紫装 1 孔各带 3 条词条，武器白 4 孔锁 石英+陨石 闪电灌注，6 颗钻石按 21 级堆暴伤 +168%，核心 锋锐/修补匠/凶猛/静息/生命 共 10 容量含脓液解锁））；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
+  +'<li><b>配装保存 / 继承与清空</b>：每套配装以内部唯一标识区分、名称不允许重复。「⎘ 继承」以当前搭配创建一个新配装（自动命名去重，继承后即视为有改动）；「💾 保存」保存当前配装——新建、继承、导入后即出现（当前没有对应记录时保存为新配装），有改动时也会出现（名称 / 说明 / 注意事项可在此修改）；内置配装只读，只能继承不能保存。保存内容含当前宝石镶嵌（六部位孔位、宝石、每孔品质与自动升华）与符文技能搭配（主/副手武器、职业、主副手符文/技能、特质槽）与装备选择，存于浏览器本地存储。载入配装后，其名称、说明与注意事项显示在标签栏上方。配装列表可载入、改名或删除已存配装（内置「大剑士流」：骑士大剑·骑士 + 主手「推进」「棱堡冲锋」+ 六特质 + 护甲/烟斗紫装 1 孔各带 3 条词条、武器白 4 孔 石英+陨石 闪电灌注，9 颗宝石按 21 级，核心 锋锐/修补匠/凶猛/静息/生命 共 10 容量含脓液解锁）；「清空全部」同时清空宝石与符文技能搭配并收起配装信息条，不影响已存配装。界面仅保留中文（已移除中英切换）。</li>'
   +'<li><b>装备部位选择（宝石融合页）</b>：右侧面板跟随纸娃娃选中的部位显示对应的装备选择——选中「武器」时可从 192 把具体武器中挑选（中文名取自公开测试版官方中文数据，BUILD 27503322），选择决定武器类型进而决定职业；选中「副手」时可从 35 面盾牌（轻 / 中 / 重盾）与 26 件其他副手（烟斗 / 箭袋 / 饰品，公测新增、无符文槽仅作记录）中选择；选中头 / 胸 / 手 / 腿时可从 474 件护甲中按布 / 皮 / 锁 / 板分类挑选。装备选择仅作配装记录、不影响宝石数值计算；配装收藏会保存装备选择。</li>'
   +'</ul>'
 };
@@ -1504,10 +1501,7 @@ const EN={
  corePickTitle:'Pick a core', coreSlotN:'Core {n}', coreCapTag:'cap {v}', coreOff:'unavailable', coreWorn:'equipped', coreUnlock:'unlock', corePickNote:'Data: norestforthewicked.gg PTR (63 cores + progression, Open Beta); translations provisional; in-game values prevail. At Lv30 with all points in cores: 5 slots / 8 capacity; each point of capacity over the limit adds +10% damage taken.',
  saveFav:'Favorite', saveBtn:'Save', forkBtn:'Inherit', presetList:'Loadouts', presetTitle:'Loadouts', presetTabUser:'Mine', presetTabBuiltin:'Built-in',
  presetHint:'Click a loadout to load it (its name / description / notes appear above the tab bar); 💾 Save stores the current build — it appears after New / Inherit / Import (saved as a new loadout when there is no matching record) and whenever there are changes; ⎘ Inherit creates a new loadout from the current build; built-ins are read-only (Inherit only); loadouts are identified by an internal UUID and names must be unique (stored in browser storage).',
- presetBuiltin:'Oni Style', presetBuiltinTag:'built-in', presetBuiltinDesc:'Fast-hitting bleed rapier · Fencer: take hits on purpose to stack Savagery / Fervor / Carapace; keep stamina under half for the standing damage bonus, double bleed buildup grinds enemies down; Heart Demon full-stack burst with a 20% mitigation window.',
- presetBuiltinNotes:'Rotation: take a few hits to stack → open with Blink Strike to trigger the Jagged Wound bloodlust window → fast normal attacks to dump Bloodlust and apply bleed (double buildup stacks the DOT faster); deliberately keep stamina below half for the damage bonus — regen comes from attacking (Jade Ring), being hit (offhand+hands), kills (helm) and staggers (legs), so no need to hoard; trade blows during Heart Demon without dodging; heal with Wrathful Scream (25%) or the offhand Heal when low. Offhand runes: Heal + Throw. Rings: Fierce / Jade / Solace. Armor: Gilded Spearman plate (Healing + Melee Damage theme, amplifies Scream/offhand Heal; armor 44 close to Silence); gems stored at Lv.21, flip per socket to Lv.1.',
- presetBrute:'Brute Charger', presetBruteDesc:'Charged burst · Knight greatsword: damage from charged Push hits (turn damage taken into damage dealt) + high poise damage to stagger fast and cash in stagger crits; sustain from Accumulated Grudge (HP loss to stamina), Wounded Beast (damage taken becomes recoverable life, +poise) and the Heart Demon full-stack window; Jagged Wound makes post-push normal attacks lifesteal.',
- presetBruteNotes:'Loop: Accumulated Grudge passively lowers HP (standing low-HP damage +20~40%) → open with Shatter Thrust / Bastion Charge → charged Push (Defense slot can swap Grudge for Paladin Counterweight: hits taken mid-charge become +25% damage) → high poise damage staggers fast → cash the stagger window with crit damage +20~40% → Jagged Wound lifesteal on normal attacks. Survival: Wounded Beast converts damage taken to recoverable life + poise; Feather+Ward keeps charges uninterruptible; stamina regen from Grudge / staggers / kills / hits taken. Weapon: Corpse-Smeared Blade (2H plague greatsword); armor: Eggs set (plate, Retaliation + Crit Chance theme — crit feeds the build, retaliation synergizes with Counterweight); off-hand Radiant Star (light shield) — two-handers can still equip an off-hand, with Heal (25% max HP) + Throw in the off-hand rune slots. Rings: Fierce (damage after being hit) / Stone Tusk (resistance + poise defense) / Solace (recoverable life, synergizes with Wounded Beast). Gem logic: big single hits → crit rate (Quartz+Diamond) and stagger crit damage (Diamond+Fang) pay off most; poise damage speeds staggers; low-HP damage fits Grudge self-drain (Marble single is out-of-combat regen — a necessary cost); full-stamina damage dropped (charges eat stamina); gems at Lv.21, flip per socket to Lv.1.',
+ presetBuiltinTag:'built-in',
  runeScopeHint:'Lists all usable skills (skills are not class-restricted and fit any weapon socket) plus runes matching the current weapon; incompatible runes are hidden.',
  presetEmpty:'No saved loadouts yet: use ⎘ Inherit on the tab bar to store the current build as a new loadout.',
  presetMeta:'{g} gems · {w} · {cls} · runes {r}/6 · traits {t}/6',
@@ -1573,7 +1567,7 @@ const EN={
   +'<li><b>Fusion value</b>: two different gem types average their levels, rounded down, each at its own socket’s chosen quality (Lv.1 or Lv.21; Skull’s low tier counts as the native Small Skull Lv.11, giving Lv.6 / Lv.16 with Lv.1 / Lv.21). Exalt boosts single gems only, never fusion values. Sockets pair up as 1+2 and 3+4 (four sockets = two fusions), shown on the horizontal connector between the two sockets.</li>'
   +'<li><b>Granite</b>: fusions with Black Pearl, Fang, Meteorite or Skull that add stagger damage decay with the total granite count on the character.</li>'
   +'<li><b>Socket exalt (auto)</b>: in game, exalting an item randomly upgrades one enchant or gem socket, with 3 layers per item and repeatable on the same socket &mdash; players cannot pick per socket. This simulator offers no manual selector and auto-spreads the 3 layers over the socketed gem slots of each item (remainder to earlier sockets, empty sockets take none): 1 gem = 3 layers &times;2; 2 gems = 2+1 layers &times;1.5/&times;1.2; 3 gems = 1 layer each &times;1.2; 4 gems = three &times;1.2 and one unexalted. Fixed-value stats (Black Pearl / Meteorite / Skull) ignore exalt; fusion values are unaffected. Simulator assumption; in game the assignment is random.</li>'
-  +'<li><b>Per-socket quality (Lv.1 / Lv.21)</b>: every socketed gem has its own Lv.1 / Lv.21 buttons, new gems default to Lv.1, and all single effects, short labels and fusion values use each socket’s own quality. Per the atlas quality note, the beta drops only Lv.1 (Chipped) and Lv.21 (Mottled); Lv.41 Clear and Large Skull are forecast-only and never drop, so they are gone. Skull is special: its low tier is the native Small Skull Lv.11 and its high tier is Medium Skull Lv.21. The global quality toggle on the tab bar was removed. The built-in Oni Style stores its 22 gems at Lv.21; flip any socket back to Lv.1 individually.</li>'
+  +'<li><b>Per-socket quality (Lv.1 / Lv.21)</b>: every socketed gem has its own Lv.1 / Lv.21 buttons, new gems default to Lv.1, and all single effects, short labels and fusion values use each socket’s own quality. Per the atlas quality note, the beta drops only Lv.1 (Chipped) and Lv.21 (Mottled); Lv.41 Clear and Large Skull are forecast-only and never drop, so they are gone. Skull is special: its low tier is the native Small Skull Lv.11 and its high tier is Medium Skull Lv.21. The global quality toggle on the tab bar was removed. The built-in Greatsword build stores its 9 gems at Lv.21; flip any socket back to Lv.1 individually.</li>'
   +'<li><b>Connector reverse lookup (replaces the old Reverse tab)</b>: click the card in the middle of any socket-pair connector to open the picker: choose a fusion effect first (group and sort by trigger — passive / on attack / dodge / parry·block / retaliation / crit / when hit / on kill / stagger / buildup / vs. afflicted / self condition — or by outcome — damage / crit / buildup / restore & gain / barrier & defense / caps & costs / speed / other — and search effect names, notes or gem names), then pick one of the 210 gem pairs that produce it to socket the pair right away; both sockets keep their current quality (empty ones use Lv.1). Categories are inferred from effect titles for lookup only.</li>'
   +'<li><b>Simulator assumptions (not from the atlas)</b>: the atlas does not list real socket counts, so this simulator defaults to 4 sockets on the main hand and 2 on the off-hand (every slot adjustable 1–4, off-hand 1–3); the paper doll no longer has a one-handed / two-handed toggle and all six slots are always active. Sockets in one item fuse in adjacent pairs (1+2, 3+4; four sockets give two fusions, an odd last socket does not fuse), each pair of different gem types giving one fusion effect on top of the single effects. These are modelling choices for estimation and comparison.</li>'
   +'<li><b>Class &amp; trait data</b>: from the WCKD Class Atlas BUILD 36880 — 24 classes, 16 traits per class (tier T1–T4, cost, Offensive / Defensive / Utility / Ascension), class-only Cerim skills and 221 runes (Chinese and English names and descriptions, compatible weapons). Mechanics per the wiki (Development Insights / Nov 2025 Q&amp;A): the active weapon archetype determines the class with no lock-in; leveling a class unlocks traits that mix freely across classes.</li>'
@@ -2819,7 +2813,7 @@ function distributePairs(spec){
   rec(0);
   return best;
 }
-function builtinPresetData(bi){
+function builtinPresetData(){
   function g(gem,tier,ex){return {gem:gem,tier:1,ex:ex||0};}
   /* built-in preset gems use Lv.21 (tier 1); new gems default to Lv.1 (tier 0) */
   function sl(gems){const arr=gems.slice();while(arr.length<4)arr.push(null);return {cap:4,gems:arr};}
@@ -2834,56 +2828,7 @@ function builtinPresetData(bi){
   }
   const st=freshState();
   let loadout;
-  if(bi===1){
-    /* 暴力推进流：骑士大剑 · 蓄力推进（融合对经跨部位再分配，同件无重复宝石；副手留空） */
-    const load=distributePairs([
-      ['weapon',1,7],   /* 暴击率（石英实际=物理伤害） */
-      ['weapon',4,10],  /* 反击流血 */
-      ['chest',4,15],   /* 低血增伤 */
-      ['chest',10,12],  /* 韧性伤害 */
-      ['legs',9,13],    /* 耐耗-10% */
-      ['legs',9,12],    /* 失衡回耐 */
-      ['hands',10,13],  /* 受伤获耐 */
-      ['hands',11,18],  /* 打断- */
-      ['head',7,9],     /* 击杀回耐 */
-      ['head',7,10]     /* 失衡暴伤 */
-    ]);
-    if(load){
-      Object.keys(load).forEach(function(k){
-        const gems=[];
-        load[k].forEach(function(pr){gems.push(g(pr[0]));gems.push(g(pr[1]));});
-        if(k==='offhand'){while(gems.length<2)gems.push(null);st.slots.offhand={cap:2,gems:gems};}
-        else st.slots[k]=sl(gems);
-      });
-    }else{
-      st.slots.weapon=sl([g(1),g(7),g(4),g(10)]);
-      st.slots.chest=sl([g(4),g(15),g(10),g(12)]);
-      st.slots.legs=sl([g(9),g(13),null,g(12)]);
-      st.slots.hands=sl([g(10),g(13),g(11),g(18)]);
-      st.slots.head=sl([g(7),g(9),null,g(10)]);
-      st.slots.offhand={cap:2,gems:[null,null]};
-    }
-    loadout={
-      mainW:14,offW:'38',cls:classIdByZh('骑士'),
-      rm:[skillId('推进'),skillId('裂地者'),skillId('碎甲突刺'),skillId('绝不留情')],
-      ro:['1333182968031559806','3301092673295148571'], /* 副手: 治疗（牧师通用技能）+ 投掷（掷矛符文） */
-      ts:{
-        off:[traitIdByZh('游侠','参差伤口'),traitIdByZh('狂战士','负伤野兽')],
-        def:[traitIdByZh('野蛮人','正面迎击'),traitIdByZh('野蛮人','积怨')],
-        utl:[traitIdByZh('狂战士','怒火攻心')],
-        asc:[traitIdByZh('野蛮人','心魔')]
-      },
-      gear:{
-        weapon:'Corpse-Smeared Blade',
-        offhand:'Radiant Star',
-        head:'Crown Of The Egg',
-        chest:'Champion Of The Egg',
-        hands:'Clutch Of The Egg',
-        legs:'Legs Of The Egg'
-      },
-      rings:['Fierce Ring','Stone Tusk Ring','Solace Ring']
-    };
-  }else if(bi===2){
+  {
     /* 大剑士流 · 暴击修正版：骑士大剑 · 护甲全紫 1 孔吃 3 条词条（4 条暴击几率 + 3 条暴击伤害 + 循环），
        武器白 4 孔双融合保 石英+陨石 闪电灌注，烟斗紫 1 孔 3 词条，核心换 凶猛+静息 修耐力循环 */
     function sl1(gm){return {cap:1,gems:[g(gm)]};}
@@ -2942,70 +2887,17 @@ function builtinPresetData(bi){
         ],c:[null,null]}
       }
     };
-  }else{
-    /* 鬼人流：刺剑 · 剑斗士 · 挨打反击（融合对经跨部位再分配，同件无重复宝石） */
-    const load=distributePairs([
-      ['weapon',4,5],   /* 流血灌注 */
-      ['weapon',4,10],  /* 反击流血 */
-      ['chest',2,13],   /* 耐力低于50%增伤 */
-      ['chest',4,12],   /* 流血积累 */
-      ['legs',9,12],    /* 失衡回耐 */
-      ['legs',9,13],    /* 耐耗-10% */
-      ['hands',10,13],  /* 受伤获耐 */
-      ['hands',11,18],  /* 打断- */
-      ['head',7,9],     /* 击杀回耐 */
-      ['head',4,12]     /* 流血积累（与另一件叠加） */
-    ]);
-    if(load){
-      Object.keys(load).forEach(function(k){
-        const gems=[];
-        load[k].forEach(function(pr){gems.push(g(pr[0]));gems.push(g(pr[1]));});
-        st.slots[k]=sl(gems);
-      });
-      /* 副手不支持融合：翡翠+兽牙作两颗单颗（轻盾最多 4 孔，此处 2 孔） */
-      st.slots.offhand={cap:2,gems:[g(9),g(10)]};
-    }else{
-      st.slots.weapon=sl([g(4),g(5),null,g(10)]);
-      st.slots.chest=sl([g(2),g(13),g(4),g(12)]);
-      st.slots.legs=sl([g(9),g(12),null,g(13)]);
-      st.slots.hands=sl([g(10),g(13),g(11),g(18)]);
-      st.slots.head=sl([g(7),g(9),g(4),g(12)]);
-      st.slots.offhand={cap:2,gems:[g(9),g(10)]};
-    }
-    loadout={
-      mainW:4,offW:'38',cls:14,
-      rm:[skillId('闪现打击'),skillId('愤怒啸叫'),skillId('余震'),skillId('屠戮')],
-      ro:['1333182968031559806','3301092673295148571'], /* 副手: 治疗（牧师通用技能）+ 投掷（掷矛符文） */
-      ts:{
-        off:[traitIdByZh('蛮兵','旧账新算'),traitIdByZh('游侠','参差伤口')],
-        def:[traitIdByZh('野蛮人','正面迎击'),traitIdByZh('野蛮人','浴血')],
-        utl:[traitIdByZh('狂战士','怒火攻心')],
-        asc:[traitIdByZh('野蛮人','心魔')]
-      },
-      gear:{
-        weapon:"Siren Queen's Horn",
-        offhand:'Radiant Star',
-        head:"Gilded Spearman's Helm",
-        chest:"Gilded Spearman's Brace",
-        hands:"Gilded Spearman's Gauntlets",
-        legs:"Gilded Spearman's Greaves"
-      },
-      rings:['Fierce Ring','Jade Ring','Solace Ring']
-    };
   }
   return {v:1,ts:Date.now(),gems:{slots:st.slots},loadout:loadout};
 }
-function builtinI18n(bi){
-  if(bi===1)return {name:t('presetBrute'),desc:t('presetBruteDesc'),notes:t('presetBruteNotes')};
-  if(bi===2)return {name:t('presetGreat'),desc:t('presetGreatDesc'),notes:t('presetGreatNotes')};
-  return {name:t('presetBuiltin'),desc:t('presetBuiltinDesc'),notes:t('presetBuiltinNotes')};
+function builtinI18n(){
+  return {name:t('presetGreat'),desc:t('presetGreatDesc'),notes:t('presetGreatNotes')};
 }
-function loadBuiltin(bi){
-  bi=bi||0;
-  applyPresetObject(builtinPresetData(bi));
+function loadBuiltin(){
+  applyPresetObject(builtinPresetData());
   /* built-ins are read-only templates: no uuid in PRESETS → Save hidden, only Inherit allowed */
-  const bi18n=builtinI18n(bi);
-  S.curPreset={uuid:'builtin'+bi,builtin:true,name:bi18n.name,tag:t('presetBuiltinTag'),desc:bi18n.desc,notes:bi18n.notes};
+  const bi18n=builtinI18n();
+  S.curPreset={uuid:'builtin2',builtin:true,name:bi18n.name,tag:t('presetBuiltinTag'),desc:bi18n.desc,notes:bi18n.notes};
   setPresetBase();
   S.saveDlg=null;S.presetOpen=false;
   render();
@@ -3093,7 +2985,7 @@ document.addEventListener('click',function(ev){
   else if(act==='cancelSave'){S.saveDlg=null;render();return;}
   else if(act==='loadPreset'){loadPreset(el.dataset.id);return;}
   else if(act==='rmPreset'){deletePreset(el.dataset.id);return;}
-  if(act==='loadBuiltin'){loadBuiltin(+el.dataset.bi||0);}
+  if(act==='loadBuiltin'){loadBuiltin();}
   else if(act==='reset'){resetAll();}
   else if(act==='sockQ'){
     const sg=S.slots[S.sel].gems[+el.dataset.i];
@@ -5267,16 +5159,16 @@ function updatePresetList(){
   const sh=function(x){return qtrim?searchHitHtml(x,q):escHtml(String(x==null?'':x));};
   const out=[];
   const bis=[];
-  [0,1,2].forEach(function(bi){
-    const bp=builtinPresetData(bi), b18=builtinI18n(bi);
-    const isCur=!!(S.curPreset&&S.curPreset.builtin&&S.curPreset.uuid==='builtin'+bi);
+  {
+    const bp=builtinPresetData(), b18=builtinI18n();
+    const isCur=!!(S.curPreset&&S.curPreset.builtin);
     const hay=hayText([b18.name,b18.desc,b18.notes,t('presetBuiltinTag'),t('presetTabBuiltin'),presetHayMeta(bp)]);
-    if(hit(hay))bis.push({bi:bi,bp:bp,b18:b18,cur:isCur});
-  });
+    if(hit(hay))bis.push({bp:bp,b18:b18,cur:isCur});
+  }
   if(bis.length){
     out.push('<div class="pick-group">'+t('presetTabBuiltin')+' <span class="badge">'+bis.length+'</span></div>');
     bis.forEach(function(x){
-      out.push('<div class="preset-row"><button type="button" class="pick-row preset-main'+(x.cur?' on':'')+'" data-act="loadBuiltin" data-bi="'+x.bi+'">'
+      out.push('<div class="preset-row"><button type="button" class="pick-row preset-main'+(x.cur?' on':'')+'" data-act="loadBuiltin">'
         +'<span class="pr-top"><b><span>'+sh(x.b18.name)+'</span></b><span class="pr-tags"><span class="pr-tag gold">'+escHtml(t('presetBuiltinTag'))+'</span><span class="pr-tag">'+escHtml(presetMetaHTML(x.bp))+'</span></span></span>'
         +'<span class="pr-desc">'+sh(x.b18.desc)+'</span>'
         +'<span class="pr-desc preset-notes-txt"><b class="pb-k">'+escHtml(t('pbNotes'))+'</b>'+sh(x.b18.notes)+'</span></button></div>');
