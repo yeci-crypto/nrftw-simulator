@@ -941,6 +941,43 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .ai-out{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);padding:10px 12px;font-size:13px;line-height:1.8;color:#f3eee5;white-space:pre-wrap;word-break:break-word;max-height:52vh;overflow:auto}
 .ai-busy{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13px;padding:4px 0}
 .ai-busy::before{content:'';width:14px;height:14px;flex:none;border:2px solid rgba(240,195,108,.3);border-top-color:var(--gold2);border-radius:50%;animation:aispin 1s linear infinite}
+/* AI 顾问对话面板 */
+.ai-card{width:min(780px,96vw);max-height:90vh}
+.ai-head-act{display:flex;gap:6px;align-items:center}
+.ai-msgs{flex:1 1 auto;min-height:180px;max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:8px 14px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.18)}
+.ai-empty{color:var(--ink3);font-size:12.5px;line-height:1.7;padding:10px 2px}
+.ai-msg{display:flex;flex-direction:column;max-width:100%}
+.ai-msg.user{align-items:flex-end}
+.ai-msg.bot{align-items:flex-start}
+.ai-bubble{max-width:88%;border:1px solid rgba(255,255,255,.14);background:rgba(240,195,108,.08);padding:7px 10px;font-size:13px;line-height:1.7;color:#f3eee5;border-radius:2px}
+.ai-bubble .ai-txt{white-space:pre-wrap;word-break:break-word}
+.ai-msg.bot .ai-txt{max-width:100%;border-left:2px solid rgba(240,195,108,.55);padding:2px 0 2px 10px;font-size:13px;line-height:1.75;color:#f3eee5;white-space:pre-wrap;word-break:break-word}
+.ai-txt b{color:var(--gold2)}
+.ai-thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.ai-thumbs.pend{margin:0 0 4px}
+.ai-thumb{position:relative;display:inline-block}
+.ai-thumb img{display:block;max-width:120px;max-height:90px;border:1px solid var(--line2);object-fit:cover}
+.ai-thumb button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;line-height:16px;padding:0;font-size:10px;border:1px solid var(--line2);background:var(--ink);color:var(--gold3);cursor:pointer;border-radius:50%}
+.ai-thumbs-note{font-size:11px;color:var(--ink3);margin-bottom:2px}
+.ai-comp{padding:8px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.ai-mode-hint{font-size:11.5px;color:var(--gold2);line-height:1.5}
+.ai-input-row{display:flex;gap:8px;align-items:stretch}
+.ai-ta{flex:1 1 auto;resize:vertical;min-height:44px;max-height:120px;line-height:1.5;font:13px/1.5 var(--font-sans)}
+.ai-send{flex:0 0 auto;align-self:stretch;padding:0 16px}
+.ai-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ai-tip{font-size:11px;color:var(--ink3)}
+.ai-imp{margin-top:6px;border:1px solid rgba(240,195,108,.35);background:rgba(0,0,0,.26);padding:8px 10px;max-width:100%}
+.ai-imp-head{font-size:12.5px;color:var(--gold2);margin-bottom:5px}
+.ai-imp-name{color:#f3eee5;font-weight:700}
+.ai-imp-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.ai-imp-tbl th{text-align:left;white-space:nowrap;vertical-align:top;color:var(--ink3);font-weight:400;padding:2px 10px 2px 0;width:1%}
+.ai-imp-tbl td{padding:2px 0;color:#f3eee5;line-height:1.6;word-break:break-word}
+.ai-imp-tbl td.miss{color:#ff9d8b}
+.ai-imp-warn{margin:5px 0 0;padding:0 0 0 16px;font-size:11.5px;color:#f0c36c;line-height:1.55}
+.ai-imp-act{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
+.ai-imp-done{margin-top:6px;font-size:12px;color:#8fe6b8}
+.ai-imp-done.mute{color:var(--ink3)}
+
 @keyframes aispin{to{transform:rotate(360deg)}}
 
 /* 装备部位选择（宝石融合页，跟随纸娃娃选中部位） */
@@ -1075,7 +1112,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <button type="button" class="btn ghost icon-btn" data-act="forkPreset" data-tip="forkBtn" title="继承"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
     <button type="button" class="btn ghost icon-btn" data-act="openShare" data-tip="shareBtn" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></button>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
-    <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="智能优化"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg></button>
+    <button type="button" class="btn ghost icon-btn" id="aiBtn" data-act="aiReview" data-tip="aiReview" disabled title="AI 顾问"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg></button>
     <button type="button" class="btn ghost icon-btn" data-act="openAICfg" data-tip="aiCfg" id="aiCfgBtn" title="配置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 0 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </div>
 </header>
@@ -1331,7 +1368,7 @@ const ZH={
  presetName:'配装 {n}', presetDelete:'删除', clearedMsg:'已新建空白配装',
  curPreset:'当前配装', pbDesc:'说明', pbNotes:'输出手法 / 注意事项', pbEmpty:'尚未选择配装 — 点击此处打开配装列表', pbEmptyHint:'点击打开',
  aiCfg:'配置', aiCfgTitle:'智能配置（DeepSeek Flash）',
- aiCfgIntro:'接入 DeepSeek 官方接口，固定使用 deepseek-flash 模型（V4.1 Flash），只需填写接口密钥（platform.deepseek.com 获取）。密钥只保存在本机浏览器本地存储，不会上传到任何服务器。填完点「测试连接」，成功后标签栏的「智能优化」才会可用。',
+ aiCfgIntro:'接入 DeepSeek 官方接口，固定使用 deepseek-flash 模型（V4.1 Flash，支持多轮对话与图片识别），只需填写接口密钥（platform.deepseek.com 获取）。密钥只保存在本机浏览器本地存储，不会上传到任何服务器。填完点「测试连接」，成功后右上角 AI 按钮即可打开对话面板。',
  aiKey:'DeepSeek 接口密钥', aiKeyShow:'显示密钥',
  aiCfgNeed:'请先填写 DeepSeek 接口密钥。',
  aiStateNone:'尚未测试：填好后点「测试连接」。', aiStateOk:'已配置并连通（deepseek-flash）。',
@@ -1339,8 +1376,10 @@ const ZH={
  aiCfgSaved:'智能配置已保存，请点「测试连接」验证。', aiCfgCleared:'已清除 智能配置。',
  restored:'已恢复上次浏览的配装：{name}',
  traitAggNote:'按已激活特质描述中的数值直接叠加（未考虑触发条件与上限），仅供参考；词条悬停可看释义。',
- aiReview:'智能优化', aiReviewTip:'让智能助手分析当前配装并给出优化建议', aiReviewDisabled:'请先在右上角「配置」里填好智能并测试连接',
+ aiReview:'AI 顾问', aiReviewTip:'打开 AI 顾问对话面板（分析当前配装 / 导入社区配装 / 多轮讨论）', aiReviewDisabled:'请先在右上角「配置」里填好 DeepSeek 接口密钥并测试连接',
  aiDlgTitle:'智能优化建议', aiBusy:'正在请求模型分析当前配装…', aiClose:'关闭', aiRegen:'重新生成',
+ aiChatTitle:'AI 顾问', aiChatNew:'新对话', aiChatEmpty:'直接提问，或用下方技能：「分析当前配装」让 AI 点评当前配装；「导入配装（图片 / 文字）」识别社区截图或文字并生成新配装。', aiChatPh:'输入消息，Enter 发送，Shift+Enter 换行…', aiChatImportPh:'粘贴论坛配装文字，或添加截图（可多张、可粘贴 / 拖入），点「识别并导入」…', aiSend:'发送', aiBusy:'AI 正在思考…', aiImportBusy:'正在识别配装信息…', aiSkillImport:'导入配装（图片 / 文字）', aiSkillAnalyze:'分析当前配装', aiAddImg:'＋ 图片', aiImgHint:'支持 PNG/JPG/WebP/GIF，可多张、可粘贴或拖入', aiImgMax:'最多附带 8 张图片。', aiImgFail:'图片读取失败，请换一张试试。', aiModeImport:'导入模式：发送截图和 / 或文字，AI 识别后先出预览，确认后生成新配装。', aiAnalyzeAsk:'分析当前配装，给出优化建议。', aiImportSend:'识别并导入', aiImportTitle:'导入预览', aiImportApply:'应用到模拟器', aiImportDiscard:'丢弃', aiImportDiscarded:'已丢弃', aiImportAppliedName:'已应用：{name}（未保存，可在主界面另存）', aiImportDefaultName:'导入配装', aiImportNoData:'未识别到可用的配装信息',
+
  saveDlgTitle:'保存配装', metaDlgTitle:'编辑配装信息', fieldName:'配装名称', fieldDesc:'配装说明', fieldNotes:'注意事项',
  saveNamePh:'给这套配装起个名字', saveDescPh:'这套配装的定位、核心思路、适用场景…（可留空）', saveNotesPh:'使用时要注意的地方：循环手法、脆皮期、对特定首领的调整…（可留空）',
  saveDlgTip:'名称、说明与注意事项会保存在配装里，并显示在标签栏上方与配装列表中；配装名称不允许与其它配装重复。', saveCancel:'取消', saveConfirm:'保存', saveNameReq:'请先填写配装名称。', saveNameDup:'该名称已被其他配装使用，请换一个。', renameBtn:'改名', forkOf:'{name}·副本',
@@ -1509,7 +1548,7 @@ const EN={
  presetName:'Loadout {n}', presetDelete:'Delete', clearedMsg:'New blank build created',
  curPreset:'Current loadout', pbDesc:'Description', pbNotes:'Notes', pbEmpty:'No build selected — click to open the build list', pbEmptyHint:'open',
  aiCfg:'Config', aiCfgTitle:'AI Config (DeepSeek Flash)',
- aiCfgIntro:'Uses the official DeepSeek API with the deepseek-flash model (V4.1 Flash); only the API key is needed (get it at platform.deepseek.com). The key is stored only in this browser\'s localStorage. Click Test Connection to enable the AI button in the tab bar.',
+ aiCfgIntro:'Uses the official DeepSeek API with the deepseek-flash model (V4.1 Flash); only the API key is needed (get it at platform.deepseek.com). The key is stored only in this browser\'s localStorage. Click Test Connection to enable the AI chat button at the top right.',
  aiKey:'DeepSeek API Key', aiKeyShow:'Show key',
  aiCfgNeed:'Please fill in the DeepSeek API Key first.',
  aiTest:'Test connection', aiTesting:'Testing connection…', aiOk:'Connection OK', aiFail:'Connection failed', aiSave:'Save config', aiClear:'Clear config',
@@ -1517,8 +1556,10 @@ const EN={
  restored:'Restored the last viewed build: {name}',
  traitAggNote:'Values from active trait descriptions are summed directly (conditions and caps not considered); hover a term for its tooltip.',
  aiStateNone:'Not tested yet: fill in and click Test Connection.', aiStateOk:'Configured and connected (deepseek-flash).',
- aiReview:'AI Review', aiReviewTip:'Let the AI review the current loadout and suggest optimizations', aiReviewDisabled:'Configure the AI (top-right Config) and test the connection first',
+ aiReview:'AI Advisor', aiReviewTip:'Open the AI advisor chat (analyze current build / import builds / multi-turn discussion)', aiReviewDisabled:'Configure the DeepSeek API key (top-right Config) and test the connection first',
  aiDlgTitle:'AI Suggestions', aiBusy:'Asking the model to review the current loadout…', aiClose:'Close', aiRegen:'Regenerate',
+ aiChatTitle:'AI Advisor', aiChatNew:'New chat', aiChatEmpty:'Ask anything, or use the skills below: "Analyze current build" reviews the build in the simulator; "Import build (image / text)" turns a community screenshot or text into a new build.', aiChatPh:'Type a message. Enter to send, Shift+Enter for a new line…', aiChatImportPh:'Paste build text or add screenshots (multiple, paste / drop), then click Import…', aiSend:'Send', aiBusy:'AI is thinking…', aiImportBusy:'Reading the build…', aiSkillImport:'Import build (image / text)', aiSkillAnalyze:'Analyze current build', aiAddImg:'+ Image', aiImgHint:'PNG/JPG/WebP/GIF, multiple images, paste or drop supported', aiImgMax:'Up to 8 images per message.', aiImgFail:'Failed to read the image.', aiModeImport:'Import mode: send screenshots and/or text; the AI extracts the build and shows a preview before you apply it.', aiAnalyzeAsk:'Analyze the current build and suggest improvements.', aiImportSend:'Recognize & import', aiImportTitle:'Import preview', aiImportApply:'Apply to simulator', aiImportDiscard:'Discard', aiImportDiscarded:'Discarded', aiImportAppliedName:'Applied: {name} (unsaved; save it from the main screen)', aiImportDefaultName:'Imported build', aiImportNoData:'No usable build information was recognized',
+
  saveDlgTitle:'Save Loadout', metaDlgTitle:'Edit loadout info', fieldName:'Loadout name', fieldDesc:'Description', fieldNotes:'Notes',
  saveNamePh:'Name this loadout', saveDescPh:'Role, core loop, when to use it… (optional)', saveNotesPh:'Things to watch: rotation, squishy windows, boss adjustments… (optional)',
  saveDlgTip:'The name, description and notes are stored with the loadout and shown above the tab bar and in the loadout list; loadout names must be unique.', saveCancel:'Cancel', saveConfirm:'Save', saveNameReq:'Please enter a loadout name first.', saveNameDup:'This name is already used by another loadout.', renameBtn:'Rename', forkOf:'{name} (copy)',
@@ -2945,7 +2986,7 @@ document.addEventListener('click',function(ev){
   if(ev.target&&ev.target.id==='presets'){S.presetOpen=false;S.presetQ='';render();return;}
   if(ev.target&&ev.target.id==='saveDlg'){S.saveDlg=null;render();return;}
   if(ev.target&&ev.target.id==='aiCfg'){S.aiCfgOpen=false;S.aiCfg=null;render();return;}
-  if(ev.target&&ev.target.id==='aiDlg'){S.aiDlg=null;render();return;}
+  if(ev.target&&ev.target.id==='aiDlg'){closeAIChat();return;}
   if(ev.target&&ev.target.id==='shareDlg'){S.shareDlg=null;render();return;}
   const hs=ev.target.closest('.hotspot');
   if(hs){
@@ -2969,9 +3010,16 @@ document.addEventListener('click',function(ev){
   else if(act==='aiTest'){aiTest();return;}
   else if(act==='aiSave'){aiSave();return;}
   else if(act==='aiClear'){aiClear();return;}
-  else if(act==='aiReview'){openAIReview();return;}
-  else if(act==='aiRegen'){openAIReview();return;}
-  else if(act==='closeAIDlg'){S.aiDlg=null;render();return;}
+  else if(act==='aiReview'){openAIChat();return;}
+  else if(act==='closeAIDlg'){closeAIChat();return;}
+  else if(act==='aiNewChat'){aiNewChat();return;}
+  else if(act==='aiSkillImport'){if(S.aiDlg){S.aiDlg.mode=(S.aiDlg.mode==='import')?'chat':'import';render();var ait=document.getElementById('aiInput');if(ait&&ait.focus)ait.focus();}return;}
+  else if(act==='aiSkillAnalyze'){aiAnalyze();return;}
+  else if(act==='aiSend'){aiSend();return;}
+  else if(act==='aiPickImg'){var aii=document.getElementById('aiImgInput');if(aii)aii.click();return;}
+  else if(act==='aiRemoveImg'){if(S.aiDlg){S.aiDlg.imgs.splice(+el.dataset.i,1);render();}return;}
+  else if(act==='aiApplyImport'){applyImportPreview(+el.dataset.i);return;}
+  else if(act==='aiDiscardImport'){if(S.aiDlg){var adi=S.aiDlg.msgs[+el.dataset.i];if(adi&&adi.preview){adi.preview.discarded=true;aiSaveChat();render();}}return;}
   else if(act==='pickGear'){S.sel=el.dataset.k;render();return;}
   else if(act==='openArmor'){openPicker({type:'armor'});return;}
   else if(act==='pickArmor'){
@@ -5278,6 +5326,7 @@ function loadLastOrBuiltin(){
 /* ==== 08k_ai.js ==== */
 /* AI advisor: DeepSeek official API (deepseek-flash), only the API key is configurable */
 const AI_KEY='wckd_ai_cfg_v1';
+const AI_CHAT_KEY='wckd_ai_chat_v1';
 const DS_URL='https://api.deepseek.com/chat/completions';
 const DS_MODEL='deepseek-flash';
 let AI_CFG=null;
@@ -5297,33 +5346,47 @@ function persistAICfg(){
 }
 function aiReady(){return !!(AI_CFG&&AI_CFG.apiKey&&AI_CFG.ok);}
 const AI_SYS='你是《恶意不息》（No Rest for the Wicked）的构筑顾问。只使用用户提供的配装信息给建议，不要编造图鉴之外的数值或机制；用简体中文，简洁、可执行，按用户要求的结构输出。';
-function aiChat(userText,opts){
+function aiCallModel(messages,opts){
   opts=opts||{};
   const cfg=AI_CFG||{};
-  const ctl=new AbortController();
-  const timer=setTimeout(function(){ctl.abort();},opts.timeout||90000);
-  return fetch(DS_URL,{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+(cfg.apiKey||'')},
-    body:JSON.stringify({model:DS_MODEL,messages:[{role:'system',content:AI_SYS},{role:'user',content:userText}],temperature:0.4,stream:false}),
-    signal:ctl.signal
-  }).then(function(r){
-    clearTimeout(timer);
-    return r.text().then(function(t){
-      let j=null;try{j=JSON.parse(t);}catch(e){}
-      if(!r.ok){
-        let msg=(j&&j.error&&j.error.message)||(j&&j.message)||('HTTP '+r.status+' '+t.slice(0,160));
-        throw new Error(msg);
-      }
-      if(!j||!j.choices||!j.choices[0])throw new Error('响应格式异常：'+t.slice(0,160));
-      const c=j.choices[0];
-      return (c.message&&c.message.content)||(c.text)||'';
+  function once(payload){
+    const ctl=new AbortController();
+    const timer=setTimeout(function(){ctl.abort();},opts.timeout||120000);
+    return fetch(DS_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+(cfg.apiKey||'')},
+      body:JSON.stringify(payload),
+      signal:ctl.signal
+    }).then(function(r){
+      return r.text().then(function(t){
+        clearTimeout(timer);
+        let j=null;try{j=JSON.parse(t);}catch(e){}
+        if(!r.ok){
+          let msg=(j&&j.error&&j.error.message)||(j&&j.message)||('HTTP '+r.status+' '+t.slice(0,160));
+          const err=new Error(msg);err.status=r.status;throw err;
+        }
+        if(!j||!j.choices||!j.choices[0])throw new Error('响应格式异常：'+t.slice(0,160));
+        const c=j.choices[0];
+        return (c.message&&c.message.content)||(c.text)||'';
+      });
+    }).catch(function(e){
+      clearTimeout(timer);
+      if(e&&e.name==='AbortError')throw new Error('请求超时（'+Math.round((opts.timeout||120000)/1000)+' 秒）');
+      throw e;
     });
-  }).catch(function(e){
-    clearTimeout(timer);
-    if(e&&e.name==='AbortError')throw new Error('请求超时（90 秒）');
+  }
+  const payload={model:DS_MODEL,messages:messages,temperature:(opts.temperature==null?0.4:opts.temperature),stream:false};
+  if(opts.json)payload.response_format={type:'json_object'};
+  return once(payload).catch(function(e){
+    if(opts.json&&e&&e.status===400&&/response_format|json_object|json/i.test(String(e.message))){
+      delete payload.response_format;
+      return once(payload);
+    }
     throw e;
   });
+}
+function aiChat(userText,opts){
+  return aiCallModel([{role:'system',content:AI_SYS},{role:'user',content:userText}],opts);
 }
 function buildAIPrompt(){
   const M=bodyModel();
@@ -5407,9 +5470,366 @@ function buildAIPrompt(){
     tot.push(g.title+'（来源'+g.n+'）：'+vals.join(' / '));
   });
   L.push('【效果总览】'+(tot.length?'\n  - '+tot.join('\n  - '):'无'));
-  L.push('【任务】请评估这套配装并给出优化建议。结构：先用不超过 3 条总体结论点评当前思路；然后分「宝石调整」「符文/特质调整」「手法与注意事项」三部分，每条建议明确指出替换或新增哪一颗宝石 / 哪一个特质或技能，并给出理由；最后列出 2 条风险提示。只依据上面提供的信息，不编造数值；保持流派核心循环（挨打叠层→近战输出）。');
   return L.join('\n');
 }
+/* ===== AI 顾问：记忆、两个技能（分析 / 导入）与对话 ===== */
+const AI_TAIL_CHAT='【本轮要求】\n- 你是对话式顾问：直接回答用户的问题，可以多轮追问、比较方案、解释机制、给出改动建议。\n- 若用户要求分析/点评当前配装，按此结构输出：不超过 3 条总体结论 → 「宝石调整」「符文/特质调整」「手法与注意事项」三部分（每条写明替换或新增哪一颗宝石 / 特质 / 技能 / 词条，并给出理由）→ 2 条风险提示。\n- 只用【当前配装】与记忆中已有的信息，不编造图鉴之外的数值；没有收录的内容直接说明。\n- 用户若想导入社区配装，提醒其点击「导入配装（图片 / 文字）」技能。';
+const AI_TAIL_ANALYZE='【本轮任务：分析当前配装】\n请基于【当前配装】快照给出评估：先不超过 3 条总体结论；再分「宝石调整」「符文/特质调整」「手法与注意事项」三部分，每条建议明确指出替换或新增哪一颗宝石 / 哪一个特质、技能或词条，并给出理由；最后列出 2 条风险提示。只依据提供的信息，不编造数值，不要写套话。';
+const AI_TAIL_IMPORT='【本轮任务：导入配装（图片 / 文字）】\n读取用户提供的截图和/或文字（社区论坛的配装帖），提取一套配装，只输出一个 JSON 对象（不要 markdown 代码块、不要解释、不要多余文字）。字段结构：\n'
++'{"name":"配装名称或标题（没有则空字符串）","class":"职业名","mainWeapon":"主手武器名（或武器类型名）","offhand":"副手装备名（盾/烟斗/饰品或类型名；无则 null）","mainRunes":["主手槽1名称","主手槽2名称"],"offRunes":["副手槽1名称"],"traits":["特质名"],"gear":{"head":"头盔名","chest":"胸甲名","hands":"手套名","legs":"腿甲名"},"rings":["戒指名"],"gems":{"weapon":["按孔位顺序的宝石名"],"offhand":[],"head":[],"chest":[],"hands":[],"legs":[]},"affixes":{"weapon":["词条原文"],"offhand":[],"head":[],"chest":[],"hands":[],"legs":[]},"cores":["核心名"],"unclear":["看不清或不确定的内容"]}\n'
++'规则：名称优先用游戏中文官方译名（英文名也可以）；宝石按孔位从左到右的顺序列出，看不清等级就不写等级；词条写截图或文字中的原文（如“暴击几率增加 +5% ~ +30%”）；图片或文字中没有出现、看不清的字段留空数组或 null，并在 unclear 里说明；绝不要编造未出现的信息。只输出 JSON。';
+const AI_ASK_ANALYZE='请分析当前配装（按【本轮任务：分析当前配装】的结构输出）。';
+
+/* ---- 记忆：静态图鉴与机制索引（一次生成，前缀稳定以命中缓存） ---- */
+let _aiMemPack=null;
+function aiMemoryPack(){
+  if(_aiMemPack)return _aiMemPack;
+  const L=[];
+  L.push('【模拟器口径与机制（优先于你的先验知识）】');
+  L.push('- 游戏《恶意不息》（No Rest for the Wicked），图鉴 BUILD 36880；以下名称均为模拟器内置中文译名。');
+  L.push('- 宝石 21 种；每个孔位品质只有 1 级 / 21 级两档；全身同种宝石按数量计保留比例（第 N 颗起递减），花岗石固定值不衰减。');
+  L.push('- 每件装备 1–4 孔；稀有度：白（4 孔、无词条、可融合）、蓝（最多 3 孔、普通词条数 = 4 − 孔数、无融合）、紫（最多 3 孔、普通词条数 = 4 − 孔数，另有 2 条受苦词条、无融合）、金（4 孔、1 条融合、无词条）。');
+  L.push('- 融合：同一件装备相邻两孔成对（1+2、3+4），两颗不同种宝石，等级取两孔平均向下取整；同一件装备不能镶同名宝石。');
+  L.push('- 词条：来自图鉴词条库（每条有适用部位与掉落等级 0→10 的随机区间，模板中 {0} 即该区间）；跨装备同名同类词条可叠加；词条数量受稀有度与孔数限制。');
+  L.push('- 符文/技能：主手 4 槽（本职业专属技能 + 适配主手武器类型的符文）；副手 2 槽（需装备副手武器/盾，用副手适配符文；双手武器主副手共用本武器符文）；盾/烟斗/饰品没有符文槽。职业由主手武器类型决定。');
+  L.push('- 核心：30 级 5 槽 / 8 容量；勾选「瘟疫脓液核心已解锁」后 6 槽 / 10 容量；每条核心占用容量并给一条效果；标 [当前不可用] 的不能在模拟器中装备。');
+  L.push('');
+  L.push('【宝石（21 种；序号为内部 ID）】');
+  G.forEach(function(g,i){const e=E[i]||{};L.push(i+'. '+g.name+'（'+g.en+'）：'+(e.title||'')+(e.value?' '+e.value:'')+(e.note?'（注：'+e.note+'）':''));});
+  L.push('');
+  L.push('【武器类型（ID 中文/英文：该类型的具体武器）】');
+  Object.keys(WEAPONS).map(Number).sort(function(a,b){return a-b;}).forEach(function(id){
+    const w=WEAPONS[String(id)];if(!w)return;
+    const items=WEAPONS_DB.filter(function(x){return x.c===id;}).map(function(x){return x.zh||x.n;});
+    L.push(id+' '+w.zh+'/'+w.en+'：'+(items.length?items.join('、'):'（无具体装备）'));
+  });
+  L.push('');
+  L.push('【护甲（按部位）】');
+  const ASN={h:'头盔',c:'胸部',g:'手套',l:'腿甲'};
+  ['h','c','g','l'].forEach(function(s){
+    L.push(ASN[s]+'：'+ARMORS.filter(function(a){return a.s===s;}).map(function(a){return a.zh||a.n;}).join('、'));
+  });
+  L.push('【盾（副手）】'+SHIELDS_DB.map(function(s){return (s.zh||s.n)+'（'+wName(s.t)+'）';}).join('、'));
+  L.push('【饰品 / 工具（副手，无符文槽）】'+TRINKETS_DB.map(function(x){return x.zh||x.n;}).join('、'));
+  L.push('【戒指】'+RINGS_DB.map(function(r){return r.zh||r.n;}).join('、'));
+  L.push('');
+  L.push('【核心（格式：名称（容量）：效果）】');
+  CORES_DB.forEach(function(c){L.push(c[2]+'（'+c[3]+'）：'+c[4]+(c[6]?' [当前不可用]':''));});
+  L.push('');
+  L.push('【职业与特质（24 职业 × 16 条；格式：职业：特质名…）】');
+  CLASSES.forEach(function(c){L.push(c.zh+'（'+c.en+'）：'+c.traits.map(function(x){return x.zh;}).join('、'));});
+  L.push('');
+  L.push('【符文技能（221 条）】'+RUNES.map(function(r){return r.zh;}).join('、'));
+  (function(){
+    const g={};
+    Object.keys(ATLAS_SKILLS).forEach(function(id){const s=ATLAS_SKILLS[id];const k=s.clsZh||'其他';(g[k]=g[k]||[]).push(s.zh);});
+    L.push('【职业专属技能（122 条，任何武器槽可装配）】');
+    Object.keys(g).forEach(function(k){L.push(k+'：'+g[k].join('、'));});
+  })();
+  L.push('');
+  L.push('【附魔词条模板（'+AFFIX_DB.length+' 条；数值区间示例在括号内）】');
+  L.push(AFFIX_DB.map(function(a){const tpl=String(a[1]||'').replace(/\{0\}/g,'');return tpl+(a[6]?'（'+a[6]+'）':'');}).join('；'));
+  _aiMemPack=L.join('\n');
+  return _aiMemPack;
+}
+/* ---- 记忆：动态上下文（当前配装快照 + 已存配装清单） ---- */
+function aiDynamicContext(){
+  const L=[];
+  L.push('【运行时上下文】');
+  L.push('用户当前界面语言：'+(LANG==='en'?'英文':'中文')+'。');
+  L.push('当前配装名称：'+((S.curPreset&&S.curPreset.name)?S.curPreset.name:'未保存的配装')+((S.curPreset&&S.curPreset.desc)?'（'+S.curPreset.desc+'）':''));
+  L.push('下面是用户此刻在模拟器中打开的配装（实时快照，随用户修改而变化）：');
+  L.push(buildAIPrompt());
+  const ps=PRESETS||[];
+  L.push('【用户已保存的配装（'+ps.length+' 套）】');
+  if(!ps.length)L.push('（无）');
+  else ps.slice(-20).forEach(function(p){
+    let meta='';
+    try{meta=String(presetMetaHTML(p.data)||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}catch(e){}
+    L.push('- '+p.name+(p.desc?'（'+p.desc+'）':'')+(meta?'｜'+meta:''));
+  });
+  return L.join('\n');
+}
+function aiSystemFor(mode){
+  const tail=mode==='import'?AI_TAIL_IMPORT:(mode==='analyze'?AI_TAIL_ANALYZE:AI_TAIL_CHAT);
+  return AI_SYS+'\n\n'+aiMemoryPack()+'\n\n'+aiDynamicContext()+'\n\n'+tail;
+}
+function aiExtractJson(txt){
+  let s=String(txt||'').trim();
+  s=s.replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();
+  try{return JSON.parse(s);}catch(e){}
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');
+  if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1));}catch(e){}}
+  return null;
+}
+
+/* ---- 导入解析：名称归一 → 图鉴 ID → 预览数据（仅本地校验，不写入） ---- */
+function aiNorm(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/[\s\u3000·・\-_—–／/\\'’‘"“”]/g,'')
+    .replace(/[（）()【】\[\]{}《》<>，,。.：:；;、!！?？]/g,'');
+}
+function aiAffixNorm(s){
+  return aiNorm(String(s||'').replace(/\[[^\]]*\]/g,'').replace(/[+\-−]?\d+(?:\.\d+)?\s*[%％]?/g,'').replace(/[~～+＋%％]/g,''));
+}
+let _aiIdx=null;
+function aiIdx(){
+  if(_aiIdx)return _aiIdx;
+  const ix={gems:{},witems:{},wtypes:{},armors:[],shields:{},trinkets:{},rings:{},abil:{},traits:{},cores:{}};
+  function put(map,k,v){if(!k)return;if(map[k]===undefined)map[k]=v;}
+  G.forEach(function(g,i){put(ix.gems,aiNorm(g.name),i);put(ix.gems,aiNorm(g.en),i);});
+  WEAPONS_DB.forEach(function(w){put(ix.witems,aiNorm(w.n),w);put(ix.witems,aiNorm(w.zh),w);});
+  Object.keys(WEAPONS).forEach(function(id){const w=WEAPONS[id];put(ix.wtypes,aiNorm(w.zh),+id);put(ix.wtypes,aiNorm(w.en),+id);});
+  ARMORS.forEach(function(a){ix.armors.push({n:aiNorm(a.n),zh:aiNorm(a.zh),a:a});});
+  SHIELDS_DB.forEach(function(s){put(ix.shields,aiNorm(s.n),s);put(ix.shields,aiNorm(s.zh),s);});
+  TRINKETS_DB.forEach(function(x){put(ix.trinkets,aiNorm(x.n),x);put(ix.trinkets,aiNorm(x.zh),x);});
+  RINGS_DB.forEach(function(r){put(ix.rings,aiNorm(r.n),r);put(ix.rings,aiNorm(r.zh),r);});
+  function addAb(id,a){
+    if(!a)return;
+    [a.zh,a.en].forEach(function(nm){const k=aiNorm(nm);if(!k)return;const arr=ix.abil[k]=ix.abil[k]||[];if(arr.indexOf(id)<0)arr.push(id);});
+  }
+  RUNES.forEach(function(r){addAb(r.id,ABILITY[r.id]);});
+  Object.keys(ATLAS_SKILLS).forEach(function(id){addAb(id,ABILITY[id]);});
+  CLASSES.forEach(function(c,ci){c.traits.forEach(function(tr,ti){const id=ci+'-'+ti;const k=aiNorm(tr.zh),k2=aiNorm(tr.en);if(k)(ix.traits[k]=ix.traits[k]||[]).push(id);if(k2&&k2!==k)(ix.traits[k2]=ix.traits[k2]||[]).push(id);});});
+  CORES_DB.forEach(function(c){put(ix.cores,aiNorm(c[2]),c);put(ix.cores,aiNorm(c[1]),c);});
+  _aiIdx=ix;return ix;
+}
+let _aiAffixIdx=null;
+function aiNumList(s){
+  const out=[],str=String(s||'');const re=/([+-]?\d+(?:\.\d+)?)\s*%?/g;let m;
+  while((m=re.exec(str)))out.push(parseFloat(m[1]));
+  return out;
+}
+function aiFindAffix(bit,text,purple){
+  if(!_aiAffixIdx)_aiAffixIdx=AFFIX_DB.map(function(a){return {a:a,norm:aiAffixNorm(a[1]),nums:aiNumList(a[6])};});
+  const q=aiAffixNorm(text);if(!q)return null;
+  const qNums=aiNumList(String(text||'').replace(/\[[^\]]*\]/g,''));
+  let best=null,bestSc=-1;
+  for(let i=0;i<_aiAffixIdx.length;i++){
+    const it=_aiAffixIdx[i],a=it.a;
+    if(!!(a[9]===2)!==!!purple)continue;
+    if(!(a[3]&bit))continue;
+    const n=it.norm;if(!n)continue;
+    let sc=0;
+    if(n===q)sc=30;
+    else if(q.length>=5&&n.indexOf(q)>=0)sc=20;
+    else continue;
+    if(it.nums.length&&qNums.length){
+      let hit=0;
+      it.nums.forEach(function(c){
+        if(qNums.some(function(x){return Math.abs(x-c)<1e-6||Math.abs(x-c*100)<1e-6||Math.abs(x*100-c)<1e-6;}))hit++;
+      });
+      sc+=hit;
+      if(hit===it.nums.length)sc+=2;
+    }
+    if(sc>bestSc || (sc===bestSc && best && best[9]!==0 && a[9]===0)){bestSc=sc;best=a;}
+  }
+  return best;
+}
+function buildImportPreview(spec){
+  spec=(spec&&typeof spec==='object')?spec:{};
+  const ix=aiIdx();
+  const pv={name:String(spec.name||'').trim().slice(0,40),lines:[],warns:[],state:{gems:{slots:{}},loadout:{}}};
+  const data=pv.state,lo=data.loadout;
+  function line(l,v,miss){pv.lines.push({label:l,val:(v==null||v==='')?'—':String(v),miss:!!miss});}
+  function clean(s){return String(s==null?'':s).replace(/^[\s《》“”"']+|[\s》”"']+$/g,'').trim();}
+  function baseName(s){const c=clean(s);return aiNorm(c.split(/[（(\/·［\[]/)[0]||c);}
+
+  /* 主手武器 */
+  let mainW=0;
+  const mwRaw=spec.mainWeapon==null?'':clean(spec.mainWeapon);
+  if(mwRaw){
+    const w=ix.witems[baseName(mwRaw)]||ix.witems[aiNorm(mwRaw)];
+    if(w){mainW=w.c;lo.gear=lo.gear||{};lo.gear.weapon=w.n;line('主手',itemZh(w)+'（'+wName(mainW)+' · '+(isTwoH(mainW)?t('h2h'):t('h1h'))+'）');}
+    else{
+      const wid=ix.wtypes[baseName(mwRaw)]||ix.wtypes[aiNorm(mwRaw)];
+      if(wid){mainW=wid;line('主手',wName(wid)+'（'+(isTwoH(wid)?t('h2h'):t('h1h'))+'）');}
+      else{line('主手',mwRaw+'（未匹配）',true);pv.warns.push('主手「'+mwRaw+'」未匹配到武器图鉴或类型');}
+    }
+  }
+  if(mainW)lo.mainW=mainW;
+
+  /* 职业 */
+  let clsIdx=-1;
+  const clsRaw=clean(spec.class||'');
+  if(clsRaw){
+    const q=aiNorm(clsRaw);
+    for(let i=0;i<CLASSES.length;i++){if(aiNorm(CLASSES[i].zh)===q||aiNorm(CLASSES[i].en)===q){clsIdx=i;break;}}
+    if(clsIdx>=0)lo.cls=clsIdx;
+    else pv.warns.push('职业「'+clsRaw+'」未匹配'+(mainW?'，按主手武器推断':''));
+  }
+  if(clsIdx<0&&mainW){const cs=WEAPON_CLASSES[mainW]||[];if(cs.length)lo.cls=cs[0];}
+  if(lo.cls!=null&&(clsIdx>=0||mainW))line('职业',clsName(CLASSES[lo.cls])+(clsIdx<0?'（按主手武器推断）':''));
+
+  /* 副手 */
+  const offRaw=spec.offhand==null?'':clean(spec.offhand);
+  if(offRaw){
+    if(/^(无|无副手|没有|none|null|空|-|—)$/i.test(offRaw)){lo.offW='';line('副手',t('offNone'));}
+    else{
+      const sh=ix.shields[baseName(offRaw)]||ix.shields[aiNorm(offRaw)],tr=ix.trinkets[baseName(offRaw)]||ix.trinkets[aiNorm(offRaw)];
+      if(sh){lo.gear=lo.gear||{};lo.gear.offhand=sh.n;lo.offW=String(sh.t);line('副手',itemZh(sh)+'（'+wName(sh.t)+'）');}
+      else if(tr){lo.gear=lo.gear||{};lo.gear.offhand=tr.n;lo.offW='';line('副手',itemZh(tr)+'（'+t('trkTag')+'）');}
+      else{
+        const wid=ix.wtypes[baseName(offRaw)];
+        if(wid&&[38,39,40].indexOf(wid)>=0){lo.offW=String(wid);line('副手',wName(wid));}
+        else{line('副手',offRaw+'（未匹配）',true);pv.warns.push('副手「'+offRaw+'」未匹配到盾 / 饰品 / 副手武器');}
+      }
+    }
+  }
+
+  /* 符文 / 技能 */
+  function cleanList(arr,max,label){
+    const out=[];(Array.isArray(arr)?arr:[]).forEach(function(x){const s=clean(x);if(s)out.push(s);});
+    if(out.length>max)pv.warns.push(label+' 超过 '+max+' 个，多余的已忽略');
+    return out.slice(0,max);
+  }
+  function resolveRun(side,name){
+    const ids=(ix.abil[aiNorm(name)]||[]).slice();
+    if(!ids.length)return null;
+    const w=side==='main'?mainW:((+lo.offW)||mainW);
+    function score(id){
+      const a=ABILITY[id];let sc=0;
+      if(!a.cerim&&w&&a.wids.indexOf(w)>=0)sc+=4;
+      if(a.cerim&&clsIdx>=0&&a.ci===clsIdx)sc+=2;else if(a.cerim)sc+=1;
+      return sc;
+    }
+    ids.sort(function(a,b){return score(b)-score(a);});
+    return {id:ids[0],sc:score(ids[0])};
+  }
+  lo.rm=[];lo.ro=[];
+  cleanList(spec.mainRunes,4,'主手符文/技能').forEach(function(nm){
+    const r=resolveRun('main',nm);
+    if(!r){pv.warns.push('主手符文/技能「'+nm+'」未匹配');return;}
+    if(r.sc===0)pv.warns.push('主手「'+nm+'」与当前武器类型不适配（仍按原文放入）');
+    lo.rm.push(r.id);
+  });
+  cleanList(spec.offRunes,2,'副手符文/技能').forEach(function(nm){
+    const r=resolveRun('off',nm);
+    if(!r){pv.warns.push('副手符文/技能「'+nm+'」未匹配');return;}
+    if(r.sc===0)pv.warns.push('副手「'+nm+'」与当前副手不适配（仍按原文放入）');
+    lo.ro.push(r.id);
+  });
+  while(lo.rm.length<4)lo.rm.push(null);
+  while(lo.ro.length<2)lo.ro.push(null);
+  if(lo.rm.some(Boolean))line('主手符文/技能',lo.rm.filter(Boolean).map(function(id){return abName(id);}).join('、'));
+  if(lo.ro.some(Boolean))line('副手符文/技能',lo.ro.filter(Boolean).map(function(id){return abName(id);}).join('、'));
+
+  /* 特质 */
+  const ts={off:[],def:[],utl:[],asc:[]},tmax={off:2,def:2,utl:1,asc:1};
+  const TGL={'Offensive':'off','Defensive':'def','Utility':'utl','Ascension':'asc'};
+  (Array.isArray(spec.traits)?spec.traits:[]).forEach(function(nm){
+    const name=clean(nm);if(!name)return;
+    const arr=ix.traits[aiNorm(name)];
+    if(!arr||!arr.length){pv.warns.push('特质「'+name+'」未匹配');return;}
+    let id=arr[0];
+    if(arr.length>1){
+      const same=arr.filter(function(x){return parseTrait(x)[0]===lo.cls;})[0];
+      if(same)id=same;else pv.warns.push('特质「'+name+'」同名多条，已取 '+CLASSES[parseTrait(id)[0]].zh+' 版');
+    }
+    const p=parseTrait(id),tr=CLASSES[p[0]].traits[p[1]],g=TGL[tr.cat]||'off';
+    if(ts[g].indexOf(id)>=0)return;
+    if(ts[g].length>=tmax[g]){pv.warns.push('「'+t('grp_'+g)+'」特质已满（上限 '+tmax[g]+'），「'+name+'」已忽略');return;}
+    ts[g].push(id);
+  });
+  if(ts.off.length||ts.def.length||ts.utl.length||ts.asc.length){
+    lo.ts=ts;
+    const parts=[];
+    ['off','def','utl','asc'].forEach(function(g){if(ts[g].length)parts.push(t('grp_'+g)+'：'+ts[g].map(function(id){const p=parseTrait(id);return traitName(p[0],p[1]);}).join('、'));});
+    line('特质',parts.join('；'));
+  }
+
+  /* 护甲 */
+  const ARM_SLOT={head:'h',chest:'c',hands:'g',legs:'l'},ASN={h:'头盔',c:'胸部',g:'手套',l:'腿甲'};
+  ['head','chest','hands','legs'].forEach(function(k){
+    const raw=clean(spec.gear&&spec.gear[k]);if(!raw)return;
+    const q=baseName(raw),q2=aiNorm(raw);
+    const hit=ix.armors.filter(function(x){return x.a.s===ARM_SLOT[k]&&(x.n===q||x.zh===q||x.n===q2||x.zh===q2);})[0];
+    if(!hit){
+      const any=ix.armors.filter(function(x){return x.n===q||x.zh===q||x.n===q2||x.zh===q2;})[0];
+      if(any)pv.warns.push(slotName(k)+'「'+raw+'」实际属于'+ASN[any.a.s]+'，已忽略');
+      else pv.warns.push(slotName(k)+'「'+raw+'」未匹配到护甲图鉴');
+      return;
+    }
+    lo.gear=lo.gear||{};lo.gear[k]=hit.a.n;line(slotName(k),itemZh(hit.a));
+  });
+
+  /* 戒指 */
+  const rg=[];
+  (Array.isArray(spec.rings)?spec.rings:[]).forEach(function(nm){
+    const raw=clean(nm);if(!raw)return;
+    const r=ix.rings[baseName(raw)]||ix.rings[aiNorm(raw)];
+    if(!r){pv.warns.push('戒指「'+raw+'」未匹配');return;}
+    if(rg.indexOf(r.n)<0)rg.push(r.n);
+  });
+  if(rg.length){lo.rings=rg.slice(0,3);line('戒指',rg.map(function(n){return itemZh(RING_BY_EN[n]||n);}).join('、'));}
+
+  /* 宝石 / 附魔 */
+  ['weapon','offhand','head','chest','hands','legs'].forEach(function(k){
+    const gl=Array.isArray(spec.gems&&spec.gems[k])?spec.gems[k]:[];
+    const al=Array.isArray(spec.affixes&&spec.affixes[k])?spec.affixes[k]:[];
+    if(!gl.length&&!al.length)return;
+    const gArr=[],gTxt=[];
+    gl.forEach(function(raw0){
+      const raw=clean(raw0);if(!raw)return;
+      const noLv=raw.replace(/[\s（(]*?(?:lv\.?\s*)?\d+\s*级?[)）]?\s*$/i,'').trim();
+      let gi=ix.gems[aiNorm(noLv)];
+      if(gi==null)gi=ix.gems[aiNorm(raw)];
+      if(gi==null){pv.warns.push(slotName(k)+' 宝石「'+raw+'」未匹配');gTxt.push(raw+'？');return;}
+      const isLv1=(/(?:^|[^\d])1\s*级/.test(raw)||/lv\.?\s*1\b/i.test(raw))&&!/21\s*级|lv\.?\s*21/i.test(raw);
+      gArr.push({gem:gi,tier:isLv1?0:1,ex:0});
+      gTxt.push(gemName(gi)+(isLv1?' 1 级':' 21 级'));
+    });
+    const nmArr=[],cuArr=[],aTxt=[];
+    const bit=(k==='offhand')?7936:affixBitsFor(k);
+    al.forEach(function(raw0){
+      const raw=clean(raw0);if(!raw)return;
+      const a=aiFindAffix(bit,raw,false)||aiFindAffix(bit,raw,true);
+      if(!a){pv.warns.push(slotName(k)+' 附魔「'+raw+'」未匹配到词条库');aTxt.push(raw+'？');return;}
+      if(a[9]===2){if(cuArr.length<2)cuArr.push({id:a[0]});else pv.warns.push(slotName(k)+' 受苦词条超过 2 条，多余的已忽略');}
+      else nmArr.push({id:a[0]});
+      aTxt.push(String(a[1]||'').replace('{0}','['+(a[6]||'')+']'));
+    });
+    let cap=gArr.length;
+    if(!cap&&(nmArr.length||cuArr.length))cap=Math.max(1,4-nmArr.length);
+    if(cap>4)cap=4;
+    let rar=0;
+    if(cuArr.length)rar=2;else if(nmArr.length)rar=1;
+    if(rar&&cap>3){pv.warns.push(slotName(k)+'：'+cap+' 孔不能带词条，已按白装无词条处理');rar=0;nmArr.length=0;cuArr.length=0;}
+    if(rar!==2)cuArr.length=0;
+    const maxN=(rar===1||rar===2)?Math.max(0,4-cap):0;
+    if(nmArr.length>maxN){pv.warns.push(slotName(k)+'：普通词条数超过 '+cap+' 孔上限（最多 '+maxN+' 条），多余的已忽略');nmArr.length=maxN;}
+    const arr=new Array(cap).fill(null);
+    gArr.slice(0,cap).forEach(function(x,i){arr[i]=x;});
+    data.gems.slots[k]={cap:cap,gems:arr};
+    lo.rar=lo.rar||{};lo.rar[k]=rar;
+    if(nmArr.length||cuArr.length){lo.ench=lo.ench||{};lo.ench[k]={n:nmArr,c:[cuArr[0]||null,cuArr[1]||null]};}
+    if(gTxt.length)line(slotName(k)+' 宝石',gTxt.join('、'));
+    if(aTxt.length)line(slotName(k)+' 附魔',aTxt.join('；'));
+  });
+
+  /* 核心 */
+  const coreIds=[],coreTxt=[];
+  (Array.isArray(spec.cores)?spec.cores:[]).forEach(function(nm){
+    const raw=clean(nm);if(!raw)return;
+    const c=ix.cores[aiNorm(raw)];
+    if(!c){pv.warns.push('核心「'+raw+'」未匹配');return;}
+    if(coreIds.indexOf(c[0])>=0)return;
+    if(coreIds.length>=6){pv.warns.push('核心超过 6 个，多余的已忽略');return;}
+    coreIds.push(c[0]);coreTxt.push(c[2]+'：'+c[4]);
+    if(c[6])pv.warns.push('核心「'+c[2]+'」当前版本不可用');
+  });
+  if(coreIds.length){
+    lo.cores=coreIds;
+    const needCap=coreIds.reduce(function(a,id){const c=CORE_BY_ID[id];return a+(c?c[3]:0);},0);
+    if(coreIds.length>5||needCap>8){lo.ichor=true;pv.warns.push('核心容量超过 8（共 '+needCap+'），已自动启用「瘟疫脓液核心已解锁」');}
+    line('核心',coreTxt.join('；'));
+  }
+  (Array.isArray(spec.unclear)?spec.unclear:[]).forEach(function(u){const s=clean(u);if(s)pv.warns.push('模型未确认：'+s);});
+  if(lo.offW===undefined)lo.offW='';
+  if(!pv.lines.length)return null;
+  return pv;
+}
+
 function openAICfg(){
   S.picker=null;S.presetOpen=false;S.saveDlg=null;S.aiDlg=null;
   S.aiCfgOpen=true;
@@ -5492,37 +5912,252 @@ function renderAICfg(){
   out.push('</div></div>');
   ov.innerHTML=out.join('');ov.hidden=false;syncScrollLock();
 }
-function openAIReview(){
+/* ---- 对话面板：会话控制、发送、技能执行、渲染 ---- */
+function openAIChat(){
   if(!aiReady()){toast(t('aiReviewDisabled'));return;}
-  if(S.aiDlg&&S.aiDlg.busy)return;
-  S.aiDlg={busy:true,text:'',err:''};
+  if(!S.aiDlg){
+    const prev=aiLoadChat();
+    S.aiDlg=prev||{msgs:[],mode:'chat',input:'',imgs:[],busy:false};
+  }
+  S.picker=null;S.presetOpen=false;S.saveDlg=null;S.aiCfgOpen=false;S.shareDlg=null;
   render();
-  aiChat(buildAIPrompt(),{timeout:120000}).then(function(text){
-    S.aiDlg={busy:false,text:String(text||'').trim()||'（模型返回了空内容）',err:''};
-    render();
+  const ta=document.getElementById('aiInput');if(ta&&ta.focus)ta.focus();
+}
+function closeAIChat(){aiSaveChat();S.aiDlg=null;render();}
+function aiSaveChat(){
+  if(!S.aiDlg)return;
+  try{
+    const data={v:1,mode:S.aiDlg.mode||'chat',msgs:(S.aiDlg.msgs||[]).map(function(m){
+      const o={role:m.role,text:m.text||'',kind:m.kind||'',raw:m.raw||'',err:m.err||'',imgN:(m.imgs&&m.imgs.length)||m.imgN||0};
+      if(m.req)o.req=m.req;
+      if(m.preview)o.preview=m.preview;
+      return o;
+    })};
+    window.localStorage.setItem(AI_CHAT_KEY,JSON.stringify(data));
+  }catch(e){}
+}
+function aiLoadChat(){
+  try{
+    const j=JSON.parse(window.localStorage.getItem(AI_CHAT_KEY)||'null');
+    if(j&&Array.isArray(j.msgs)&&j.msgs.length){
+      return {msgs:j.msgs.map(function(m){return {role:m.role==='assistant'?'assistant':'user',text:m.text||'',req:m.req||'',kind:m.kind||'',raw:m.raw||'',err:m.err||'',imgs:[],imgN:m.imgN||0,preview:m.preview||null};}),mode:'chat',input:'',imgs:[],busy:false};
+    }
+  }catch(e){}
+  return null;
+}
+function aiNewChat(){
+  if(!S.aiDlg)return;
+  S.aiDlg.msgs=[];S.aiDlg.input='';S.aiDlg.imgs=[];S.aiDlg.mode='chat';S.aiDlg.busy=false;
+  aiSaveChat();render();
+  const ta=document.getElementById('aiInput');if(ta&&ta.focus)ta.focus();
+}
+function aiSend(){
+  const d=S.aiDlg;if(!d||d.busy)return;
+  const ta=document.getElementById('aiInput');if(ta)d.input=ta.value;
+  const text=String(d.input||'').trim(),imgs=(d.imgs||[]).slice();
+  if(!text&&!imgs.length)return;
+  const mode=(imgs.length||d.mode==='import')?'import':'chat';
+  d.msgs.push({role:'user',text:text,imgs:imgs,kind:mode});
+  d.input='';d.imgs=[];
+  aiRun(mode);
+}
+function aiAnalyze(){
+  const d=S.aiDlg;if(!d||d.busy)return;
+  const ta=document.getElementById('aiInput');if(ta)d.input=ta.value;
+  d.msgs.push({role:'user',text:t('aiAnalyzeAsk'),req:AI_ASK_ANALYZE,kind:'analyze'});
+  aiRun('analyze');
+}
+function aiRun(mode){
+  const d=S.aiDlg;if(!d||d.busy)return;
+  const msgs=d.msgs.slice(),lastM=msgs[msgs.length-1];
+  d.busy=true;
+  aiSaveChat();render();
+  const req=[{role:'system',content:aiSystemFor(mode)}];
+  msgs.slice(-24).forEach(function(m){
+    if(m.role==='assistant'){
+      if(m.kind==='import'&&m.raw)req.push({role:'assistant',content:m.raw});
+      else if(m.text)req.push({role:'assistant',content:m.text});
+      else if(m.raw)req.push({role:'assistant',content:m.raw});
+      return;
+    }
+    const isLast=(m===lastM);
+    let txt=String(m.req||m.text||'');
+    if(m.imgs&&m.imgs.length&&!isLast)txt+=(txt?'\n':'')+'[此消息此前附带了 '+m.imgs.length+' 张图片]';
+    if(isLast&&m.imgs&&m.imgs.length){
+      const blocks=[{type:'text',text:txt||'请识别图片中的配装信息。'}];
+      m.imgs.forEach(function(u){blocks.push({type:'image_url',image_url:{url:u,detail:'high'}});});
+      req.push({role:'user',content:blocks});
+    }else{
+      req.push({role:'user',content:txt||'（空）'});
+    }
+  });
+  aiCallModel(req,{timeout:mode==='import'?180000:120000,json:mode==='import',temperature:mode==='import'?0.2:0.5}).then(function(reply){
+    if(!S.aiDlg)return;
+    const d2=S.aiDlg;d2.busy=false;
+    if(mode==='import'){
+      const raw=String(reply||'');
+      const j=aiExtractJson(raw);
+      let pv=null;
+      if(j){try{pv=buildImportPreview(j);}catch(e){pv=null;}}
+      if(pv)d2.msgs.push({role:'assistant',text:'',raw:JSON.stringify(j),kind:'import',preview:pv});
+      else d2.msgs.push({role:'assistant',text:'',raw:raw,kind:'import',err:t('aiImportNoData')+(j?'':'：模型未返回合法 JSON')});
+    }else{
+      d2.msgs.push({role:'assistant',text:String(reply||'').trim()||'（模型返回了空内容）',kind:mode});
+    }
+    aiSaveChat();render();
   }).catch(function(e){
-    let msg=String(e.message||e);
-    if(/Failed to fetch|NetworkError|Load failed/i.test(msg))msg+='（可能是网络不可达、接口不允许浏览器直连 CORS，或地址填写有误）';
-    S.aiDlg={busy:false,text:'',err:msg};
-    render();
+    if(!S.aiDlg)return;
+    const d2=S.aiDlg;d2.busy=false;
+    let msg=String(e&&e.message||e);
+    if(/Failed to fetch|NetworkError|Load failed/i.test(msg))msg+='（可能是网络不可达，或接口不允许浏览器直连）';
+    d2.msgs.push({role:'assistant',text:'',kind:'error',err:msg});
+    aiSaveChat();render();
   });
 }
-function renderAIDlg(){
-  const ov=document.getElementById('aiDlg'); if(!ov)return;
-  if(!S.aiDlg){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
-  const d=S.aiDlg;
+function applyImportPreview(idx){
+  const d=S.aiDlg;if(!d)return;
+  const m=d.msgs[idx];if(!m||!m.preview||m.preview.applied||m.preview.discarded)return;
+  const pv=m.preview;
+  try{applyPresetObject(pv.state);}catch(e){toast(String(e.message||e));return;}
+  const base=String(pv.name||'').trim().slice(0,40)||t('aiImportDefaultName');
+  const nm=dedupName(base);
+  S.curPreset={uuid:null,name:nm,desc:'',notes:''};
+  S.aiDlg=d; /* applyPresetObject 会重置 S，这里恢复对话状态 */
+  pv.applied=true;pv.appliedName=nm;
+  S.dollPane='gems';
+  aiSaveChat();render();
+  toast(t('aiImportAppliedName',{name:nm}));
+}
+function aiCompressImage(file){
+  return new Promise(function(resolve,reject){
+    const fr=new FileReader();
+    fr.onload=function(){
+      const img=new Image();
+      img.onload=function(){
+        try{
+          const max=1600;let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+          const sc=Math.min(1,max/Math.max(w,h));w=Math.max(1,Math.round(w*sc));h=Math.max(1,Math.round(h*sc));
+          const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+          const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(img,0,0,w,h);
+          resolve(cv.toDataURL('image/jpeg',0.86));
+        }catch(e){reject(e);}
+      };
+      img.onerror=function(){reject(new Error('decode'));};
+      img.src=String(fr.result);
+    };
+    fr.onerror=function(){reject(new Error('read'));};
+    fr.readAsDataURL(file);
+  });
+}
+function aiAddFiles(files){
+  if(!S.aiDlg)return;
+  const imgs=Array.prototype.slice.call(files||[]).filter(function(f){return f&&/^image\//.test(f.type||'');});
+  if(!imgs.length)return;
+  const room=Math.max(0,8-S.aiDlg.imgs.length);
+  if(!room){toast(t('aiImgMax'));return;}
+  Promise.all(imgs.slice(0,room).map(aiCompressImage)).then(function(list){
+    if(!S.aiDlg)return;
+    list.forEach(function(u){S.aiDlg.imgs.push(u);});
+    S.aiDlg.mode='import';
+    render();
+  }).catch(function(){toast(t('aiImgFail'));});
+}
+document.addEventListener('input',function(ev){
+  if(S.aiDlg&&ev.target&&ev.target.id==='aiInput')S.aiDlg.input=ev.target.value;
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Enter'&&!ev.shiftKey&&ev.target&&ev.target.id==='aiInput'&&S.aiDlg){
+    if(ev.isComposing||ev.keyCode===229)return;
+    ev.preventDefault();aiSend();
+  }
+});
+document.addEventListener('change',function(ev){
+  const el=ev.target;
+  if(el&&el.id==='aiImgInput'&&el.files&&el.files.length){aiAddFiles(el.files);el.value='';}
+});
+document.addEventListener('paste',function(ev){
+  if(!S.aiDlg||!ev.target||ev.target.id!=='aiInput')return;
+  const cd=ev.clipboardData;if(!cd||!cd.items)return;
+  const files=[];
+  for(let i=0;i<cd.items.length;i++){const it=cd.items[i];if(it.type&&it.type.indexOf('image/')===0){const f=it.getAsFile();if(f)files.push(f);}}
+  if(files.length){ev.preventDefault();aiAddFiles(files);}
+});
+document.addEventListener('dragover',function(ev){
+  if(S.aiDlg&&ev.target&&ev.target.closest&&ev.target.closest('#aiDlg'))ev.preventDefault();
+});
+document.addEventListener('drop',function(ev){
+  if(!S.aiDlg)return;
+  if(!(ev.target&&ev.target.closest&&ev.target.closest('#aiDlg')))return;
+  const dt=ev.dataTransfer;if(!dt||!dt.files)return;
+  const files=[];
+  for(let i=0;i<dt.files.length;i++){if(/^image\//.test(dt.files[i].type||''))files.push(dt.files[i]);}
+  if(files.length){ev.preventDefault();aiAddFiles(files);}
+});
+function aiFmt(text){
+  let x=escHtml(String(text||''));
+  x=x.replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm,'<b>$1</b>');
+  return x;
+}
+function aiPreviewHtml(pv,idx){
   const out=[];
+  out.push('<div class="ai-imp">');
+  out.push('<div class="ai-imp-head"><b>'+t('aiImportTitle')+'</b>'+(pv.name?' <span class="ai-imp-name">'+escHtml(pv.name)+'</span>':'')+'</div>');
+  out.push('<table class="ai-imp-tbl"><tbody>');
+  (pv.lines||[]).forEach(function(l){
+    out.push('<tr><th>'+escHtml(l.label)+'</th><td'+(l.miss?' class="miss"':'')+'>'+escHtml(l.val)+'</td></tr>');
+  });
+  out.push('</tbody></table>');
+  if(pv.warns&&pv.warns.length)out.push('<ul class="ai-imp-warn">'+pv.warns.map(function(w){return '<li>'+escHtml(w)+'</li>';}).join('')+'</ul>');
+  if(pv.applied)out.push('<div class="ai-imp-done">✓ '+escHtml(t('aiImportAppliedName',{name:pv.appliedName||''}))+'</div>');
+  else if(pv.discarded)out.push('<div class="ai-imp-done mute">'+escHtml(t('aiImportDiscarded'))+'</div>');
+  else out.push('<div class="ai-imp-act"><button type="button" class="btn sm ghost" data-act="aiDiscardImport" data-i="'+idx+'">'+t('aiImportDiscard')+'</button><button type="button" class="btn sm primary" data-act="aiApplyImport" data-i="'+idx+'">'+t('aiImportApply')+'</button></div>');
+  out.push('</div>');
+  return out.join('');
+}
+function renderAIDlg(){
+  const ov=document.getElementById('aiDlg');if(!ov)return;
+  if(!S.aiDlg){ov.hidden=true;ov.innerHTML='';syncScrollLock();return;}
+  const d=S.aiDlg,out=[];
   out.push('<div class="picker-card ai-card" role="document">');
-  out.push('<div class="picker-head"><h3>'+t('aiDlgTitle')+'</h3><button type="button" class="btn sm" data-act="closeAIDlg" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div>');
-  out.push('<div class="save-body">');
-  if(d.busy)out.push('<p class="ai-busy">'+t('aiBusy')+'</p>');
-  if(d.err)out.push('<p class="ai-status bad">✕ '+escHtml(d.err)+'</p>');
-  if(d.text)out.push('<div class="ai-out">'+escHtml(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')+'</div>');
-  out.push('<div class="save-act"><button type="button" class="btn ghost" data-act="closeAIDlg">'+t('aiClose')+'</button><button type="button" class="btn primary" data-act="aiRegen"'+(d.busy?' disabled':'')+'>'+t('aiRegen')+'</button></div>');
-  out.push('</div></div>');
+  out.push('<div class="picker-head"><h3>'+t('aiChatTitle')+'</h3><div class="ai-head-act"><button type="button" class="btn sm ghost" data-act="aiNewChat">'+t('aiChatNew')+'</button><button type="button" class="btn sm" data-act="closeAIDlg" aria-label="'+t('pickerClose')+'">✕ '+t('pickerClose')+'</button></div></div>');
+  out.push('<div class="ai-msgs" id="aiMsgs">');
+  if(!d.msgs.length)out.push('<div class="ai-empty">'+t('aiChatEmpty')+'</div>');
+  d.msgs.forEach(function(m,i){
+    if(m.role==='user'){
+      let h='<div class="ai-bubble">';
+      if(m.imgs&&m.imgs.length)h+='<div class="ai-thumbs">'+m.imgs.map(function(u){return '<img src="'+u+'" alt="">';}).join('')+'</div>';
+      if(!m.imgs&&m.imgN)h+='<div class="ai-thumbs-note">［'+m.imgN+' 张图片］</div>';
+      h+='<div class="ai-txt">'+aiFmt(m.text)+'</div></div>';
+      out.push('<div class="ai-msg user">'+h+'</div>');
+    }else{
+      let b='';
+      if(m.err)b+='<div class="ai-status bad">✕ '+escHtml(m.err)+'</div>';
+      if(m.text)b+='<div class="ai-txt">'+aiFmt(m.text)+'</div>';
+      if(m.preview)b+=aiPreviewHtml(m.preview,i);
+      if(!b&&m.raw)b+='<div class="ai-txt">'+escHtml(String(m.raw).slice(0,400))+'</div>';
+      out.push('<div class="ai-msg bot">'+b+'</div>');
+    }
+  });
+  if(d.busy)out.push('<div class="ai-msg bot"><div class="ai-busy">'+(d.mode==='import'?t('aiImportBusy'):t('aiBusy'))+'</div></div>');
+  out.push('</div>');
+  out.push('<div class="ai-comp">');
+  if(d.mode==='import')out.push('<div class="ai-mode-hint">'+t('aiModeImport')+'</div>');
+  if(d.imgs&&d.imgs.length)out.push('<div class="ai-thumbs pend">'+d.imgs.map(function(u,i){return '<span class="ai-thumb"><img src="'+u+'" alt=""><button type="button" data-act="aiRemoveImg" data-i="'+i+'" aria-label="✕">✕</button></span>';}).join('')+'</div>');
+  out.push('<div class="ai-input-row"><textarea id="aiInput" class="search ai-ta" rows="2" placeholder="'+escAttr(d.mode==='import'?t('aiChatImportPh'):t('aiChatPh'))+'">'+escHtml(d.input||'')+'</textarea>');
+  out.push('<button type="button" class="btn primary ai-send" data-act="aiSend"'+(d.busy?' disabled':'')+'>'+(d.mode==='import'?t('aiImportSend'):t('aiSend'))+'</button></div>');
+  out.push('<div class="ai-tools">');
+  out.push('<button type="button" class="btn sm'+(d.mode==='import'?' primary':'')+'" data-act="aiSkillImport">'+t('aiSkillImport')+'</button>');
+  out.push('<button type="button" class="btn sm ghost" data-act="aiPickImg">'+t('aiAddImg')+'</button>');
+  out.push('<button type="button" class="btn sm" data-act="aiSkillAnalyze"'+(d.busy?' disabled':'')+'>'+t('aiSkillAnalyze')+'</button>');
+  out.push('<span class="ai-tip">'+escHtml(t('aiImgHint'))+'</span>');
+  out.push('</div>');
+  out.push('<input type="file" id="aiImgInput" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>');
+  out.push('</div></div></div>');
   ov.innerHTML=out.join('');ov.hidden=false;syncScrollLock();
+  const box=document.getElementById('aiMsgs');if(box)box.scrollTop=box.scrollHeight;
 }
 loadAICfg();
+
 
 /* ==== 08l_share.js ==== */
 /* build import / export / bilibili share card */
@@ -5994,7 +6629,7 @@ document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape'){
     if(S.saveDlg){S.saveDlg=null;render();}
     else if(S.shareDlg){S.shareDlg=null;render();}
-    else if(S.aiDlg){S.aiDlg=null;render();}
+    else if(S.aiDlg){closeAIChat();}
     else if(S.aiCfgOpen){S.aiCfgOpen=false;S.aiCfg=null;render();}
     else if(S.presetOpen){S.presetOpen=false;S.presetQ='';render();}
     else if(S.picker)closePicker();
