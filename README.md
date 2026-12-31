@@ -1,4 +1,4 @@
-# 恶意不息模拟器 v1.0
+# 恶意不息模拟器 v1.14
 
 《恶意不息》（No Rest for the Wicked）配装模拟器：宝石融合、符文技能、特质搭配、塞利姆核心与装备选择，纯前端单文件应用，[在线使用](https://yeci-crypto.github.io/nrftw-simulator/)。
 
